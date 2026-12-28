@@ -19,9 +19,15 @@ export const martianOrbit = {
   ],
 };
 export const poultryInMotion = {
-  ...martianOrbit,
   name: "Poultry in Motion",
   body: "Jupiter",
+  gateRadius: 34,
+  gates: [
+    { x: 201, y: -140 },
+    { x: -130, y: -136 },
+    { x: -127, y: 84 },
+    { x: 129, y: 136 },
+  ],
 };
 export const courses: Course[] = [firstFlight, martianOrbit, poultryInMotion];
 export type Course = typeof martianOrbit & { hint?: string };

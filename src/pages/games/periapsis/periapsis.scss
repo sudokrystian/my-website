@@ -136,8 +136,7 @@
   }
 }
 .periapsis {
-  .mission,
-  .result {
+  .mission {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
@@ -145,8 +144,6 @@
     pointer-events: none;
     color: #84ffd0;
     white-space: nowrap;
-  }
-  .mission {
     top: 4%;
     font-size: 15px;
   }
@@ -154,29 +151,11 @@
     display: block;
     color: #cadbf1;
     font-size: 12px;
-  }
-  .result:not(:empty) {
-    top: 50%;
-    transform: translate(-50%, -50%);
-    background: #051027ed;
-    border: 1px solid #96c9ff55;
-    border-radius: 12px;
-    padding: 20px 34px;
-    font: 700 24px system-ui;
-  }
-  .mission span {
     white-space: normal;
     width: min(90vw, 340px);
   }
   .mission span[hidden] {
     display: none;
-  }
-  .impact:not(:empty):after {
-    content: "Press R or Restart to fly again";
-    display: block;
-    font: 13px monospace;
-    color: #eee;
-    margin-top: 8px;
   }
   aside {
     pointer-events: none;
@@ -375,6 +354,40 @@
     .mission-emblem {
       animation: mission-arrival 0.5s 0.13s ease-out both;
     }
+  }
+}
+.periapsis .mission-panel.failure {
+  border-color: #ff6c7f;
+  background:
+    radial-gradient(ellipse at 50% 0%, #922638, transparent 70%),
+    linear-gradient(145deg, #481427, #180919 80%);
+  box-shadow:
+    0 0 0 100vmax #10031180,
+    0 0 80px #ff33473d,
+    inset 0 1px #ffb6ab;
+  .mission-emblem {
+    color: #ff9a86;
+    filter: drop-shadow(0 0 18px #ff503f66);
+    &::before,
+    &::after {
+      border-color: #ff8379aa;
+    }
+    img {
+      width: 1.45em;
+    }
+  }
+  h2 {
+    text-shadow: 0 4px #b71d3b;
+  }
+  p {
+    color: #ffdcde;
+  }
+  button {
+    background: linear-gradient(#ff9988, #ff5365);
+    color: #38091b;
+    box-shadow:
+      0 5px #a71639,
+      0 0 32px #ff425b55;
   }
 }
 @keyframes mission-arrival {

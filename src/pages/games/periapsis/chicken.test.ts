@@ -1,17 +1,26 @@
-import { chickenPosition, crossing, tickChicken } from "./chicken";
-import { dt } from "./physics";
+import { chickenPosition, crossing, tickChicken, hitsChicken } from "./chicken";
+import { advance, poultryInMotion } from "./course";
+import { dt, launch, step } from "./physics";
 
-it("crosses at constant speed, waits three seconds and alternates lanes", () => {
+it("crosses in eight seconds, waits three seconds and alternates lanes", () => {
   const state = crossing();
-  for (const lane of [0.32, 0.68, 0.32]) {
-    expect(chickenPosition(state)).toEqual({ progress: 0, lane });
+  for (const lane of [-234, 178, -234]) {
+    expect(chickenPosition(state, 835)).toEqual({
+      progress: 0,
+      x: -880,
+      y: lane,
+    });
     for (let second = 1; second <= 8; second++) {
       for (let i = 0; i < Math.round(1 / dt); i++) tickChicken(state);
       if (second < 8)
-        expect(chickenPosition(state)).toEqual({ progress: second / 8, lane });
+        expect(chickenPosition(state, 835)).toEqual({
+          progress: second / 8,
+          x: (second - 4) * 220,
+          y: lane,
+        });
     }
     for (let i = 0; i < Math.round(3 / dt); i++) {
-      expect(chickenPosition(state)).toBeNull();
+      expect(chickenPosition(state, 835)).toBeNull();
       tickChicken(state);
     }
   }
@@ -26,7 +35,7 @@ it("calls exactly once per pass at a new time while visible", () => {
     const state = crossing();
     const calls = [];
     for (let i = 0; i < Math.round(22 / dt); i++) {
-      if (tickChicken(state)) calls.push(chickenPosition(state)?.progress);
+      if (tickChicken(state)) calls.push(chickenPosition(state, 835)?.progress);
     }
     expect(calls).toHaveLength(2);
     expect(calls[0]).toBeCloseTo(0.2);
@@ -34,4 +43,50 @@ it("calls exactly once per pass at a new time while visible", () => {
   } finally {
     random.mockRestore();
   }
+});
+
+it("detects fast crossings but ignores near misses and the respawn gap", () => {
+  const from = { x: -100, y: 0 },
+    to = { x: 100, y: 0 };
+  expect(hitsChicken(from, to, to, from)).toBe(true);
+  expect(hitsChicken(from, to, { x: 0, y: 38 }, { x: 1, y: 38 })).toBe(false);
+  expect(hitsChicken(from, to, null, from)).toBe(false);
+});
+it.each([300, 780, 1400])(
+  "keeps the dodge consistent at half-width %i",
+  (halfWidth) => {
+    for (const burn of [0, 16, 22, 28]) {
+      const chicken = crossing();
+      const ship = launch();
+      let gate = 0,
+        hit = false;
+      for (let i = 0; i < 1200 && gate < poultryInMotion.gates.length; i++) {
+        const before = { ...ship };
+        const thrust =
+          i >= 132 && i < 132 + burn ? -95 / Math.hypot(ship.vx, ship.vy) : 0;
+        step(ship, ship.vx * thrust, ship.vy * thrust);
+        const start = chickenPosition(chicken, halfWidth);
+        tickChicken(chicken);
+        hit = hitsChicken(
+          before,
+          ship,
+          start,
+          chickenPosition(chicken, halfWidth),
+        );
+        if (hit) break;
+        gate = advance(poultryInMotion, gate, before, ship);
+      }
+      expect(ship.crashed).toBe(false);
+      expect(hit).toBe(burn === 0);
+      expect(gate).toBe(burn === 0 ? 1 : 4);
+    }
+  },
+);
+
+it("forecasts the next lane without advancing the live chicken", () => {
+  const bird = crossing();
+  const next = chickenPosition(bird, 835, Math.round(15 / dt));
+  expect(next).toEqual({ x: 0, y: 178, progress: 0.5 });
+  expect(bird.tick).toBe(0);
+  expect(bird.pass).toBe(0);
 });

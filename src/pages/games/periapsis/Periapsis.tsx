@@ -5,7 +5,9 @@ import { Music } from "./Music";
 import { FiPause, FiPlay, FiRotateCcw, FiLogOut } from "react-icons/fi";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { fly } from "./flight";
+import { fly, type FlightResult } from "./flight";
+import chickenFlu from "./chicken-flu.svg";
+import explodingShip from "./exploding-ship.svg";
 import "./periapsis.scss";
 
 const DevLevelPicker = import.meta.env.DEV
@@ -17,7 +19,7 @@ export default function Periapsis() {
   const hud = useRef<HTMLDivElement>(null);
   const restart = useRef<HTMLButtonElement>(null);
   const [level, setLevel] = useState(0);
-  const [won, setWon] = useState(false);
+  const [result, setResult] = useState<FlightResult>(null);
   const course = courses[level];
   const next = courses[level + 1];
   const title = "0" + (level + 1) + " · " + course.name;
@@ -46,7 +48,7 @@ export default function Periapsis() {
     return () => window.removeEventListener("keydown", start);
   }, [started]);
   useEffect(
-    () => fly(canvas.current!, hud.current!, started, course, setWon),
+    () => fly(canvas.current!, hud.current!, started, course, setResult),
     [started, course],
   );
   return (
@@ -115,8 +117,30 @@ export default function Periapsis() {
         Gates · <strong>0 / {course.gates.length}</strong>
         <span hidden>{course.hint}</span>
       </div>
-      <div className="result impact" role="status"></div>
-      {won && (
+      {(result === "planet" || result === "chicken") && (
+        <div className="mission-panel failure">
+          <div className="mission-emblem" aria-hidden="true">
+            <FaStar />
+            <img
+              src={result === "planet" ? explodingShip : chickenFlu}
+              alt=""
+            />
+            <FaStar />
+          </div>
+          <div role="status">
+            <h2>Mission failed!</h2>
+            <p>
+              {result === "planet"
+                ? `I don't think your insurance covered crashing into ${course.body}. Gravity wins again!`
+                : "You caught a deadly case of space chicken flu!"}
+            </p>
+          </div>
+          <button onClick={() => restart.current?.click()}>
+            <FiRotateCcw /> Try again
+          </button>
+        </div>
+      )}
+      {result === "victory" && (
         <div className="mission-panel victory">
           <div className="mission-emblem" aria-hidden="true">
             <FaStar />
@@ -132,7 +156,7 @@ export default function Periapsis() {
           <button
             onClick={() => {
               if (next) {
-                setWon(false);
+                setResult(null);
                 setLevel(level + 1);
               } else {
                 restart.current?.click();

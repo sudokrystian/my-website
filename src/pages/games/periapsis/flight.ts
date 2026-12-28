@@ -4,14 +4,16 @@ import { moon, fighter } from "./lunar";
 import { jupiter } from "./jupiter";
 import { mars } from "./mars";
 import { sky } from "./art";
-import { createChicken } from "./chicken";
+import { createChicken, hitsChicken } from "./chicken";
+
+export type FlightResult = "victory" | "chicken" | "planet" | null;
 
 export function fly(
   canvas: HTMLCanvasElement,
   hud: HTMLElement,
   started: boolean,
   course: Course,
-  onWin: (won: boolean) => void,
+  onResult: (result: FlightResult) => void,
 ) {
   const c = canvas.getContext("2d")!;
   const squawk = hud.querySelector<HTMLAudioElement>("[data-squawk]");
@@ -26,7 +28,6 @@ export function fly(
   const courseRadius =
     Math.max(...gates.map(({ x, y }) => Math.hypot(x, y))) + gateRadius;
   let index = 0;
-  const result = hud.querySelector<HTMLElement>(".impact")!;
   const hint = hud.querySelector<HTMLElement>(".mission span")!;
   const mission = hud.querySelector(".mission strong")!;
   let background: HTMLCanvasElement;
@@ -72,7 +73,7 @@ export function fly(
     chicken?.reset();
     clear();
     ship = launch();
-    onWin(false);
+    onResult(null);
     index = 0;
     trail = [];
     zoom = 1;
@@ -164,6 +165,7 @@ export function fly(
     const pan = Math.max(0, scale - span / distance());
     const offsetX = -ship.x * pan;
     const offsetY = -ship.y * pan;
+    const halfWidth = (width / 2 + Math.abs(offsetX)) / scale;
     while (running && elapsed >= dt && !ship.crashed && index < gates.length) {
       if (pointer)
         angle = Math.atan2(
@@ -177,10 +179,18 @@ export function fly(
       const thrust = burning ? 95 : 0;
       const before = { x: ship.x, y: ship.y };
       step(ship, thrust * Math.cos(dir), thrust * Math.sin(dir));
-      chicken?.tick();
+      if (ship.crashed) onResult("planet");
+      if (chicken && !ship.crashed) {
+        const start = chicken.position(halfWidth);
+        chicken.tick();
+        if (hitsChicken(before, ship, start, chicken.position(halfWidth))) {
+          onResult("chicken");
+          ship.crashed = true;
+        }
+      }
       if (!ship.crashed) {
         index = advance(course, index, before, ship);
-        if (index === gates.length) onWin(true);
+        if (index === gates.length) onResult("victory");
       }
       if (ship.crashed || index === gates.length) chicken?.silence();
       trail.push({ x: ship.x, y: ship.y });
@@ -192,19 +202,21 @@ export function fly(
     c.translate(offsetX, offsetY);
     c.scale(scale, scale);
     c.drawImage(globe, -2 * radius, -2 * radius, 4 * radius, 4 * radius);
-    if (chicken) {
-      // Draw in screen space, behind the trajectory, gates and ship.
-      c.save();
-      c.scale(1 / scale, 1 / scale);
-      c.translate(-offsetX, -offsetY);
-      chicken.draw(c, width, height);
-      c.restore();
-    }
     const future = { ...ship };
     c.beginPath();
     c.moveTo(ship.x, ship.y);
+    let bird = chicken?.position(halfWidth);
+    const previousPosition = { x: 0, y: 0 };
     for (let i = 0; i < 720 && !future.crashed; i++) {
+      previousPosition.x = future.x;
+      previousPosition.y = future.y;
       step(future);
+      if (chicken) {
+        const nextBird = chicken.position(halfWidth, i + 1);
+        if (hitsChicken(previousPosition, future, bird ?? null, nextBird))
+          future.crashed = true;
+        bird = nextBird;
+      }
       if (i % 4 === 0 || future.crashed) c.lineTo(future.x, future.y);
     }
     c.setLineDash([1 / scale, 7 / scale]);
@@ -223,6 +235,8 @@ export function fly(
       c.lineTo(trail[i].x, trail[i].y);
       c.stroke();
     }
+    c.globalAlpha = 1;
+    chicken?.draw(c, halfWidth);
     c.restore();
     c.save();
     c.translate(ship.x * scale + offsetX, ship.y * scale + offsetY);
@@ -239,8 +253,6 @@ export function fly(
       if (readouts[i].textContent !== text) readouts[i].textContent = text;
     });
     const won = index === gates.length;
-    const text = ship.crashed ? `Impact on ${course.body}` : "";
-    if (result.textContent !== text) result.textContent = text;
     const progress = index + " / " + gates.length;
     if (mission.textContent !== progress) mission.textContent = progress;
     hint.hidden = !course.hint || index !== 1 || ship.crashed;

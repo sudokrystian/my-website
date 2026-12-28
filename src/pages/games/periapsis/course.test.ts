@@ -1,4 +1,4 @@
-import { advance, firstFlight, martianOrbit, poultryInMotion } from "./course";
+import { advance, firstFlight, martianOrbit } from "./course";
 import { launch, step } from "./physics";
 it("teaches gate one by coasting but requires a maneuver to win", () => {
   const ship = launch();
@@ -10,20 +10,17 @@ it("teaches gate one by coasting but requires a maneuver to win", () => {
   }
   expect(index).toBe(1);
 });
-it.each([martianOrbit, poultryInMotion])(
-  "$name allows a single short braking burn at gate one",
-  (course) => {
-    const ship = launch();
-    let index = 0;
-    for (let i = 0; i < 1200; i++) {
-      const before = { ...ship };
-      step(ship, i >= 324 && i < 341 ? 95 : 0);
-      index = advance(course, index, before, ship);
-    }
-    expect(ship.crashed).toBe(false);
-    expect(index).toBe(3);
-  },
-);
+it("Martian Orbit allows a single short braking burn at gate one", () => {
+  const ship = launch();
+  let index = 0;
+  for (let i = 0; i < 1200; i++) {
+    const before = { ...ship };
+    step(ship, i >= 324 && i < 341 ? 95 : 0);
+    index = advance(martianOrbit, index, before, ship);
+  }
+  expect(ship.crashed).toBe(false);
+  expect(index).toBe(3);
+});
 it("only counts the active gate and detects crossing between ticks", () => {
   expect(
     advance(martianOrbit, 0, martianOrbit.gates[1], martianOrbit.gates[1]),
