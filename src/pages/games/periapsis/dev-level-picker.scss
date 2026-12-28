@@ -1,0 +1,48 @@
+.periapsis .dev-level-picker {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: calc(50% + clamp(290px, 22vw, 500px) + 24px);
+  translate: 0 -50%;
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  background: #071629f5;
+  border: 1px solid #7ccbf659;
+  border-radius: 14px;
+
+  small {
+    color: #7af6cc;
+    margin-bottom: 4px;
+  }
+  button {
+    width: 100%;
+    text-align: left;
+    white-space: nowrap;
+    padding: 10px 12px;
+    &:focus-visible {
+      outline: 2px solid #7af6cc;
+    }
+  }
+
+  @media (max-width: 1140px) {
+    top: auto;
+    bottom: 3%;
+    left: 50%;
+    translate: -50% 0;
+    width: min(94vw, 580px);
+    padding: 10px;
+    gap: 4px;
+    grid-template-columns: repeat(3, 1fr);
+    small {
+      grid-column: 1 / -1;
+    }
+    button {
+      white-space: normal;
+      text-align: center;
+      padding: 6px 2px;
+      height: 100%;
+      font-size: 12px;
+    }
+  }
+}

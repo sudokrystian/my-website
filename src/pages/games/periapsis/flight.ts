@@ -1,6 +1,7 @@
 import { launch, gravity, dt, radius, step } from "./physics";
 import { advance, drawGate, type Course } from "./course";
 import { moon, fighter } from "./lunar";
+import { jupiter } from "./jupiter";
 import { mars } from "./mars";
 import { sky } from "./art";
 
@@ -12,7 +13,12 @@ export function fly(
   onWin: (won: boolean) => void,
 ) {
   const c = canvas.getContext("2d")!;
-  const globe = course.body === "Mars" ? mars() : moon();
+  const globe =
+    course.body === "Jupiter"
+      ? jupiter()
+      : course.body === "Mars"
+        ? mars()
+        : moon();
   const { gates, gateRadius } = course;
   const courseRadius =
     Math.max(...gates.map(({ x, y }) => Math.hypot(x, y))) + gateRadius;

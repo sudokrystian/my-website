@@ -3,10 +3,14 @@ import { FaRocket, FaTrophy, FaStar } from "react-icons/fa";
 import PageMeta from "../../../components/page-meta/PageMeta";
 import { Music } from "./Music";
 import { FiPause, FiPlay, FiRotateCcw, FiLogOut } from "react-icons/fi";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { fly } from "./flight";
 import "./periapsis.scss";
+
+const DevLevelPicker = import.meta.env.DEV
+  ? lazy(() => import("./DevLevelPicker"))
+  : null;
 
 export default function Periapsis() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -49,7 +53,7 @@ export default function Periapsis() {
     <main className="periapsis" ref={hud}>
       <PageMeta
         title="Thrust Away!"
-        description="Pilot a spacecraft through orbital gates around the Moon and Mars."
+        description="Pilot a spacecraft through orbital gates around the Moon, Mars and Jupiter."
       />
       <canvas ref={canvas} aria-label={`Spacecraft orbiting ${course.body}`} />
       <header>
@@ -96,6 +100,16 @@ export default function Periapsis() {
             </b>
           </span>
         </button>
+      )}
+      {!started && DevLevelPicker && (
+        <Suspense fallback={null}>
+          <DevLevelPicker
+            onLaunch={(index) => {
+              setLevel(index);
+              setStarted(true);
+            }}
+          />
+        </Suspense>
       )}
       <div className="mission" hidden={!started}>
         Gates · <strong>0 / {course.gates.length}</strong>

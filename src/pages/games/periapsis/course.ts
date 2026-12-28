@@ -18,7 +18,12 @@ export const martianOrbit = {
     { x: 0, y: 195 },
   ],
 };
-export const courses: Course[] = [firstFlight, martianOrbit];
+export const poultryInMotion = {
+  ...martianOrbit,
+  name: "Poultry in Motion",
+  body: "Jupiter",
+};
+export const courses: Course[] = [firstFlight, martianOrbit, poultryInMotion];
 export type Course = typeof martianOrbit & { hint?: string };
 export function advance(
   { gates, gateRadius }: Course,

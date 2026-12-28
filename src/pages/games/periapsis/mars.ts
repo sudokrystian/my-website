@@ -1,3 +1,4 @@
+import { createNoise } from "./noise";
 // Render once at briefing time. The central half of the sprite is solid ground.
 let cached: HTMLCanvasElement | undefined;
 
@@ -9,25 +10,7 @@ export function mars() {
   const c = canvas.getContext("2d")!;
   const surface = c.createImageData(radius * 2, radius * 2);
 
-  // Seeded value noise keeps every ridge in the same place across retries.
-  let seed = 472;
-  const grid = Float32Array.from({ length: 65536 }, () => {
-    seed = (seed * 16807) % 2147483647;
-    return seed / 2147483647 - 0.5;
-  });
-  function noise(x: number, y: number) {
-    const i = Math.floor(x),
-      j = Math.floor(y);
-    const a = i + j * 256;
-    x -= i;
-    y -= j;
-    x *= x * (3 - 2 * x);
-    y *= y * (3 - 2 * y);
-    const top = grid[a & 65535] * (1 - x) + grid[(a + 1) & 65535] * x;
-    const bottom =
-      grid[(a + 256) & 65535] * (1 - x) + grid[(a + 257) & 65535] * x;
-    return top * (1 - y) + bottom * y;
-  }
+  const noise = createNoise(472);
   const clamp = (n: number) => Math.max(0, Math.min(1, n));
   for (let i = 0; i < surface.data.length; i += 4) {
     const x = (((i / 4) % surface.width) + 0.5) / radius - 1;
