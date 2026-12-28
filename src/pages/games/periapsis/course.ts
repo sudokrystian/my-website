@@ -4,6 +4,8 @@ export const gates = [
   { x: 0, y: 195 },
 ];
 const gateRadius = 32;
+export const courseRadius =
+  Math.max(...gates.map(({ x, y }) => Math.hypot(x, y))) + gateRadius;
 
 export function advance(
   index: number,

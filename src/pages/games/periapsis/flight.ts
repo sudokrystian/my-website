@@ -1,5 +1,5 @@
 import { launch, gravity, dt, radius, step } from "./physics";
-import { advance, drawGate, gates } from "./course";
+import { advance, courseRadius, drawGate, gates } from "./course";
 import { moon, fighter } from "./lunar";
 import { sky } from "./art";
 
@@ -137,11 +137,11 @@ export function fly(
     if (running) elapsed += Math.min(0.1, (now - previous) / 1000);
     previous = now;
     const span = Math.min(width * 0.43, height * (width <= 1100 ? 0.27 : 0.32));
-    // Pan toward the ship when zooming in, keeping the planet in frame.
-    scale = Math.min((span * zoom) / 245, (2 * span) / (distance() + radius));
-    const target = gates[index];
-    if (target)
-      scale = Math.min(scale, span / (Math.hypot(target.x, target.y) + 32));
+    // Frame the whole course so changing the active gate never changes zoom.
+    scale = Math.min(
+      (span * zoom) / courseRadius,
+      (2 * span) / (distance() + radius),
+    );
     const pan = Math.max(0, scale - span / distance());
     const offsetX = -ship.x * pan;
     const offsetY = -ship.y * pan;
