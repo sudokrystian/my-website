@@ -45,11 +45,7 @@ const Sword = ({ position, direction, action, mirror }: SwordProps) => {
       {/* Blade */}
       <mesh position={[0, 0.5, 0]} castShadow>
         <boxGeometry args={[0.06, 1.0, 0.15]} />
-        <meshStandardMaterial
-          color={color}
-          metalness={0.7}
-          roughness={0.3}
-        />
+        <meshStandardMaterial color={color} metalness={0.7} roughness={0.3} />
       </mesh>
       {/* Guard */}
       <mesh position={[0, 0, 0]}>

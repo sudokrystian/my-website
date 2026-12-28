@@ -1,6 +1,14 @@
 import { create } from "zustand";
-import type { BladeDirection, CombatAction, FighterState } from "../logic/types";
-import { resolveAttack, applyStaminaCost, regenStamina } from "../logic/combatHelpers";
+import type {
+  BladeDirection,
+  CombatAction,
+  FighterState,
+} from "../logic/types";
+import {
+  resolveAttack,
+  applyStaminaCost,
+  regenStamina,
+} from "../logic/combatHelpers";
 import {
   ATTACK_STAMINA_COST,
   BLOCK_STAMINA_COST_PER_SEC,
@@ -205,7 +213,11 @@ export const useGladiusStore = create<GladiusState>((set, get) => ({
       return;
     }
 
-    set({ opponent: attackingOpponent, player: newPlayer, aiLastActionTime: now });
+    set({
+      opponent: attackingOpponent,
+      player: newPlayer,
+      aiLastActionTime: now,
+    });
 
     if (newPlayer.hp <= 0) {
       set({ phase: "gameover", winner: "opponent" });

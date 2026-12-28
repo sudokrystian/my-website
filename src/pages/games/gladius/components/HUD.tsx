@@ -38,7 +38,12 @@ const FighterStats = ({
 }) => (
   <div className="gladius-fighter-stats">
     <div className="gladius-fighter-label">{label}</div>
-    <StatBar value={fighter.hp} max={fighter.maxHp} color="#e04040" label="HP" />
+    <StatBar
+      value={fighter.hp}
+      max={fighter.maxHp}
+      color="#e04040"
+      label="HP"
+    />
     <StatBar
       value={fighter.stamina}
       max={fighter.maxStamina}

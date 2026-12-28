@@ -17,12 +17,13 @@ const GameOverScreen = () => {
           {isVictory ? "Victory!" : "Defeat"}
         </h2>
         <p>
-          {isVictory
-            ? "Your opponent has fallen."
-            : "You have been defeated."}
+          {isVictory ? "Your opponent has fallen." : "You have been defeated."}
         </p>
         <div className="gladius-gameover-buttons">
-          <button className="gladius-btn gladius-btn-primary" onClick={startGame}>
+          <button
+            className="gladius-btn gladius-btn-primary"
+            onClick={startGame}
+          >
             Play Again
           </button>
           <button className="gladius-btn" onClick={resetGame}>

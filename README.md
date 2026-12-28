@@ -1,5 +1,12 @@
 # Krystian’s Portfolio Website
 
+## Local development
+
+Use the Node version in `.nvmrc`. Run `npm ci`, then `npm run dev`.
+The unpublished Gladius prototype is available at `/gladius` in development only.
+Run `npm run check` for type checking, lint, formatting and tests.
+Use `npm run build` and `npm run preview` to check the production site.
+
 **Welcome to my digital corner of the internet!**
 This [website](https://www.sudokrystian.com) was handcrafted by me — Krystian — as a portfolio and personal playground to showcase my work, creativity, and the tech I love. Whether you’re here to hire, collaborate, or just poke around out of curiosity, you’re in the right place.
 

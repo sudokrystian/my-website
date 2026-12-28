@@ -5,7 +5,10 @@ import "./contact.scss";
 const Contact = () => {
   return (
     <div className="contact-div">
-      <PageMeta title="Contact" description="Get in touch with Krystian via LinkedIn, WhatsApp, or Messenger." />
+      <PageMeta
+        title="Contact"
+        description="Get in touch with Krystian via LinkedIn, WhatsApp, or Messenger."
+      />
       <h3 className="contact-title">Contact me</h3>
       <hr />
       <p>

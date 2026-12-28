@@ -85,6 +85,16 @@ describe("RouterConfig", () => {
     expect(await screen.findByText("Games Page")).toBeInTheDocument();
   });
 
+  it("renders Froggers on /froggers", async () => {
+    renderRoute("/froggers");
+    expect(await screen.findByText("Froggers Page")).toBeInTheDocument();
+  });
+
+  it("keeps project links available outside the prototype route", async () => {
+    renderRoute("/project/example");
+    expect(await screen.findByText("Project Page")).toBeInTheDocument();
+  });
+
   it("renders Error on unknown route", async () => {
     renderRoute("/some-nonexistent-path");
     expect(await screen.findByText("Error Page")).toBeInTheDocument();

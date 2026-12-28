@@ -13,7 +13,9 @@ const Games = lazy(() => import("./pages/games/Games"));
 const FroggersGame = lazy(
   () => import("./pages/games/froggers-game/FroggersGame"),
 );
-const Gladius = lazy(() => import("./pages/games/gladius/Gladius"));
+const Gladius = import.meta.env.DEV
+  ? lazy(() => import("./pages/games/gladius/Gladius"))
+  : null;
 const Project = lazy(() => import("./pages/project/Project"));
 const Error = lazy(() => import("./pages/error/Error"));
 
@@ -51,14 +53,16 @@ const RouterConfig = () => {
             </ErrorBoundary>
           }
         />
-        <Route
-          path="/gladius"
-          element={
-            <ErrorBoundary fallback={GameErrorFallback}>
-              <Gladius />
-            </ErrorBoundary>
-          }
-        />
+        {Gladius && (
+          <Route
+            path="/gladius"
+            element={
+              <ErrorBoundary fallback={GameErrorFallback}>
+                <Gladius />
+              </ErrorBoundary>
+            }
+          />
+        )}
         <Route path="/project/:id" element={<Project />} />
         <Route path="*" element={<Error />} />
       </Routes>

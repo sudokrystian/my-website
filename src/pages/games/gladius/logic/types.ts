@@ -1,15 +1,8 @@
 export type BladeDirection =
-  | "vertical"
-  | "horizontal"
-  | "diagonal-left"
-  | "diagonal-right";
+  "vertical" | "horizontal" | "diagonal-left" | "diagonal-right";
 
 export type CombatAction =
-  | "idle"
-  | "attacking"
-  | "blocking"
-  | "staggered"
-  | "recovering";
+  "idle" | "attacking" | "blocking" | "staggered" | "recovering";
 
 export type CombatOutcome = "hit" | "blocked" | "partial-block" | "parried";
 

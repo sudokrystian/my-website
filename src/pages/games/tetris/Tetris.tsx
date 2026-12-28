@@ -1,4 +1,10 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import "./Tetris.scss";
 import {
   ROWS,
@@ -21,7 +27,15 @@ const COLORS = [
   "#ff0000", // Z
 ];
 
-// --- Main component
+function merge(b: number[][], s: number[][], p: { x: number; y: number }) {
+  const merged = b.map((row) => [...row]);
+  for (let y = 0; y < s.length; ++y) {
+    for (let x = 0; x < s[0].length; ++x) {
+      if (s[y][x]) merged[p.y + y][p.x + x] = s[y][x];
+    }
+  }
+  return merged;
+}
 const Tetris: React.FC = () => {
   const [board, setBoard] = useState<number[][]>(emptyBoard());
   const [shape, setShape] = useState<number[][]>(randomTetromino());
@@ -36,64 +50,49 @@ const Tetris: React.FC = () => {
   const scoreRef = useRef(score);
   const gameOverRef = useRef(gameOver);
 
-  boardRef.current = board;
-  shapeRef.current = shape;
-  posRef.current = pos;
-  scoreRef.current = score;
-  gameOverRef.current = gameOver;
+  useLayoutEffect(() => {
+    boardRef.current = board;
+    shapeRef.current = shape;
+    posRef.current = pos;
+    scoreRef.current = score;
+    gameOverRef.current = gameOver;
+  }, [board, shape, pos, score, gameOver]);
 
-  const merge = useCallback((customBoard?: number[][]) => {
-    const b = customBoard ?? boardRef.current;
-    const s = shapeRef.current;
-    const p = posRef.current;
-    const merged = b.map((row) => [...row]);
-    for (let y = 0; y < s.length; ++y) {
-      for (let x = 0; x < s[0].length; ++x) {
-        if (s[y][x]) merged[p.y + y][p.x + x] = s[y][x];
+  const move = useCallback((dx: number, dy: number) => {
+    const currentBoard = boardRef.current;
+    const currentShape = shapeRef.current;
+    const currentPos = posRef.current;
+    const newPos = { x: currentPos.x + dx, y: currentPos.y + dy };
+
+    if (!collide(currentBoard, currentShape, newPos)) {
+      setPos(newPos);
+    } else if (dy) {
+      // Piece lands
+      const mergedBoard = merge(currentBoard, currentShape, currentPos);
+
+      // Clear full rows and calculate score
+      let linesCleared = 0;
+      const filtered = mergedBoard.filter((row) => {
+        const isFull = row.every((cell) => cell);
+        if (isFull) linesCleared++;
+        return !isFull;
+      });
+      while (filtered.length < ROWS) filtered.unshift(Array(COLS).fill(0));
+      setBoard(filtered);
+
+      if (linesCleared > 0) setScore(scoreRef.current + linesCleared * 100);
+
+      // Next piece
+      const nextShape = randomTetromino();
+      const startPos = { x: 3, y: 0 };
+      if (collide(filtered, nextShape, startPos)) {
+        setGameOver(true);
+      } else {
+        setShape(nextShape);
+        setPos(startPos);
       }
     }
-    return merged;
   }, []);
-
-  const move = useCallback(
-    (dx: number, dy: number) => {
-      const currentBoard = boardRef.current;
-      const currentShape = shapeRef.current;
-      const currentPos = posRef.current;
-      const newPos = { x: currentPos.x + dx, y: currentPos.y + dy };
-
-      if (!collide(currentBoard, currentShape, newPos)) {
-        setPos(newPos);
-      } else if (dy) {
-        // Piece lands
-        const mergedBoard = merge();
-
-        // Clear full rows and calculate score
-        let linesCleared = 0;
-        const filtered = mergedBoard.filter((row) => {
-          const isFull = row.every((cell) => cell);
-          if (isFull) linesCleared++;
-          return !isFull;
-        });
-        while (filtered.length < ROWS) filtered.unshift(Array(COLS).fill(0));
-        setBoard(filtered);
-
-        if (linesCleared > 0)
-          setScore(scoreRef.current + linesCleared * 100);
-
-        // Next piece
-        const nextShape = randomTetromino();
-        const startPos = { x: 3, y: 0 };
-        if (collide(filtered, nextShape, startPos)) {
-          setGameOver(true);
-        } else {
-          setShape(nextShape);
-          setPos(startPos);
-        }
-      }
-    },
-    [merge],
-  );
 
   const rotateShape = useCallback(() => {
     const rotated = rotate(shapeRef.current);
@@ -105,7 +104,9 @@ const Tetris: React.FC = () => {
     const currentPos = posRef.current;
     const currentBoard = boardRef.current;
     let newY = currentPos.y;
-    while (!collide(currentBoard, currentShape, { x: currentPos.x, y: newY + 1 })) {
+    while (
+      !collide(currentBoard, currentShape, { x: currentPos.x, y: newY + 1 })
+    ) {
       newY += 1;
     }
     setPos({ ...currentPos, y: newY });
@@ -155,7 +156,7 @@ const Tetris: React.FC = () => {
   }, []);
 
   // Draw the board with current piece
-  const displayBoard = merge();
+  const displayBoard = merge(board, shape, pos);
 
   return (
     <div className="tetris-root">

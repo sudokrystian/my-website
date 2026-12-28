@@ -54,7 +54,11 @@ const Banner = () => {
           >
             <FaAngleLeft />
           </button>
-          <img src={pictures[index]} className="banner-pic" alt={bannerText[index]} />
+          <img
+            src={pictures[index]}
+            className="banner-pic"
+            alt={bannerText[index]}
+          />
           <button
             className="banner-placeholder"
             onClick={getNextPicture}

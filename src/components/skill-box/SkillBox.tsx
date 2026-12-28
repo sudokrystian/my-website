@@ -1,5 +1,5 @@
 import React from "react";
-import { IconType } from "react-icons"; 
+import { IconType } from "react-icons";
 import "./skill-box.scss";
 
 type SkillBoxProps = {
@@ -9,7 +9,6 @@ type SkillBoxProps = {
 };
 
 const SkillBox: React.FC<SkillBoxProps> = ({ icon: Icon, text, color }) => (
-  
   <div
     className="skillbox"
     style={color ? { background: color } : undefined}

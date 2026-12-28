@@ -4,10 +4,10 @@ import loadingSpinner from "../../../assets/loading-spinner.gif";
 import "./froggers-game.scss";
 
 const unityConfig = {
-  loaderUrl: "unityBuild/froggersBeta.loader.js",
-  dataUrl: "unityBuild/froggersBeta.data",
-  frameworkUrl: "unityBuild/froggersBeta.framework.js",
-  codeUrl: "unityBuild/froggersBeta.wasm",
+  loaderUrl: "/unityBuild/froggersBeta.loader.js",
+  dataUrl: "/unityBuild/froggersBeta.data",
+  frameworkUrl: "/unityBuild/froggersBeta.framework.js",
+  codeUrl: "/unityBuild/froggersBeta.wasm",
 };
 
 const FroggersGame = () => {
@@ -18,7 +18,6 @@ const FroggersGame = () => {
     unityProvider,
     isLoaded: unityIsLoaded,
     requestFullscreen,
-    unload,
   } = useUnityContext(unityConfig);
 
   useEffect(() => {
@@ -31,9 +30,8 @@ const FroggersGame = () => {
     return () => {
       window.removeEventListener("resize", handleWindowSizeChange);
       document.body.style.backgroundColor = "#ffffff";
-      unload();
     };
-  }, [unload]);
+  }, []);
 
   function gameFullscreen() {
     requestFullscreen(true);
@@ -49,7 +47,10 @@ const FroggersGame = () => {
             <h3 className="froggers-game-title">Froggers</h3>
             {unityIsLoaded && (
               <div className="game-fullscreen-button-container">
-                <button className="game-fullscreen-button" onClick={gameFullscreen}>
+                <button
+                  className="game-fullscreen-button"
+                  onClick={gameFullscreen}
+                >
                   Fullscreen
                 </button>
               </div>

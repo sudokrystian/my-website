@@ -5,7 +5,10 @@ import { experienceDetails } from "../../constants/experienceData";
 const Experience = () => {
   return (
     <div className="experience-div">
-      <PageMeta title="Experience" description="Work experience at Stibo Systems, CERN, VIA University College, and Holme Gruppen — Java, DevOps, and full-stack development." />
+      <PageMeta
+        title="Experience"
+        description="Work experience at Stibo Systems, CERN, VIA University College, and Holme Gruppen — Java, DevOps, and full-stack development."
+      />
       <h3 className="experience-title">My experience</h3>
       <hr />
 
@@ -36,9 +39,9 @@ const Experience = () => {
                       </div>
                     )}
                     {section.content &&
-                      section.content.split("\n\n").map((paragraph, i) => (
-                        <p key={i}>{paragraph}</p>
-                      ))}
+                      section.content
+                        .split("\n\n")
+                        .map((paragraph, i) => <p key={i}>{paragraph}</p>)}
                   </div>
                 ))}
               </div>

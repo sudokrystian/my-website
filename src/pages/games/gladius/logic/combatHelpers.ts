@@ -105,10 +105,7 @@ export function calcDamage(
   return baseDamage;
 }
 
-export function applyStaminaCost(
-  currentStamina: number,
-  cost: number,
-): number {
+export function applyStaminaCost(currentStamina: number, cost: number): number {
   return Math.max(0, currentStamina - cost);
 }
 

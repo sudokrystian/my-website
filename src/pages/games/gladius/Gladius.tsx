@@ -109,12 +109,21 @@ const Gladius = () => {
             <h2>Gladius</h2>
             <p className="gladius-subtitle">Underworld & Arena</p>
             <div className="gladius-controls-info">
-              <p><b>Mouse</b> — aim blade direction</p>
-              <p><b>Left click</b> — attack</p>
-              <p><b>Right click / Shift</b> — block</p>
+              <p>
+                <b>Mouse</b> — aim blade direction
+              </p>
+              <p>
+                <b>Left click</b> — attack
+              </p>
+              <p>
+                <b>Right click / Shift</b> — block
+              </p>
               <p>Block perpendicular to the attack to deflect!</p>
             </div>
-            <button className="gladius-btn gladius-btn-primary" onClick={startGame}>
+            <button
+              className="gladius-btn gladius-btn-primary"
+              onClick={startGame}
+            >
               Fight!
             </button>
           </div>

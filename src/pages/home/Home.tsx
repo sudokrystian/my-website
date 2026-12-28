@@ -9,7 +9,10 @@ import { FaCloudDownloadAlt } from "react-icons/fa";
 const Home = () => {
   return (
     <div className="home-root">
-      <PageMeta title="Home" description="Krystian's portfolio — software engineer specializing in Java, Elasticsearch, React, and system design." />
+      <PageMeta
+        title="Home"
+        description="Krystian's portfolio — software engineer specializing in Java, Elasticsearch, React, and system design."
+      />
       <MyParticles />
       <div className="welcome-section">
         <div className="welcome-row">
@@ -27,7 +30,12 @@ const Home = () => {
                 </span>{" "}
                 Play Tetris
               </Link>
-              <a href={cv} target="_blank" rel="noreferrer" className="cv-button">
+              <a
+                href={cv}
+                target="_blank"
+                rel="noreferrer"
+                className="cv-button"
+              >
                 <span className="download-icon">
                   <FaCloudDownloadAlt />
                 </span>

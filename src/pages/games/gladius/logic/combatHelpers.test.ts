@@ -77,7 +77,10 @@ describe("isParry", () => {
 
 describe("resolveAttack", () => {
   it("returns hit when defender is idle", () => {
-    const attacker = createFighter({ action: "attacking", bladeDirection: "vertical" });
+    const attacker = createFighter({
+      action: "attacking",
+      bladeDirection: "vertical",
+    });
     const defender = createFighter({ action: "idle" });
     const result = resolveAttack(attacker, defender);
     expect(result.outcome).toBe("hit");

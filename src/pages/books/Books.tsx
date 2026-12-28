@@ -7,7 +7,10 @@ import bookEpub from "../../assets/books/IslandOfPeace.epub";
 const Books = () => {
   return (
     <div className="books-div">
-      <PageMeta title="My Book" description="Island Of Peace — a fantasy novel by Krystian. Free to download as PDF or EPUB." />
+      <PageMeta
+        title="My Book"
+        description="Island Of Peace — a fantasy novel by Krystian. Free to download as PDF or EPUB."
+      />
       <div id="main-div">
         <h3 className="book-title">Island Of Peace</h3>
         <hr />

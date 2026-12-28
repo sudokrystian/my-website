@@ -5,7 +5,11 @@ const Arena = () => {
       <directionalLight position={[5, 8, 3]} intensity={1.0} castShadow />
 
       {/* Ground plane */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.5, 0]} receiveShadow>
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, -0.5, 0]}
+        receiveShadow
+      >
         <planeGeometry args={[10, 10]} />
         <meshStandardMaterial color="#3a3a4a" />
       </mesh>

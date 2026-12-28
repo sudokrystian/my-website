@@ -1,2 +1,4 @@
-declare module '*.pdf'
-declare module '*.epub'
+declare module "*.epub" {
+  const url: string;
+  export default url;
+}

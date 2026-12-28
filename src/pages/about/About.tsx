@@ -18,7 +18,10 @@ const About = () => {
 
   return (
     <div className="about-div">
-      <PageMeta title="About" description="Backend-focused software engineer — experience at CERN and Stibo Systems, skills in Java, Elasticsearch, Gradle, and React." />
+      <PageMeta
+        title="About"
+        description="Backend-focused software engineer — experience at CERN and Stibo Systems, skills in Java, Elasticsearch, Gradle, and React."
+      />
       <div id="introduction-div">
         <h3 className="about-title">About me</h3>
         <hr />
@@ -108,11 +111,7 @@ const About = () => {
           {experienceSummaries.map((job) => (
             <div className="experience-job" key={job.company}>
               <div className="experience-card-header">
-                <img
-                  src={job.logo}
-                  alt={job.company}
-                  className="company-img"
-                />
+                <img src={job.logo} alt={job.company} className="company-img" />
                 <div>
                   <h5>{job.company}</h5>
                   <span className="job-date">{job.date}</span>

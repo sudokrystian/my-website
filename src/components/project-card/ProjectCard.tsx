@@ -24,7 +24,8 @@ const ProjectCard = (props: { projectIndex: number }) => {
             <div className="project-card-technologies skills-grid">
               {project.projectTechnologies.map((tech, idx) => {
                 const techData = techIcons[tech];
-                const icon = techData && techData.icon ? techData.icon : FaQuestion;
+                const icon =
+                  techData && techData.icon ? techData.icon : FaQuestion;
                 const text = techData ? techData.text : tech;
                 const color = techData ? techData.color : undefined;
                 if (!techData) {

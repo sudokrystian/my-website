@@ -15,17 +15,11 @@ const mobileGames = [
 ];
 
 const desktopGames = [
-  // {
-  //   title: "Gladius",
-  //   description: "3D sword-fighting duel. Control your blade with the mouse!",
-  //   image: gladius
-  //   link: "/gladius",
-  // },
   {
     title: "Froggers",
     description: "Become a legendary frog warrior looking for his pond!",
     image: froggersImg,
-    link: "/Froggers",
+    link: "/froggers",
   },
 ];
 
@@ -50,7 +44,10 @@ const GameCard = (props: {
 const Games = () => {
   return (
     <div className="games-div">
-      <PageMeta title="Games" description="Play Tetris and Froggers — browser games built with React and Unity." />
+      <PageMeta
+        title="Games"
+        description="Play Tetris and Froggers — browser games built with React and Unity."
+      />
       <div className="games-header">
         <h3 className="games-title">Play Games</h3>
         <hr />

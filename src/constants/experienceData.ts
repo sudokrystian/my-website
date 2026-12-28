@@ -285,10 +285,6 @@ export const educationData: Education[] = [
     logo: maskinmesterskole,
     date: "2016 – 2018",
     title: "Automotive Technology",
-    bullets: [
-      "ECU programming",
-      "Physics and Mathematics",
-      "Engine design",
-    ],
+    bullets: ["ECU programming", "Physics and Mathematics", "Engine design"],
   },
 ];

@@ -62,7 +62,13 @@ describe("aiDecide", () => {
       if (call === 2) return 0; // direction = vertical
       return 0.5; // > 0.3 -> attack
     };
-    const result = aiDecide(createFighter(), createFighter(), lastAction, now, rng);
+    const result = aiDecide(
+      createFighter(),
+      createFighter(),
+      lastAction,
+      now,
+      rng,
+    );
     expect(result).toEqual({ type: "attack", direction: "vertical" });
   });
 
@@ -100,13 +106,7 @@ describe("aiDecide", () => {
     const now = AI_ATTACK_INTERVAL_MIN_MS + 100;
     // rng = 1.0 -> cooldown = max interval (3000ms)
     // elapsed = ~1600ms < 3000ms -> null
-    const result = aiDecide(
-      createFighter(),
-      createFighter(),
-      0,
-      now,
-      () => 1,
-    );
+    const result = aiDecide(createFighter(), createFighter(), 0, now, () => 1);
     expect(result).toBeNull();
   });
 });

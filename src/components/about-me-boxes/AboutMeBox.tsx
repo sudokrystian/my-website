@@ -37,12 +37,7 @@ const AboutMeBox = (props: {
   return (
     <div className="about-me-boxes">
       {boxes.map(({ id, label, icon, section }) => (
-        <a
-          className="about-me-card"
-          id={id}
-          key={id}
-          href={"#" + section}
-        >
+        <a className="about-me-card" id={id} key={id} href={"#" + section}>
           <div className="about-me-card-icon">{icon}</div>
           <span>{label}</span>
         </a>

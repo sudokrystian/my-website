@@ -4,12 +4,54 @@ import "./falling-blocks.scss";
 // Tetromino shapes as grid templates (1 = filled cell)
 const SHAPES = [
   { grid: [[1, 1, 1, 1]], cols: 4, rows: 1 }, // I
-  { grid: [[1, 1], [1, 1]], cols: 2, rows: 2 }, // O
-  { grid: [[0, 1, 0], [1, 1, 1]], cols: 3, rows: 2 }, // T
-  { grid: [[1, 0, 0], [1, 1, 1]], cols: 3, rows: 2 }, // L
-  { grid: [[0, 0, 1], [1, 1, 1]], cols: 3, rows: 2 }, // J
-  { grid: [[1, 1, 0], [0, 1, 1]], cols: 2, rows: 2 }, // S (narrower visual)
-  { grid: [[0, 1, 1], [1, 1, 0]], cols: 2, rows: 2 }, // Z (narrower visual)
+  {
+    grid: [
+      [1, 1],
+      [1, 1],
+    ],
+    cols: 2,
+    rows: 2,
+  }, // O
+  {
+    grid: [
+      [0, 1, 0],
+      [1, 1, 1],
+    ],
+    cols: 3,
+    rows: 2,
+  }, // T
+  {
+    grid: [
+      [1, 0, 0],
+      [1, 1, 1],
+    ],
+    cols: 3,
+    rows: 2,
+  }, // L
+  {
+    grid: [
+      [0, 0, 1],
+      [1, 1, 1],
+    ],
+    cols: 3,
+    rows: 2,
+  }, // J
+  {
+    grid: [
+      [1, 1, 0],
+      [0, 1, 1],
+    ],
+    cols: 2,
+    rows: 2,
+  }, // S (narrower visual)
+  {
+    grid: [
+      [0, 1, 1],
+      [1, 1, 0],
+    ],
+    cols: 2,
+    rows: 2,
+  }, // Z (narrower visual)
 ];
 
 // Colors from the site palette: tetris colors + primary/accent

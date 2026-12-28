@@ -1,44 +1,28 @@
-name: Deploy to Firebase Hosting on merge
+name: Check and deploy portfolio
 
 on:
+  pull_request:
   push:
-    branches:
-      - main
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
-  build_and_deploy:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-
       - uses: actions/setup-node@v6
         with:
-          node-version: '22.15.1'
-          cache: 'npm'
-
-      - name: Install dependencies
-        id: npm-install
-        run: npm ci --maxsockets 3
-        env:
-          NODE_OPTIONS: '--max-old-space-size=2048'
-
-      - name: Upload npm debug logs
-        if: failure() && steps.npm-install.outcome == 'failure'
-        uses: actions/upload-artifact@v4
-        with:
-          name: npm-debug-logs
-          path: /home/runner/.npm/_logs/
-
-      - name: Lint
-        run: npm run lint
-      - name: Test
-        run: npm run test:run
-      - name: Build
-        run: npm run build
-
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
       - uses: FirebaseExtended/action-hosting-deploy@v0
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
-          repoToken: '${{ secrets.GITHUB_TOKEN }}'
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_PORTFOLIOWEBSITE_F08F4 }}'
           channelId: live
           projectId: portfoliowebsite-f08f4

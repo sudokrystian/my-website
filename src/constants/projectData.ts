@@ -48,7 +48,7 @@ const movietooProjectTechnologies = [
   "Angular",
   "TypeScript",
   "JWT",
-  "Azure Cloud"
+  "Azure Cloud",
 ];
 
 const movietooProjectDescription = `Azure cloud project that served as both a school project 
@@ -219,8 +219,7 @@ const froggersProjectDescription = `Coding is not only my job, but also my hobby
 come up with more fun part of coding than creating games of course! In my free time I developed a fun
 2D platformer with custom AI and much more. Check out the Game tab if you didn't see it yet!`;
 
-const froggersProjectUrl =
-  "https://github.com/sudokrystian/Game-2D";
+const froggersProjectUrl = "https://github.com/sudokrystian/Game-2D";
 
 const froggersProject: ProjectData = {
   projectTitle: froggersProjectTitle,
@@ -232,15 +231,15 @@ const froggersProject: ProjectData = {
 // =====================================================================================================
 
 const projects = [
-    starWarsProject, 
-    movietooProject, 
-    moviesAPIProject,
-    thisWebsiteProject,
-    embeddedProject,
-    dataLayerProject,
-    scrumClientProject,
-    businessLayerProject,
-    froggersProject
+  starWarsProject,
+  movietooProject,
+  moviesAPIProject,
+  thisWebsiteProject,
+  embeddedProject,
+  dataLayerProject,
+  scrumClientProject,
+  businessLayerProject,
+  froggersProject,
 ];
 
 export default projects;
