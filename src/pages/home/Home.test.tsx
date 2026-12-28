@@ -18,14 +18,14 @@ describe("Home", () => {
     expect(heading).toHaveTextContent("software engineer");
   });
 
-  it("renders the Play Tetris button with link to /tetris", () => {
+  it("links the featured game to Thrust Away!", () => {
     render(
       <MemoryRouter>
         <Home />
       </MemoryRouter>,
     );
-    const link = screen.getByText(/Play Tetris/).closest("a");
-    expect(link).toHaveAttribute("href", "/tetris");
+    const link = screen.getByRole("link", { name: /play thrust away!/i });
+    expect(link).toHaveAttribute("href", "/thrust-away");
   });
 
   it("renders the Download CV button", () => {

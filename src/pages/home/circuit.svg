@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 100" fill="none">
+  <defs>
+    <linearGradient id="trace" x2="0" y2="1">
+      <stop stop-color="#2372dc"/>
+      <stop offset=".45" stop-color="#52eeff"/>
+      <stop offset="1" stop-color="#1275d3"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#71faff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#00baff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="board" stroke-linejoin="bevel">
+      <path stroke="#203771" stroke-width="4" d="M5 0v45l9 9v46M25 0v19l12 12v23L26 65v35M55 0v38l-8 8v54M77 0v17L65 29v48l14 14v9M90 0v21L74 37v33l18 18v12M114 0v24L95 43v14l17 17v26M139 0v18l-16 16v43l15 15v8"/>
+      <path stroke="#348dd0" d="M11 0v39l9 9v25L9 84v16M32 0v16l11 11v30L32 68v32M50 0v33L28 55v8M40 100V74l20-20V0M70 0v14L54 30M53 100V76l9-9M83 0v24L70 37v30l18 18v15M102 0v17L84 35v37l16 16v12M125 0v14l-20 20v33l14 14v19"/>
+      <path stroke="url(#trace)" stroke-width="2.8" d="M18 0v36l9 9v4M20 100V81l17-17M40 0v13l14 14v20L43 58M45 100V78l24-24V36L88 17V0M65 100V81l-6-6M97 0v14L79 32v14M80 100v-9L66 77V66"/>
+      <g fill="#a2fbff">
+        <circle cx="27" cy="49" r="2.4"/><circle cx="43" cy="58" r="2"/>
+        <circle cx="66" cy="66" r="2.6"/><circle cx="79" cy="46" r="2"/>
+      </g>
+      <g fill="url(#light)">
+        <circle cx="27" cy="49" r="12"/><circle cx="66" cy="66" r="12"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#board"/>
+  <use href="#board" transform="translate(350 100) rotate(180)"/>
+</svg>

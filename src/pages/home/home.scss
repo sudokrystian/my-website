@@ -66,73 +66,109 @@
 
   .home-buttons {
     display: flex;
-    gap: 1.2rem;
-    margin-top: 1.5rem;
+    align-items: center;
+    gap: 0.8rem;
   }
 
-  .tetris-button {
-    background: linear-gradient(90deg, $tetris-cyan, $tetris-green);
-    color: #222;
-    border: none;
-    border-radius: 1.5rem;
-    font-size: 1.15rem;
-    font-weight: 600;
-    padding: 0.9rem 2.1rem;
-    box-shadow: 0 3px 20px 0 rgba($tetris-cyan, 0.11);
-    transition: transform 0.16s, box-shadow 0.22s, background 0.22s;
-    cursor: pointer;
-    letter-spacing: 0.04em;
+  .thrust-away-button,
+  .cv-button {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 0.6em;
-    height: 100%;
-
+    justify-content: center;
+    gap: 5px;
+    width: min(100%, 320px);
+    aspect-ratio: 3.5;
+    container-type: inline-size;
+    border-radius: 22px;
+    color: #fff;
+    box-shadow: inset 0 0 0 1px #90deff55, 0 6px 20px #071d4c38;
+    text-shadow: 0 2px 6px #000;
+    span {
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+      color: #83f6ed;
+      font: 700 3.4cqw system-ui;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+    }
+    strong {
+      font: italic 900 6.35cqw/1.1 system-ui;
+      letter-spacing: -0.035em;
+    }
     &:hover,
-    &:focus {
-      transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 8px 36px 0 rgba($tetris-green, 0.22);
-      background: linear-gradient(90deg, $tetris-green, $tetris-cyan);
-      color: #111;
-      outline: none;
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px #8bf9ff, 0 6px 24px #1574c066;
+    }
+    &:focus-visible {
+      outline: 3px solid $primary;
+      outline-offset: 4px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 0.2s, box-shadow 0.2s;
+      &:hover {
+        transform: translateY(-3px);
+      }
+    }
+  }
+
+  .thrust-away-button {
+    position: relative;
+    background: #03091a url("../../assets/games/thrust-away-banner.webp") center / cover;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 6%;
+      right: 15%;
+      width: 7%;
+      aspect-ratio: 1;
+      background: url("./space-chicken.svg") center / contain no-repeat;
+      transform: rotate(-15deg);
+    }
+
+    strong {
+      font-size: 6.6cqw;
+      text-transform: uppercase;
+      letter-spacing: -0.05em;
+      color: #ffef85;
+
+      @media (forced-colors: none) {
+        background: linear-gradient(#fff 15%, #ffef85 40%, #ff9949 52%, #ff48ac 85%);
+        background-clip: text;
+        color: transparent;
+        text-shadow: none;
+        filter: drop-shadow(0 2px #a20d70) drop-shadow(0 0 5px #ff28877a);
+      }
     }
   }
 
   .cv-button {
-    background: linear-gradient(90deg, $primary-light 0%, $primary 100%);
-    color: $bg-white;
-    border: none;
-    border-radius: 1.5rem;
-    font-size: 1.08rem;
-    font-weight: 600;
-    padding: 0.9rem 2.1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5em;
-    box-shadow: 0 3px 20px 0 rgba($primary-light, 0.13);
-    transition: transform 0.16s, box-shadow 0.22s, background 0.22s;
-    cursor: pointer;
+    background:
+      linear-gradient(90deg, transparent 10%, #070d2aee 31% 69%, transparent 90%),
+      #0b1135 url("./circuit.svg") center / cover;
 
-    &:hover,
-    &:focus {
-      background: linear-gradient(90deg, $primary 0%, $primary-light 100%);
-      transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 8px 36px 0 rgba($primary-light, 0.22);
-      outline: none;
+    svg {
+      color: #83f6ed;
+      font-size: 6cqw;
+      filter: drop-shadow(0 0 5px #00cfff88);
     }
 
-    .download-icon {
-      display: flex;
-      align-items: center;
-
-      svg {
-        width: 1.4em;
-        height: 1.4em;
-      }
+    strong {
+      font-size: 5.85cqw;
     }
   }
 }
 
 /* Responsive Design */
+@media (max-width: 1039px) {
+  .welcome-text .home-buttons {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 @media (max-width: 900px) {
   .welcome-row {
     gap: 2rem;
@@ -173,17 +209,7 @@
   .welcome-text p {
     text-align: center;
   }
-  .home-buttons {
-    flex-direction: column;
-    gap: 1rem;
-
-    .cv-button {
-      width: 100%;
-      justify-content: center;
-    }
-    .tetris-button {
-      width: 100%;
-      justify-content: center;
-    }
+  .welcome-text .home-buttons {
+    align-items: center;
   }
 }

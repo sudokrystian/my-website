@@ -4,7 +4,7 @@ import MyParticles from "../../components/particles/MyParticles";
 import cv from "../../assets/documents/CV.pdf";
 import ghibli from "../../assets/my_pictures/new/ghibli.webp";
 import { Link } from "react-router-dom";
-import { FaCloudDownloadAlt } from "react-icons/fa";
+import { FaCloudDownloadAlt, FaPlay } from "react-icons/fa";
 
 const Home = () => {
   return (
@@ -24,11 +24,11 @@ const Home = () => {
               interactive web, quirky games, and mind-bending AI.
             </p>
             <div className="home-buttons">
-              <Link to="/tetris" className="tetris-button">
-                <span role="img" aria-label="game">
-                  🎮
-                </span>{" "}
-                Play Tetris
+              <Link to="/thrust-away" className="thrust-away-button">
+                <span>
+                  <FaPlay aria-hidden="true" /> Play
+                </span>
+                <strong>Thrust Away!</strong>
               </Link>
               <a
                 href={cv}
@@ -36,10 +36,8 @@ const Home = () => {
                 rel="noreferrer"
                 className="cv-button"
               >
-                <span className="download-icon">
-                  <FaCloudDownloadAlt />
-                </span>
-                Download my CV
+                <FaCloudDownloadAlt aria-hidden="true" />
+                <strong>Download my CV</strong>
               </a>
             </div>
           </div>
