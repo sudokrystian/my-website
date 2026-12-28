@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { FiVolume2, FiVolumeX } from "react-icons/fi";
+import squawk from "./squawk.wav";
 import nebulite from "../../../assets/music/Nebulite - Back To Synthwave.mp3";
 import cassiopeia from "../../../assets/music/Zambolino - Cassiopeia.mp3";
 import nightDrive from "../../../assets/music/Walen - Night Drive.mp3";
@@ -10,7 +11,13 @@ import midnight from "../../../assets/music/Sunborn - Midnight Drive.mp3";
 
 const tracks = [nightDrive, cassiopeia, nebulite, neon, hawk, signal, midnight];
 
-export function Music({ started }: { started: boolean }) {
+export function Music({
+  started,
+  chicken,
+}: {
+  started: boolean;
+  chicken: boolean;
+}) {
   const player = useRef<HTMLAudioElement>(null);
   const [track, setTrack] = useState(0);
   const [muted, setMuted] = useState(
@@ -44,6 +51,9 @@ export function Music({ started }: { started: boolean }) {
         preload="none"
         onEnded={() => setTrack((i) => (i + 1) % tracks.length)}
       />
+      {chicken && (
+        <audio data-squawk src={squawk} muted={muted} preload="auto" />
+      )}
       <button
         aria-label={label}
         title={label}

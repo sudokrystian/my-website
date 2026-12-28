@@ -4,6 +4,7 @@ import { moon, fighter } from "./lunar";
 import { jupiter } from "./jupiter";
 import { mars } from "./mars";
 import { sky } from "./art";
+import { createChicken } from "./chicken";
 
 export function fly(
   canvas: HTMLCanvasElement,
@@ -13,6 +14,8 @@ export function fly(
   onWin: (won: boolean) => void,
 ) {
   const c = canvas.getContext("2d")!;
+  const squawk = hud.querySelector<HTMLAudioElement>("[data-squawk]");
+  const chicken = squawk ? createChicken(squawk) : null;
   const globe =
     course.body === "Jupiter"
       ? jupiter()
@@ -66,6 +69,7 @@ export function fly(
     pointer = null;
   }
   function reset() {
+    chicken?.reset();
     clear();
     ship = launch();
     onWin(false);
@@ -80,6 +84,7 @@ export function fly(
     if (!started || ship.crashed || index === gates.length) return;
     clear();
     paused = !paused;
+    if (paused) chicken?.silence();
     previous = performance.now();
   }
   window.addEventListener("resize", resize, opts);
@@ -172,10 +177,12 @@ export function fly(
       const thrust = burning ? 95 : 0;
       const before = { x: ship.x, y: ship.y };
       step(ship, thrust * Math.cos(dir), thrust * Math.sin(dir));
+      chicken?.tick();
       if (!ship.crashed) {
         index = advance(course, index, before, ship);
         if (index === gates.length) onWin(true);
       }
+      if (ship.crashed || index === gates.length) chicken?.silence();
       trail.push({ x: ship.x, y: ship.y });
       if (trail.length > 260) trail.shift();
       elapsed -= dt;
@@ -185,6 +192,14 @@ export function fly(
     c.translate(offsetX, offsetY);
     c.scale(scale, scale);
     c.drawImage(globe, -2 * radius, -2 * radius, 4 * radius, 4 * radius);
+    if (chicken) {
+      // Draw in screen space, behind the trajectory, gates and ship.
+      c.save();
+      c.scale(1 / scale, 1 / scale);
+      c.translate(-offsetX, -offsetY);
+      chicken.draw(c, width, height);
+      c.restore();
+    }
     const future = { ...ship };
     c.beginPath();
     c.moveTo(ship.x, ship.y);
@@ -256,6 +271,7 @@ export function fly(
   resize();
   frame = requestAnimationFrame(draw);
   return () => {
+    chicken?.silence();
     events.abort();
     cancelAnimationFrame(frame);
   };
