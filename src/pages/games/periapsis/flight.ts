@@ -1,6 +1,7 @@
 import { launch, gravity, dt, radius, step } from "./physics";
 import { advance, drawGate, type Course } from "./course";
 import { moon, fighter } from "./lunar";
+import { mars } from "./mars";
 import { sky } from "./art";
 
 export function fly(
@@ -11,7 +12,7 @@ export function fly(
   onWin: (won: boolean) => void,
 ) {
   const c = canvas.getContext("2d")!;
-  const globe = moon();
+  const globe = course.body === "Mars" ? mars() : moon();
   const { gates, gateRadius } = course;
   const courseRadius =
     Math.max(...gates.map(({ x, y }) => Math.hypot(x, y))) + gateRadius;
@@ -217,7 +218,7 @@ export function fly(
       if (readouts[i].textContent !== text) readouts[i].textContent = text;
     });
     const won = index === gates.length;
-    const text = ship.crashed ? "Lunar impact" : "";
+    const text = ship.crashed ? `Impact on ${course.body}` : "";
     if (result.textContent !== text) result.textContent = text;
     const progress = index + " / " + gates.length;
     if (mission.textContent !== progress) mission.textContent = progress;

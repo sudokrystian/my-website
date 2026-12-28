@@ -1,5 +1,6 @@
 export const firstFlight = {
   name: "First Flight",
+  body: "the Moon",
   gateRadius: 45,
   gates: [
     { x: 0, y: -245 },
@@ -7,8 +8,9 @@ export const firstFlight = {
   ],
   hint: "Tap S or briefly thrust toward the moon to bend your path.",
 };
-export const lunarOrbit = {
-  name: "Lunar Orbit",
+export const martianOrbit = {
+  name: "Martian Orbit",
+  body: "Mars",
   gateRadius: 32,
   gates: [
     { x: 0, y: -245 },
@@ -16,8 +18,8 @@ export const lunarOrbit = {
     { x: 0, y: 195 },
   ],
 };
-export const courses: Course[] = [firstFlight, lunarOrbit];
-export type Course = typeof lunarOrbit & { hint?: string };
+export const courses: Course[] = [firstFlight, martianOrbit];
+export type Course = typeof martianOrbit & { hint?: string };
 export function advance(
   { gates, gateRadius }: Course,
   index: number,

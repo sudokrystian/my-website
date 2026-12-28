@@ -1,4 +1,4 @@
-import { advance, firstFlight, lunarOrbit } from "./course";
+import { advance, firstFlight, martianOrbit } from "./course";
 import { launch, step } from "./physics";
 it("teaches gate one by coasting but requires a maneuver to win", () => {
   const ship = launch();
@@ -6,7 +6,7 @@ it("teaches gate one by coasting but requires a maneuver to win", () => {
   for (let i = 0; i < 1500; i++) {
     const before = { ...ship };
     step(ship);
-    index = advance(lunarOrbit, index, before, ship);
+    index = advance(martianOrbit, index, before, ship);
   }
   expect(index).toBe(1);
 });
@@ -16,18 +16,18 @@ it("allows a single short braking burn at gate one to complete the mission", () 
   for (let i = 0; i < 1200; i++) {
     const before = { ...ship };
     step(ship, i >= 324 && i < 341 ? 95 : 0);
-    index = advance(lunarOrbit, index, before, ship);
+    index = advance(martianOrbit, index, before, ship);
   }
   expect(ship.crashed).toBe(false);
-  expect(index).toBe(lunarOrbit.gates.length);
+  expect(index).toBe(martianOrbit.gates.length);
 });
 it("only counts the active gate and detects crossing between ticks", () => {
-  expect(advance(lunarOrbit, 0, lunarOrbit.gates[1], lunarOrbit.gates[1])).toBe(
-    0,
-  );
-  expect(advance(lunarOrbit, 0, { x: 60, y: -245 }, { x: -60, y: -245 })).toBe(
-    1,
-  );
+  expect(
+    advance(martianOrbit, 0, martianOrbit.gates[1], martianOrbit.gates[1]),
+  ).toBe(0);
+  expect(
+    advance(martianOrbit, 0, { x: 60, y: -245 }, { x: -60, y: -245 }),
+  ).toBe(1);
 });
 
 it.each([0, 8, 18, 30])(

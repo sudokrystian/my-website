@@ -18,9 +18,13 @@ Keep the React and Vite site on Firebase. Give visitors two clear paths from the
 
 ## 3. Prototype a gravity racer
 
-Working title **Periapsis**. A courier slingshots around a tiny sun to deliver a signal through a sequence of gates. Hold to thrust along the flight path, release to coast. Gravity bends the path. Close passes earn a multiplier that only counts when the next gate is crossed.
+**Thrust Away!** (internal name Periapsis) starts with First Flight around the Moon and Martian Orbit around Mars. Both use the same flight physics.
 
-**First experiment** — one sun, three gates, a visible ship trail, a short trajectory preview and instant retry. Use a fixed starting orbit. Test whether thrust alone gives enough control. If players feel trapped, try a braking input before adding more content.
+**Campaign idea for review** — six Solar System levels followed by a final boss in open space beyond the Solar System.
+
+- Level 3, Poultry in Motion, could take place at Jupiter. Introduce at least one chicken astronaut. Randomly time one or two squawks per run, respecting pause and mute.
+- Level 4 could bring back the ringed planet as Saturn. Make it clear which parts can cause a collision.
+- Leave levels 5 and 6 and the boss mechanics open until we have more playtest feedback.
 
 **Playtest** — watch five people without coaching. Aim for four to clear a gate within a minute and three to voluntarily retry. Record where they lose control. If drifting feels better than orbit planning, try a neon time trial with the same gates and scoring.
 

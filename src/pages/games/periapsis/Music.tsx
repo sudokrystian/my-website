@@ -8,7 +8,7 @@ import hawk from "../../../assets/music/HiLau - Night Hawk.mp3";
 import signal from "../../../assets/music/Johny Grimes - Signal.mp3";
 import midnight from "../../../assets/music/Sunborn - Midnight Drive.mp3";
 
-const tracks = [nebulite, cassiopeia, nightDrive, neon, hawk, signal, midnight];
+const tracks = [nightDrive, cassiopeia, nebulite, neon, hawk, signal, midnight];
 
 export function Music({ started }: { started: boolean }) {
   const player = useRef<HTMLAudioElement>(null);

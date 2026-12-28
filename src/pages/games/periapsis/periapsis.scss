@@ -239,44 +239,11 @@
     width: 100%;
     height: 100%;
     border: 0;
-    background: #03091642;
+    background: transparent;
     display: grid;
     place-items: center;
     color: #eaf6ff;
     touch-action: manipulation;
-  }
-  .briefing-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    max-width: 100%;
-    padding: clamp(16px, 3vw, 34px);
-    border-radius: 16px;
-    background: linear-gradient(140deg, #102440f7, #060f22fa);
-    border: 1px solid #7ccbf659;
-    box-shadow: 0 12px 64px #01061388;
-    font: 15px/1.6 system-ui;
-    color: #bed3e9;
-  }
-  .briefing-card strong {
-    font: 700 clamp(19px, 2.4vw, 32px) system-ui;
-    margin: 10px 0;
-    color: white;
-  }
-  .briefing-card small {
-    color: #74ecff;
-    letter-spacing: 0.2em;
-  }
-  .briefing-card b {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 22px;
-    padding: 10px 18px;
-    font: 700 14px system-ui;
-    color: #051828;
-    background: #7af6cc;
-    border-radius: 7px;
   }
   @media (max-width: 900px) {
     nav span {
@@ -288,26 +255,10 @@
       min-height: 38px;
       padding: 0;
     }
-    .briefing-card {
-      font-size: 13px;
-    }
-  }
-  @media (max-height: 480px) {
-    .briefing-card {
-      padding: 10px;
-      font-size: 12px;
-    }
-    .briefing-card b,
-    .briefing-card strong {
-      margin: 4px 0;
-    }
-    .briefing-card small {
-      display: none;
-    }
   }
 }
 
-.periapsis .victory {
+.periapsis .mission-panel {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -324,7 +275,7 @@
     0 0 0 100vmax #01081970,
     0 0 80px #32edcb35,
     inset 0 1px #baffe6;
-  .victory-emblem {
+  .mission-emblem {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -354,19 +305,24 @@
       transform: skewX(-32deg);
     }
   }
-  h2 {
+  h2,
+  strong {
+    display: block;
     margin: clamp(12px, 2.4vh, 36px) 0 8px;
     color: #f5ffff;
     font: italic 900 clamp(24px, min(7vw, max(44px, 3.2vw)), 76px)/1.1 system-ui;
     letter-spacing: -0.04em;
     text-shadow: 0 4px #167080;
   }
-  p {
+  p,
+  &.briefing-card > span:not(.mission-emblem) {
+    display: block;
     margin: 0;
     font: 500 clamp(13px, 1.15vw, 24px)/1.5 system-ui;
     color: #baddf5;
   }
-  button {
+  button,
+  b {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -391,28 +347,37 @@
       translate: 0 3px;
     }
   }
+  @media (max-width: 520px) {
+    b {
+      font-size: 14px;
+      padding-inline: 12px;
+    }
+  }
   @media (max-height: 480px) {
     padding: 12px;
-    .victory-emblem {
+    .mission-emblem {
       font-size: 36px;
     }
-    h2 {
+    h2,
+    strong {
+      display: block;
       font-size: 26px;
       margin: 6px 0;
     }
-    button {
+    button,
+    b {
       padding: 0.55em 1em;
       margin: 10px 0;
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    animation: victory-arrival 0.45s ease-out both;
-    .victory-emblem {
-      animation: victory-arrival 0.5s 0.13s ease-out both;
+    animation: mission-arrival 0.45s ease-out both;
+    .mission-emblem {
+      animation: mission-arrival 0.5s 0.13s ease-out both;
     }
   }
 }
-@keyframes victory-arrival {
+@keyframes mission-arrival {
   from {
     opacity: 0;
     transform: scale(0.75);

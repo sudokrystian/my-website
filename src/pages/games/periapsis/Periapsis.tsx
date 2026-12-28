@@ -1,5 +1,5 @@
 import { courses } from "./course";
-import { FaTrophy, FaStar } from "react-icons/fa";
+import { FaRocket, FaTrophy, FaStar } from "react-icons/fa";
 import PageMeta from "../../../components/page-meta/PageMeta";
 import { Music } from "./Music";
 import { FiPause, FiPlay, FiRotateCcw, FiLogOut } from "react-icons/fi";
@@ -49,9 +49,9 @@ export default function Periapsis() {
     <main className="periapsis" ref={hud}>
       <PageMeta
         title="Thrust Away!"
-        description="Pilot a spacecraft through orbital gates around the moon."
+        description="Pilot a spacecraft through orbital gates around the Moon and Mars."
       />
-      <canvas ref={canvas} aria-label="Spacecraft orbiting the moon" />
+      <canvas ref={canvas} aria-label={`Spacecraft orbiting ${course.body}`} />
       <header>
         <div>
           <h1>Thrust Away!</h1>
@@ -82,15 +82,15 @@ export default function Periapsis() {
       </header>
       {!started && (
         <button className="briefing" onClick={() => setStarted(true)}>
-          <span className="briefing-card">
-            <small>{title}</small>
-            <strong>Fly through {course.gates.length} gates</strong>
-            <span>
-              {level === 0
-                ? "Coast through gate 1, then steer toward gate 2."
-                : "Follow the numbers. Aim for the glowing green gate."}
+          <span className="mission-panel briefing-card">
+            <span className="mission-emblem" aria-hidden="true">
+              <FaStar />
+              <FaRocket />
+              <FaStar />
             </span>
-            <span>Avoid the moon. A red path means impact.</span>
+            <strong>{course.name}</strong>
+            <span>Coast through gate 1, then steer toward gate 2.</span>
+            <span>Avoid {course.body}. A red path means impact.</span>
             <b>
               <FiPlay /> Press any key or tap to launch
             </b>
@@ -103,8 +103,8 @@ export default function Periapsis() {
       </div>
       <div className="result impact" role="status"></div>
       {won && (
-        <div className="victory">
-          <div className="victory-emblem" aria-hidden="true">
+        <div className="mission-panel victory">
+          <div className="mission-emblem" aria-hidden="true">
             <FaStar />
             <FaTrophy />
             <FaStar />
@@ -119,7 +119,6 @@ export default function Periapsis() {
             onClick={() => {
               if (next) {
                 setWon(false);
-                setStarted(false);
                 setLevel(level + 1);
               } else {
                 restart.current?.click();
