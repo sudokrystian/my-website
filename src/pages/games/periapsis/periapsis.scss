@@ -1,0 +1,301 @@
+.periapsis {
+  position: fixed;
+  inset: 0;
+  background: #040917;
+  color: #effaff;
+  font:
+    14px/1.6 Consolas,
+    monospace;
+  canvas {
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  header,
+  footer {
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  header {
+    top: 5%;
+  }
+  h1 {
+    font: 700 clamp(16px, 2.1vw, 32px) system-ui;
+    letter-spacing: 0.23em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  small,
+  section,
+  aside {
+    color: #8baec8;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    font-size: 11px;
+  }
+  nav {
+    pointer-events: auto;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  button,
+  a {
+    margin: 0;
+    border: 1px solid #9edfff40;
+    border-radius: 6px;
+    color: #d4edff;
+    background: #0a192abb;
+    text-decoration: none;
+    padding: 7px 14px;
+    font: inherit;
+  }
+  button:hover,
+  a:hover {
+    color: #75edff;
+    border-color: currentColor;
+  }
+  aside {
+    position: absolute;
+    top: 15%;
+    left: 4%;
+    color: #70edff;
+  }
+  aside:before {
+    content: "";
+    display: inline-block;
+    background: currentColor;
+    border-radius: 50%;
+    width: 7px;
+    height: 7px;
+    margin-right: 10px;
+    box-shadow: 0 0 12px;
+  }
+  footer {
+    bottom: 5%;
+  }
+  section {
+    display: flex;
+    gap: 3vw;
+  }
+  section output {
+    display: block;
+    color: white;
+    font:
+      24px/1.6 Consolas,
+      monospace;
+    letter-spacing: 0;
+  }
+  .guide {
+    text-align: right;
+    color: #9eb6cc;
+    font-size: 13px;
+  }
+  b {
+    color: #70edff;
+  }
+  @media (max-width: 740px) {
+    header {
+      top: 3%;
+    }
+    nav {
+      gap: 4px;
+    }
+    button,
+    a {
+      font-size: 11px;
+      padding: 5px;
+    }
+    small,
+    section,
+    aside {
+      font-size: 9px;
+      letter-spacing: 0.04em;
+    }
+    footer {
+      bottom: 2%;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .guide {
+      text-align: center;
+      font-size: 11px;
+    }
+    section {
+      gap: 6vw;
+    }
+    section output {
+      font-size: 18px;
+    }
+  }
+}
+.periapsis {
+  .mission,
+  .result {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;
+    color: #84ffd0;
+    white-space: nowrap;
+  }
+  .mission {
+    top: 4%;
+    font-size: 15px;
+  }
+  .mission span {
+    display: block;
+    color: #cadbf1;
+    font-size: 12px;
+  }
+  .result:not(:empty) {
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: #051027ed;
+    border: 1px solid #96c9ff55;
+    border-radius: 12px;
+    padding: 20px 34px;
+    font: 700 24px system-ui;
+  }
+  .result:not(:empty):after {
+    content: "Press R or Restart to fly again";
+    display: block;
+    font: 13px monospace;
+    color: #eee;
+    margin-top: 8px;
+  }
+  aside {
+    pointer-events: none;
+  }
+  @media (max-width: 1100px) {
+    .mission {
+      top: 13%;
+      font-size: 13px;
+    }
+    aside {
+      top: 21%;
+    }
+  }
+}
+.periapsis {
+  @media (max-width: 520px) {
+    nav {
+      gap: 3px;
+    }
+    button,
+    a {
+      font-size: 10px;
+      padding: 4px 3px;
+    }
+    h1 {
+      font-size: 13px;
+      letter-spacing: 0.1em;
+    }
+  }
+}
+.periapsis {
+  header {
+    z-index: 3;
+  }
+  nav button,
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+  }
+  nav svg {
+    font-size: 18px;
+    color: #87e8ff;
+  }
+  nav [data-pause]:not(.paused) svg:nth-child(2),
+  nav .paused svg:first-child {
+    display: none;
+  }
+  nav button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  button.briefing,
+  button.briefing:hover {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #03091642;
+    display: grid;
+    place-items: center;
+    color: #eaf6ff;
+    touch-action: manipulation;
+  }
+  .briefing-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+    padding: clamp(16px, 3vw, 34px);
+    border-radius: 16px;
+    background: linear-gradient(140deg, #102440f7, #060f22fa);
+    border: 1px solid #7ccbf659;
+    box-shadow: 0 12px 64px #01061388;
+    font: 15px/1.6 system-ui;
+    color: #bed3e9;
+  }
+  .briefing-card strong {
+    font: 700 clamp(19px, 2.4vw, 32px) system-ui;
+    margin: 10px 0;
+    color: white;
+  }
+  .briefing-card small {
+    color: #74ecff;
+    letter-spacing: 0.2em;
+  }
+  .briefing-card b {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding: 10px 18px;
+    font: 700 14px system-ui;
+    color: #051828;
+    background: #7af6cc;
+    border-radius: 7px;
+  }
+  @media (max-width: 900px) {
+    nav span {
+      display: none;
+    }
+    nav button,
+    nav a {
+      width: 38px;
+      min-height: 38px;
+      padding: 0;
+    }
+    .briefing-card {
+      font-size: 13px;
+    }
+  }
+  @media (max-height: 480px) {
+    .briefing-card {
+      padding: 10px;
+      font-size: 12px;
+    }
+    .briefing-card b,
+    .briefing-card strong {
+      margin: 4px 0;
+    }
+    .briefing-card small {
+      display: none;
+    }
+  }
+}

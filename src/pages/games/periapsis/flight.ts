@@ -1,0 +1,244 @@
+import { launch, gravity, dt, radius, step } from "./physics";
+import { advance, drawGate, gates } from "./course";
+import { moon, fighter } from "./lunar";
+import { sky } from "./art";
+
+export function fly(
+  canvas: HTMLCanvasElement,
+  hud: HTMLElement,
+  started: boolean,
+) {
+  const c = canvas.getContext("2d")!;
+  const globe = moon();
+  let index = 0;
+  const result = hud.querySelector<HTMLElement>(".result")!;
+  const mission = hud.querySelector(".mission strong")!;
+  let background: HTMLCanvasElement;
+  let ship = launch(),
+    trail: { x: number; y: number }[] = [];
+  let width = 0,
+    height = 0,
+    zoom = 1,
+    scale = 1;
+  let angle = -Math.PI / 2,
+    paused = false,
+    elapsed = 0,
+    previous = performance.now(),
+    frame = 0;
+  const keys = new Set<string>();
+  let pointer: { x: number; y: number } | null = null;
+  let held: number | null = null;
+  const events = new AbortController();
+  const opts = { signal: events.signal };
+  const distance = () => Math.hypot(ship.x, ship.y);
+  function resize() {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    const ratio = Math.min(devicePixelRatio, 2);
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    c.setTransform(
+      ratio,
+      0,
+      0,
+      ratio,
+      (width * ratio) / 2,
+      (height * ratio) / 2,
+    );
+    background = sky(width, height);
+  }
+  function clear() {
+    keys.clear();
+    held = null;
+    pointer = null;
+  }
+  function reset() {
+    clear();
+    ship = launch();
+    index = 0;
+    trail = [];
+    zoom = 1;
+    angle = -Math.PI / 2;
+    paused = false;
+    elapsed = 0;
+  }
+  function pause() {
+    if (!started || ship.crashed || index === gates.length) return;
+    clear();
+    paused = !paused;
+    previous = performance.now();
+  }
+  window.addEventListener("resize", resize, opts);
+  window.addEventListener(
+    "blur",
+    () => {
+      if (!paused) pause();
+    },
+    opts,
+  );
+  document.addEventListener(
+    "visibilitychange",
+    () => {
+      if (document.hidden && !paused) pause();
+    },
+    opts,
+  );
+  window.addEventListener(
+    "keydown",
+    (e) => {
+      if (!started || e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
+      if (e.code === "KeyR") reset();
+      if (e.code === "KeyP") pause();
+      if (["KeyW", "KeyA", "KeyD", "KeyS"].includes(e.code)) {
+        keys.add(e.code);
+        pointer = null;
+      }
+    },
+    opts,
+  );
+  window.addEventListener("keyup", (e) => keys.delete(e.code), opts);
+  function aim(e: PointerEvent) {
+    pointer = { x: e.clientX - width / 2, y: e.clientY - height / 2 };
+  }
+  canvas.addEventListener("pointermove", aim, opts);
+  canvas.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (e.button !== 0 || held !== null) return;
+      canvas.setPointerCapture(e.pointerId);
+      held = e.pointerId;
+      aim(e);
+    },
+    opts,
+  );
+  canvas.addEventListener(
+    "lostpointercapture",
+    (e) => {
+      if (held === e.pointerId) held = null;
+    },
+    opts,
+  );
+  canvas.addEventListener(
+    "wheel",
+    (e) => {
+      zoom = Math.min(2, Math.max(0.4, zoom * Math.exp(-e.deltaY * 0.001)));
+    },
+    opts,
+  );
+  hud.querySelector("[data-reset]")!.addEventListener("click", reset, opts);
+  const toggle = hud.querySelector<HTMLButtonElement>("[data-pause]")!;
+  toggle.addEventListener("click", pause, opts);
+  const readouts = hud.querySelectorAll("section output");
+  const status = hud.querySelector("aside output")!;
+  function draw(now: number) {
+    const running = started && !paused && !ship.crashed && index < gates.length;
+    const brake = keys.has("KeyS");
+    const burning = running && (held !== null || keys.has("KeyW") || brake);
+    if (running) elapsed += Math.min(0.1, (now - previous) / 1000);
+    previous = now;
+    const span = Math.min(width * 0.43, height * (width <= 1100 ? 0.27 : 0.32));
+    // Pan toward the ship when zooming in, keeping the planet in frame.
+    scale = Math.min((span * zoom) / 245, (2 * span) / (distance() + radius));
+    const target = gates[index];
+    if (target)
+      scale = Math.min(scale, span / (Math.hypot(target.x, target.y) + 32));
+    const pan = Math.max(0, scale - span / distance());
+    const offsetX = -ship.x * pan;
+    const offsetY = -ship.y * pan;
+    while (running && elapsed >= dt && !ship.crashed && index < gates.length) {
+      if (pointer)
+        angle = Math.atan2(
+          pointer.y - offsetY - ship.y * scale,
+          pointer.x - offsetX - ship.x * scale,
+        );
+      else
+        angle +=
+          (Number(keys.has("KeyD")) - Number(keys.has("KeyA"))) * dt * 3.6;
+      const dir = brake ? Math.atan2(-ship.vy, -ship.vx) : angle;
+      const thrust = burning ? 95 : 0;
+      const before = { x: ship.x, y: ship.y };
+      step(ship, thrust * Math.cos(dir), thrust * Math.sin(dir));
+      if (!ship.crashed) index = advance(index, before, ship);
+      trail.push({ x: ship.x, y: ship.y });
+      if (trail.length > 260) trail.shift();
+      elapsed -= dt;
+    }
+    c.drawImage(background, -width / 2, -height / 2);
+    c.save();
+    c.translate(offsetX, offsetY);
+    c.scale(scale, scale);
+    c.drawImage(globe, -2 * radius, -2 * radius, 4 * radius, 4 * radius);
+    const future = { ...ship };
+    c.beginPath();
+    c.moveTo(ship.x, ship.y);
+    for (let i = 0; i < 720 && !future.crashed; i++) {
+      step(future);
+      if (i % 4 === 0 || future.crashed) c.lineTo(future.x, future.y);
+    }
+    c.setLineDash([1 / scale, 7 / scale]);
+    c.lineCap = "round";
+    c.lineWidth = 2 / scale;
+    c.strokeStyle = future.crashed ? "#ff725e" : "#80eaffbc";
+    c.stroke();
+    c.setLineDash([]);
+    gates.forEach((_, i) => drawGate(c, i, scale, index));
+    c.strokeStyle = "#4eeaff";
+    for (let i = 1; i < trail.length; i++) {
+      c.globalAlpha = i / trail.length;
+      c.lineWidth = (0.5 + 2 * c.globalAlpha) / scale;
+      c.beginPath();
+      c.moveTo(trail[i - 1].x, trail[i - 1].y);
+      c.lineTo(trail[i].x, trail[i].y);
+      c.stroke();
+    }
+    c.restore();
+    c.save();
+    c.translate(ship.x * scale + offsetX, ship.y * scale + offsetY);
+    c.rotate(brake ? Math.atan2(-ship.vy, -ship.vx) : angle);
+    fighter(c, burning, now);
+    c.restore();
+    const values = [
+      Math.hypot(ship.vx, ship.vy),
+      distance() - radius,
+      gravity(distance()),
+    ];
+    values.forEach((v, i) => {
+      const text = Math.max(0, v).toFixed(1);
+      if (readouts[i].textContent !== text) readouts[i].textContent = text;
+    });
+    const won = index === gates.length;
+    const text = won ? "Course complete" : ship.crashed ? "Lunar impact" : "";
+    if (result.textContent !== text) result.textContent = text;
+    const progress = index + " / " + gates.length;
+    if (mission.textContent !== progress) mission.textContent = progress;
+    const state = !started
+      ? "Ready"
+      : won
+        ? "All gates cleared"
+        : ship.crashed
+          ? "Impact · R to retry"
+          : paused
+            ? "Paused"
+            : burning
+              ? "Thrust"
+              : future.crashed
+                ? "Impact course"
+                : "Coasting";
+    if (status.textContent !== state) status.textContent = state;
+    toggle.disabled = !started || ship.crashed || won;
+    const label = paused ? "Resume" : "Pause";
+    if (toggle.title !== label) {
+      toggle.title = label;
+      toggle.setAttribute("aria-label", label);
+      toggle.querySelector("span")!.textContent = label;
+      toggle.classList.toggle("paused", paused);
+    }
+    frame = requestAnimationFrame(draw);
+  }
+  resize();
+  frame = requestAnimationFrame(draw);
+  return () => {
+    events.abort();
+    cancelAnimationFrame(frame);
+  };
+}

@@ -1,0 +1,53 @@
+export const gates = [
+  { x: 0, y: -245 },
+  { x: -188, y: 0 },
+  { x: 0, y: 195 },
+];
+const gateRadius = 32;
+
+export function advance(
+  index: number,
+  from: { x: number; y: number },
+  to: { x: number; y: number },
+) {
+  const target = gates[index];
+  if (!target) return index;
+  const dx = to.x - from.x,
+    dy = to.y - from.y;
+  const length2 = dx * dx + dy * dy;
+  const x = target.x - from.x,
+    y = target.y - from.y;
+  const t = length2 ? Math.max(0, Math.min(1, (x * dx + y * dy) / length2)) : 0;
+  return Math.hypot(x - dx * t, y - dy * t) <= gateRadius ? index + 1 : index;
+}
+
+export function drawGate(
+  c: CanvasRenderingContext2D,
+  index: number,
+  scale: number,
+  active: number,
+) {
+  const target = gates[index];
+  if (!target) return;
+  c.save();
+  c.translate(target.x, target.y);
+  const current = index === active;
+  const passed = index < active;
+  c.strokeStyle = current ? "#66ffc8" : passed ? "#63899d" : "#b3c9f8";
+  if (!current && !passed) c.setLineDash([5 / scale, 4 / scale]);
+  c.lineWidth = (current ? 3 : 1.6) / scale;
+  c.shadowBlur = current ? 14 : 0;
+  c.shadowColor = "#24ffaf";
+  c.beginPath();
+  c.arc(0, 0, gateRadius, 0, Math.PI * 2);
+  c.fillStyle = current ? "#46ffb620" : "#09183288";
+  c.fill();
+  c.stroke();
+  c.scale(1 / scale, 1 / scale);
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  c.fillStyle = current ? "#a5ffdf" : "#d6e5ff";
+  c.font = "bold 15px monospace";
+  c.fillText(passed ? "✓" : String(index + 1), 0, 0);
+  c.restore();
+}

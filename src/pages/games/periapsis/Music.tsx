@@ -1,0 +1,61 @@
+import { useEffect, useRef, useState } from "react";
+import { FiVolume2, FiVolumeX } from "react-icons/fi";
+import nebulite from "../../../assets/music/Nebulite - Back To Synthwave.mp3";
+import cassiopeia from "../../../assets/music/Zambolino - Cassiopeia.mp3";
+import nightDrive from "../../../assets/music/Walen - Night Drive.mp3";
+import neon from "../../../assets/music/ESCP - Neon Metaphor.mp3";
+import hawk from "../../../assets/music/HiLau - Night Hawk.mp3";
+import signal from "../../../assets/music/Johny Grimes - Signal.mp3";
+import midnight from "../../../assets/music/Sunborn - Midnight Drive.mp3";
+
+const tracks = [nebulite, cassiopeia, nightDrive, neon, hawk, signal, midnight];
+
+export function Music({ started }: { started: boolean }) {
+  const player = useRef<HTMLAudioElement>(null);
+  const [track, setTrack] = useState(0);
+  const [muted, setMuted] = useState(
+    () => localStorage.getItem("periapsis.muted") === "true",
+  );
+  useEffect(() => {
+    const audio = player.current!;
+    audio.volume = 0.55;
+    function sync() {
+      if (!started || muted || document.hidden) {
+        audio.pause();
+        return;
+      }
+      void audio.play().catch((error) => {
+        if (error.name === "NotAllowedError") setMuted(true);
+      });
+    }
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      document.removeEventListener("visibilitychange", sync);
+      audio.pause();
+    };
+  }, [started, muted, track]);
+  const label = muted ? "Unmute" : "Mute";
+  return (
+    <>
+      <audio
+        ref={player}
+        src={tracks[track]}
+        preload="none"
+        onEnded={() => setTrack((i) => (i + 1) % tracks.length)}
+      />
+      <button
+        aria-label={label}
+        title={label}
+        onClick={(event) => {
+          if (event.detail > 0) event.currentTarget.blur();
+          localStorage.setItem("periapsis.muted", String(!muted));
+          setMuted(!muted);
+        }}
+      >
+        {muted ? <FiVolumeX /> : <FiVolume2 />}
+        <span>{label}</span>
+      </button>
+    </>
+  );
+}
