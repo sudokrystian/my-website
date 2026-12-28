@@ -5,7 +5,14 @@ import MyParticles from "../../components/particles/MyParticles";
 import froggersImg from "../../assets/my_projects/froggers.png";
 import tetris from "../../assets/games/tetris.webp";
 
+import thrustAway from "../../assets/games/thrust-away.webp";
 const mobileGames = [
+  {
+    title: "Thrust Away!",
+    description: "Defy gravity and race through the gates!",
+    image: thrustAway,
+    link: "/thrust-away",
+  },
   {
     title: "Tetris",
     description: "Classic falling blocks game. Challenge your reflexes!",
@@ -46,7 +53,7 @@ const Games = () => {
     <div className="games-div">
       <PageMeta
         title="Games"
-        description="Play Tetris and Froggers — browser games built with React and Unity."
+        description="Play Thrust Away!, Tetris and Froggers — browser games built with React and Unity."
       />
       <div className="games-header">
         <h3 className="games-title">Play Games</h3>

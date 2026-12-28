@@ -164,7 +164,14 @@
     padding: 20px 34px;
     font: 700 24px system-ui;
   }
-  .result:not(:empty):after {
+  .mission span {
+    white-space: normal;
+    width: min(90vw, 340px);
+  }
+  .mission span[hidden] {
+    display: none;
+  }
+  .impact:not(:empty):after {
     content: "Press R or Restart to fly again";
     display: block;
     font: 13px monospace;
@@ -297,5 +304,125 @@
     .briefing-card small {
       display: none;
     }
+  }
+}
+
+.periapsis .victory {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(92vw, clamp(580px, 44vw, 1000px));
+  padding: clamp(22px, 4.5vh, 72px) 12px;
+  border: 1px solid #7af6cc99;
+  border-radius: clamp(16px, 1.3vw, 32px);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, #184d60, transparent 70%),
+    linear-gradient(145deg, #102440, #060f22 80%);
+  box-shadow:
+    0 0 0 100vmax #01081970,
+    0 0 80px #32edcb35,
+    inset 0 1px #baffe6;
+  .victory-emblem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.32em;
+    font-size: clamp(54px, min(5.5vw, 10vh), 136px);
+    color: #ffda69;
+    filter: drop-shadow(0 0 18px #ffbd425c);
+    svg:first-child,
+    svg:last-child {
+      font-size: 0.32em;
+    }
+    svg:first-child {
+      rotate: -16deg;
+    }
+    svg:last-child {
+      rotate: 16deg;
+    }
+    &::before,
+    &::after {
+      content: "";
+      width: 1em;
+      height: 0.15em;
+      border-block: 0.035em solid #ffd466a3;
+      transform: skewX(32deg);
+    }
+    &::after {
+      transform: skewX(-32deg);
+    }
+  }
+  h2 {
+    margin: clamp(12px, 2.4vh, 36px) 0 8px;
+    color: #f5ffff;
+    font: italic 900 clamp(24px, min(7vw, max(44px, 3.2vw)), 76px)/1.1 system-ui;
+    letter-spacing: -0.04em;
+    text-shadow: 0 4px #167080;
+  }
+  p {
+    margin: 0;
+    font: 500 clamp(13px, 1.15vw, 24px)/1.5 system-ui;
+    color: #baddf5;
+  }
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    min-width: min(86%, 19em);
+    margin-top: clamp(20px, 3.5vh, 56px);
+    padding: 0.85em 1.5em;
+    background: linear-gradient(#8affdb, #45eeb0);
+    color: #042338;
+    border: 0;
+    border-radius: 0.6em;
+    box-shadow:
+      0 5px #138475,
+      0 0 32px #42ffbd45;
+    font: 750 clamp(16px, 1.25vw, 28px) system-ui;
+    &:hover,
+    &:focus-visible {
+      filter: brightness(1.12);
+      translate: 0 -2px;
+    }
+    &:active {
+      translate: 0 3px;
+    }
+  }
+  @media (max-height: 480px) {
+    padding: 12px;
+    .victory-emblem {
+      font-size: 36px;
+    }
+    h2 {
+      font-size: 26px;
+      margin: 6px 0;
+    }
+    button {
+      padding: 0.55em 1em;
+      margin: 10px 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    animation: victory-arrival 0.45s ease-out both;
+    .victory-emblem {
+      animation: victory-arrival 0.5s 0.13s ease-out both;
+    }
+  }
+}
+@keyframes victory-arrival {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }

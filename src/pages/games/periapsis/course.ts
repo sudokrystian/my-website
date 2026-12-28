@@ -1,13 +1,25 @@
-export const gates = [
-  { x: 0, y: -245 },
-  { x: -188, y: 0 },
-  { x: 0, y: 195 },
-];
-const gateRadius = 32;
-export const courseRadius =
-  Math.max(...gates.map(({ x, y }) => Math.hypot(x, y))) + gateRadius;
-
+export const firstFlight = {
+  name: "First Flight",
+  gateRadius: 45,
+  gates: [
+    { x: 0, y: -245 },
+    { x: -187, y: 0 },
+  ],
+  hint: "Tap S or briefly thrust toward the moon to bend your path.",
+};
+export const lunarOrbit = {
+  name: "Lunar Orbit",
+  gateRadius: 32,
+  gates: [
+    { x: 0, y: -245 },
+    { x: -188, y: 0 },
+    { x: 0, y: 195 },
+  ],
+};
+export const courses: Course[] = [firstFlight, lunarOrbit];
+export type Course = typeof lunarOrbit & { hint?: string };
 export function advance(
+  { gates, gateRadius }: Course,
   index: number,
   from: { x: number; y: number },
   to: { x: number; y: number },
@@ -24,6 +36,7 @@ export function advance(
 }
 
 export function drawGate(
+  { gates, gateRadius }: Course,
   c: CanvasRenderingContext2D,
   index: number,
   scale: number,

@@ -1,5 +1,5 @@
 import { launch, gravity, dt, radius, step } from "./physics";
-import { advance, courseRadius, drawGate, gates } from "./course";
+import { advance, drawGate, type Course } from "./course";
 import { moon, fighter } from "./lunar";
 import { sky } from "./art";
 
@@ -7,11 +7,17 @@ export function fly(
   canvas: HTMLCanvasElement,
   hud: HTMLElement,
   started: boolean,
+  course: Course,
+  onWin: (won: boolean) => void,
 ) {
   const c = canvas.getContext("2d")!;
   const globe = moon();
+  const { gates, gateRadius } = course;
+  const courseRadius =
+    Math.max(...gates.map(({ x, y }) => Math.hypot(x, y))) + gateRadius;
   let index = 0;
-  const result = hud.querySelector<HTMLElement>(".result")!;
+  const result = hud.querySelector<HTMLElement>(".impact")!;
+  const hint = hud.querySelector<HTMLElement>(".mission span")!;
   const mission = hud.querySelector(".mission strong")!;
   let background: HTMLCanvasElement;
   let ship = launch(),
@@ -55,6 +61,7 @@ export function fly(
   function reset() {
     clear();
     ship = launch();
+    onWin(false);
     index = 0;
     trail = [];
     zoom = 1;
@@ -158,7 +165,10 @@ export function fly(
       const thrust = burning ? 95 : 0;
       const before = { x: ship.x, y: ship.y };
       step(ship, thrust * Math.cos(dir), thrust * Math.sin(dir));
-      if (!ship.crashed) index = advance(index, before, ship);
+      if (!ship.crashed) {
+        index = advance(course, index, before, ship);
+        if (index === gates.length) onWin(true);
+      }
       trail.push({ x: ship.x, y: ship.y });
       if (trail.length > 260) trail.shift();
       elapsed -= dt;
@@ -181,7 +191,7 @@ export function fly(
     c.strokeStyle = future.crashed ? "#ff725e" : "#80eaffbc";
     c.stroke();
     c.setLineDash([]);
-    gates.forEach((_, i) => drawGate(c, i, scale, index));
+    gates.forEach((_, i) => drawGate(course, c, i, scale, index));
     c.strokeStyle = "#4eeaff";
     for (let i = 1; i < trail.length; i++) {
       c.globalAlpha = i / trail.length;
@@ -207,10 +217,11 @@ export function fly(
       if (readouts[i].textContent !== text) readouts[i].textContent = text;
     });
     const won = index === gates.length;
-    const text = won ? "Course complete" : ship.crashed ? "Lunar impact" : "";
+    const text = ship.crashed ? "Lunar impact" : "";
     if (result.textContent !== text) result.textContent = text;
     const progress = index + " / " + gates.length;
     if (mission.textContent !== progress) mission.textContent = progress;
+    hint.hidden = !course.hint || index !== 1 || ship.crashed;
     const state = !started
       ? "Ready"
       : won

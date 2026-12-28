@@ -4,13 +4,11 @@ import Footer from "./components/footer/Footer";
 import { lazy, Suspense } from "react";
 import { useMatch } from "react-router-dom";
 
-const Periapsis = import.meta.env.DEV
-  ? lazy(() => import("./pages/games/periapsis/Periapsis"))
-  : null;
+const Periapsis = lazy(() => import("./pages/games/periapsis/Periapsis"));
 
 const App = () => {
   const playground = useMatch("/thrust-away");
-  if (Periapsis && playground) {
+  if (playground) {
     return (
       <Suspense fallback={null}>
         <Periapsis />

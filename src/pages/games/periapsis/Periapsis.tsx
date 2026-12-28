@@ -1,3 +1,6 @@
+import { courses } from "./course";
+import { FaTrophy, FaStar } from "react-icons/fa";
+import PageMeta from "../../../components/page-meta/PageMeta";
 import { Music } from "./Music";
 import { FiPause, FiPlay, FiRotateCcw, FiLogOut } from "react-icons/fi";
 import { useEffect, useRef, useState } from "react";
@@ -8,6 +11,12 @@ import "./periapsis.scss";
 export default function Periapsis() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const hud = useRef<HTMLDivElement>(null);
+  const restart = useRef<HTMLButtonElement>(null);
+  const [level, setLevel] = useState(0);
+  const [won, setWon] = useState(false);
+  const course = courses[level];
+  const next = courses[level + 1];
+  const title = "0" + (level + 1) + " · " + course.name;
   const [started, setStarted] = useState(false);
   useEffect(() => {
     if (started) return;
@@ -32,14 +41,21 @@ export default function Periapsis() {
     window.addEventListener("keydown", start);
     return () => window.removeEventListener("keydown", start);
   }, [started]);
-  useEffect(() => fly(canvas.current!, hud.current!, started), [started]);
+  useEffect(
+    () => fly(canvas.current!, hud.current!, started, course, setWon),
+    [started, course],
+  );
   return (
     <main className="periapsis" ref={hud}>
+      <PageMeta
+        title="Thrust Away!"
+        description="Pilot a spacecraft through orbital gates around the moon."
+      />
       <canvas ref={canvas} aria-label="Spacecraft orbiting the moon" />
       <header>
         <div>
           <h1>Thrust Away!</h1>
-          <small>01 · Lunar orbit</small>
+          <small>{title}</small>
         </div>
         <nav>
           <Music started={started} />
@@ -49,6 +65,7 @@ export default function Periapsis() {
             <span>Pause</span>
           </button>
           <button
+            ref={restart}
             data-reset
             disabled={!started}
             aria-label="Restart"
@@ -66,9 +83,13 @@ export default function Periapsis() {
       {!started && (
         <button className="briefing" onClick={() => setStarted(true)}>
           <span className="briefing-card">
-            <small>01 / Lunar orbit</small>
-            <strong>Fly through all 3 gates</strong>
-            <span>Follow the numbers. Aim for the glowing green gate.</span>
+            <small>{title}</small>
+            <strong>Fly through {course.gates.length} gates</strong>
+            <span>
+              {level === 0
+                ? "Coast through gate 1, then steer toward gate 2."
+                : "Follow the numbers. Aim for the glowing green gate."}
+            </span>
             <span>Avoid the moon. A red path means impact.</span>
             <b>
               <FiPlay /> Press any key or tap to launch
@@ -77,9 +98,44 @@ export default function Periapsis() {
         </button>
       )}
       <div className="mission" hidden={!started}>
-        Gates · <strong>0 / 3</strong>
+        Gates · <strong>0 / {course.gates.length}</strong>
+        <span hidden>{course.hint}</span>
       </div>
-      <div className="result" role="status"></div>
+      <div className="result impact" role="status"></div>
+      {won && (
+        <div className="victory">
+          <div className="victory-emblem" aria-hidden="true">
+            <FaStar />
+            <FaTrophy />
+            <FaStar />
+          </div>
+          <div role="status">
+            <h2>{next ? "Mission complete!" : "Victory!"}</h2>
+            <p>
+              {course.name} · All {course.gates.length} gates cleared
+            </p>
+          </div>
+          <button
+            onClick={() => {
+              if (next) {
+                setWon(false);
+                setStarted(false);
+                setLevel(level + 1);
+              } else {
+                restart.current?.click();
+              }
+            }}
+          >
+            {next ? (
+              <>Next · {next.name} →</>
+            ) : (
+              <>
+                <FiRotateCcw /> Fly again
+              </>
+            )}
+          </button>
+        </div>
+      )}
       <aside>
         <output />
       </aside>
