@@ -1,5 +1,5 @@
 import AboutMeBox from "../../components/about-me-boxes/AboutMeBox";
-import Banner from "../../components/banner/Banner";
+import AboutGallery from "./AboutGallery";
 import SkillBox from "../../components/skill-box/SkillBox";
 import PageMeta from "../../components/page-meta/PageMeta";
 import "./about.scss";
@@ -64,7 +64,7 @@ const About = () => {
           </ul>
         </div>
       </div>
-      <Banner />
+      <AboutGallery />
       <div className="about-intro about-section-gap">
         <div className="about-me-block">
           <h2>What Makes Me Different</h2>

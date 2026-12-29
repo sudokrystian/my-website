@@ -1,0 +1,166 @@
+@use "../../variables" as *;
+
+.about-gallery {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: min(90%, 680px, max(510px, 72svh));
+  margin-inline: auto;
+  padding: clamp(6px, 1vw, 12px);
+  border: 1px solid rgba($orbit-cyan, 0.26);
+  border-radius: 24px;
+  background: linear-gradient(150deg, $midnight, #09162d);
+  box-shadow: 0 16px 60px #01061580, 0 0 48px #308ad71c;
+
+  .gallery-track {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: 16px;
+    background: #070f21;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    min-width: 0;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .gallery-slide {
+    position: relative;
+    flex: 0 0 100%;
+    display: grid;
+    place-items: center;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .gallery-caption {
+    grid-column: 1 / -1;
+    display: grid;
+    align-items: center;
+    margin: 0;
+    padding: 18px 10px 0;
+    text-align: center;
+    text-wrap: balance;
+    color: $starlight;
+    font-weight: 500;
+    line-height: 1.4;
+
+    // Let the longest caption size the row so the controls stay still.
+    [aria-hidden] {
+      grid-area: 1 / 1;
+    }
+
+    [aria-hidden="true"] {
+      visibility: hidden;
+    }
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    font-size: 20px;
+    background: $midnight;
+    border: 1px solid rgba($orbit-cyan, 0.4);
+    color: $starlight;
+    touch-action: manipulation;
+
+    &:hover,
+    &:focus-visible {
+      color: $orbit-cyan;
+      border-color: currentColor;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid $orbit-cyan;
+    outline-offset: 2px;
+  }
+
+  .gallery-prev {
+    justify-self: start;
+  }
+
+  .gallery-next {
+    justify-self: end;
+  }
+
+  .gallery-dots {
+    display: flex;
+    justify-content: center;
+
+    button {
+      width: clamp(30px, 8vw, 40px);
+      border: none;
+      background: transparent;
+      color: #8197b8;
+
+      &::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      &:hover,
+      &[aria-current] {
+        color: $orbit-cyan;
+      }
+
+      &[aria-current]::after {
+        width: 12px;
+        height: 12px;
+        box-shadow: 0 0 14px #38c5ff99;
+      }
+    }
+  }
+
+  @media (min-width: 740px) {
+    width: min(100% - 190px, 680px, max(510px, 72svh));
+
+    .gallery-prev,
+    .gallery-next {
+      grid-row: 1;
+      width: 50px;
+      height: 50px;
+    }
+
+    .gallery-prev {
+      grid-column: 1;
+      translate: -180% 0;
+    }
+
+    .gallery-next {
+      grid-column: 3;
+      translate: 180% 0;
+    }
+
+    .gallery-dots {
+      grid-column: 2;
+    }
+  }
+}
