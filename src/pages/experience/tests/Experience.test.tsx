@@ -2,6 +2,26 @@ import { render, screen, within } from "@testing-library/react";
 import { experienceDetails } from "../../../constants/experienceData";
 import Experience from "../Experience";
 
+it("links each company to its own timeline entry and back to the shortcuts", () => {
+  render(<Experience />);
+  const nav = screen.getByRole("navigation", { name: "Companies" });
+  const links = within(nav).getAllByRole("link");
+  expect(links).toHaveLength(experienceDetails.length);
+
+  experienceDetails.forEach(({ id, company }, index) => {
+    const shortcut = links[index];
+    expect(shortcut).toHaveAccessibleName(company);
+    expect(shortcut).toHaveAttribute("href", `#${id}`);
+    const entry = within(document.getElementById(id)!);
+    expect(
+      entry.getByRole("heading", { name: company, level: 2 }),
+    ).toBeVisible();
+    expect(
+      entry.getByRole("link", { name: "Back to companies" }),
+    ).toHaveAttribute("href", `#${nav.id}`);
+  });
+});
+
 it("keeps all roles, sections and technology badges in their original order", () => {
   render(<Experience />);
   const timeline = screen.getByRole("list", { name: "Career timeline" });

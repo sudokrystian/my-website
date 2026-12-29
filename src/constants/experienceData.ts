@@ -16,6 +16,7 @@ export interface ExperienceSummary {
 }
 
 export interface ExperienceDetail {
+  id: string;
   company: string;
   logo: string;
   date: string;
@@ -72,6 +73,7 @@ export const experienceSummaries: ExperienceSummary[] = [
 
 export const experienceDetails: ExperienceDetail[] = [
   {
+    id: "stibo-systems",
     company: "Stibo Systems",
     logo: stibo,
     date: "08/2022 – now",
@@ -114,6 +116,7 @@ export const experienceDetails: ExperienceDetail[] = [
     ],
   },
   {
+    id: "via",
     company: "VIA University College",
     logo: via,
     date: "09/2021 – 09/2022",
@@ -140,6 +143,7 @@ export const experienceDetails: ExperienceDetail[] = [
     ],
   },
   {
+    id: "cern",
     company: "CERN",
     logo: cern,
     date: "08/2020 – 09/2021",
@@ -193,6 +197,7 @@ export const experienceDetails: ExperienceDetail[] = [
     ],
   },
   {
+    id: "holme-gruppen",
     company: "Holme Gruppen ASP",
     logo: holme,
     date: "04/2019 – 08/2020",

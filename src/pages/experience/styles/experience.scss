@@ -1,8 +1,9 @@
 @use "../../../variables" as *;
 
 .experience-page {
+  --header-height: 74px;
   isolation: isolate;
-  padding: 74px 0 calc(var(--footer-height) + 70px);
+  padding: var(--header-height) 0 calc(var(--footer-height) + 40px);
   background:
     radial-gradient(ellipse min(70vw, 1000px) 540px at 72% 180px, #28246b55, transparent),
     url("../../../assets/stars.svg") center top,
@@ -11,7 +12,18 @@
   font: 400 clamp(16px, 1.4vw, 18px) / 1.7 system-ui, sans-serif;
 
   @media (max-width: 960px) {
-    padding-top: 60px;
+    --header-height: 60px;
+  }
+
+  .experience-navigation,
+  .career-timeline > li {
+    scroll-margin-top: calc(var(--header-height) + 22px);
+
+    &:focus-visible {
+      outline: 2px solid $orbit-cyan;
+      outline-offset: 6px;
+      border-radius: 16px;
+    }
   }
 
   .experience-content {
@@ -24,7 +36,7 @@
     --marker: 28px;
     position: relative;
     display: grid;
-    gap: clamp(32px, 4vw, 56px);
+    gap: clamp(18px, 2vw, 32px);
     list-style: none;
     padding: 0 0 0 var(--rail);
     margin: 0;
@@ -63,6 +75,11 @@
       height: 1px;
       background: linear-gradient(90deg, #74d7ff55, transparent);
     }
+  }
+
+  .career-timeline > li:target .career-star {
+    border-color: $starlight;
+    box-shadow: 0 0 20px #3fcaffaa;
   }
 
   .career-star {
