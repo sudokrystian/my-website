@@ -17,6 +17,14 @@
   inset: 0;
   pointer-events: none;
 
+  // Keep the planet's bright rim clear of the social icons.
+  @media (max-width: 760px), (orientation: portrait) {
+    mask-image: linear-gradient(
+      black calc(100% - var(--footer-height) - 8px),
+      #0003 calc(100% - var(--footer-height) + 22px)
+    );
+  }
+
   img {
     display: block;
     width: 100%;
