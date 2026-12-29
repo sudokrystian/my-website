@@ -294,11 +294,23 @@
     text-shadow: 0 4px #167080;
   }
   p,
-  &.briefing-card > span:not(.mission-emblem) {
+  &.briefing-card > span:not(.mission-emblem, .scoreboard, .invasion-alert) {
     display: block;
     margin: 0;
     font: 500 clamp(13px, 1.15vw, 24px)/1.5 system-ui;
     color: #baddf5;
+  }
+  .invasion-alert {
+    display: block;
+    margin-top: clamp(6px, 1.2vh, 18px);
+    color: #a4ff59;
+    text-shadow: 0 0 0.75em #79ff3966;
+    font: 800 clamp(13px, 1.15vw, 24px)/1.2 system-ui;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    & + strong {
+      margin-top: 0.1em;
+    }
   }
   button,
   b {
@@ -353,6 +365,77 @@
     animation: mission-arrival 0.45s ease-out both;
     .mission-emblem {
       animation: mission-arrival 0.5s 0.13s ease-out both;
+    }
+  }
+}
+.periapsis .scoreboard {
+  display: block;
+  width: min(100%, 30em);
+  margin: clamp(12px, 2.4vh, 32px) auto 0;
+  font: 500 clamp(12px, 1.05vw, 22px)/1.45 system-ui;
+  color: #baddf5;
+  font-variant-numeric: tabular-nums;
+  .score-title {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    text-transform: uppercase;
+    font-weight: 750;
+    letter-spacing: 0.16em;
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      border-top: 1px solid #82e9fc45;
+    }
+  }
+  .score-list {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.5em;
+    > span {
+      width: 33.33%;
+      & + span {
+        border-left: 1px solid #82e9fc45;
+      }
+    }
+  }
+  .rank {
+    margin-right: 0.35em;
+    color: #ffda69;
+    font-weight: 800;
+  }
+  .score-time {
+    display: block;
+    font-weight: 750;
+    font-size: 1.2em;
+    color: white;
+  }
+  [aria-current="true"] .score-time {
+    color: #66ffcb;
+  }
+}
+@media (max-height: 480px), (max-width: 460px) and (max-height: 600px) {
+  .periapsis .mission-panel:has(.scoreboard) {
+    .mission-emblem {
+      display: none;
+    }
+    .scoreboard {
+      margin-top: 6px;
+    }
+    .score-list {
+      margin-top: 0;
+    }
+    @media (max-height: 340px) {
+      padding-block: 4px;
+      &.briefing-card {
+        strong {
+          margin-block: 0;
+        }
+        b {
+          margin-block: 5px 8px;
+        }
+      }
     }
   }
 }

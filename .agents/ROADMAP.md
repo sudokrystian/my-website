@@ -22,6 +22,7 @@ Keep the React and Vite site on Firebase. Give visitors two clear paths from the
 
 **Campaign idea for review** — six Solar System levels followed by a final boss in open space beyond the Solar System.
 
+- [x] Introduce the alien invasion and the goal of escaping the Solar System alongside the launch instructions in the **First Flight** briefing.
 - Level 3, **Poultry in Motion** (Jupiter), introduces a chicken astronaut on alternating horizontal paths.
 - Level 4, **Lord of the Wings** (Saturn), has five gates and a repeating sequence of horizontal crossings and diagonal dives. The rings are decorative. Chickens that hit Saturn burst into feathers.
 - Level 5, **Uranus**, starts with a development-only planet preview. Review the artwork before adding the [golden chicken and lightning bolts](decisions/0002-uranus-pickups.md). Review collection separately before implementing short boosts and tuning a wider course.

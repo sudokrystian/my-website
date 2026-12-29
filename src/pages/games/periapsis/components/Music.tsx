@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { readSetting, writeSetting } from "../game/storage";
 import { FiVolume2, FiVolumeX } from "react-icons/fi";
 import squawk from "../assets/sounds/squawk.wav";
 import chickenImpact from "../assets/sounds/chicken-impact.wav";
@@ -23,7 +24,7 @@ export function Music({
   const player = useRef<HTMLAudioElement>(null);
   const [track, setTrack] = useState(0);
   const [muted, setMuted] = useState(
-    () => localStorage.getItem("periapsis.muted") === "true",
+    () => readSetting("periapsis.muted") === "true",
   );
   useEffect(() => {
     const audio = player.current!;
@@ -65,7 +66,7 @@ export function Music({
         title={label}
         onClick={(event) => {
           if (event.detail > 0) event.currentTarget.blur();
-          localStorage.setItem("periapsis.muted", String(!muted));
+          writeSetting("periapsis.muted", String(!muted));
           setMuted(!muted);
         }}
       >

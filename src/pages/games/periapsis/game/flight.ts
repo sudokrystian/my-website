@@ -24,6 +24,8 @@ import { sky } from "../rendering/art";
 import { createChicken } from "./chicken";
 
 export type FlightResult = "victory" | "chicken" | "planet" | "belt" | null;
+export type FlightOutcome =
+  [Exclude<FlightResult, "victory">] | ["victory", centiseconds: number];
 
 function renderPlanet(body: Course["body"]) {
   if (import.meta.env.DEV && body === "Uranus") return uranus();
@@ -38,7 +40,7 @@ export function fly(
   hud: HTMLElement,
   started: boolean,
   course: Course,
-  onResult: (result: FlightResult) => void,
+  onResult: (...args: FlightOutcome) => void,
 ) {
   const c = canvas.getContext("2d")!;
   const explosion = hud.querySelector<HTMLAudioElement>("[data-explosion]")!;
@@ -67,6 +69,7 @@ export function fly(
   let angle = -Math.PI / 2,
     paused = false,
     elapsed = 0,
+    ticks = 0,
     previous = performance.now(),
     frame = 0;
   const keys = new Set<string>();
@@ -122,6 +125,7 @@ export function fly(
     angle = -Math.PI / 2;
     paused = false;
     elapsed = 0;
+    ticks = 0;
   }
   function pause() {
     if (!started || ship.crashed || index === gates.length) return;
@@ -235,6 +239,7 @@ export function fly(
       const thrust = burning || pendingTap ? 95 : 0;
       pendingTap = false;
       const before = { x: ship.x, y: ship.y };
+      ticks++;
       const impact = step(ship, thrust * Math.cos(dir), thrust * Math.sin(dir));
       if (impact) {
         chicken?.silence();
@@ -253,7 +258,7 @@ export function fly(
         index = advance(course, index, before, ship);
         if (index === gates.length) {
           chicken?.silence();
-          onResult("victory");
+          onResult("victory", Math.round(ticks * dt * 100));
         }
       }
       if (ship.crashed || index === gates.length) clear();

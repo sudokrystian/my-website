@@ -10,9 +10,24 @@ import {
   FiRotateCcw,
   FiRotateCw,
 } from "react-icons/fi";
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from "react";
 import { Link } from "react-router-dom";
-import { fly, type FlightResult } from "./game/flight";
+import { fly, type FlightOutcome, type FlightResult } from "./game/flight";
+import {
+  formatTime,
+  loadScores,
+  saveScore,
+  total,
+  type Run,
+} from "./game/scores";
+import { Scoreboard } from "./components/Scoreboard";
 import chickenFlu from "./assets/images/chicken-flu.svg";
 import explodingShip from "./assets/images/exploding-ship.svg";
 import meteor from "./assets/images/meteor.svg";
@@ -33,6 +48,22 @@ export default function Periapsis() {
   const next = courses[level + 1];
   const title = "0" + (level + 1) + " · " + course.name;
   const [started, setStarted] = useState(false);
+  const [scores, setScores] = useState(loadScores);
+  const [run, setRun] = useState<Run | null>(null);
+  const [practice, setPractice] = useState(false);
+  const unranked =
+    practice || (import.meta.env.DEV && course.body === "Uranus");
+  const finish = useEffectEvent((...[outcome, time]: FlightOutcome) => {
+    if (outcome === "victory" && !unranked) {
+      const completed = {
+        id: run?.id ?? Date.now(),
+        times: [...(run?.times.slice(0, level) ?? []), time],
+      };
+      setRun(completed);
+      setScores(saveScore(scores, completed));
+    }
+    setResult(outcome);
+  });
   useEffect(() => {
     if (started) return;
     function start(e: KeyboardEvent) {
@@ -57,7 +88,10 @@ export default function Periapsis() {
     return () => window.removeEventListener("keydown", start);
   }, [started]);
   useEffect(
-    () => fly(canvas.current!, hud.current!, started, course, setResult),
+    () =>
+      fly(canvas.current!, hud.current!, started, course, (...args) =>
+        finish(...args),
+      ),
     [started, course],
   );
   return (
@@ -104,9 +138,11 @@ export default function Periapsis() {
               <FaRocket />
               <FaStar />
             </span>
-            <strong>{course.name}</strong>
-            <span>Coast through gate 1, then steer toward gate 2.</span>
+            <span className="invasion-alert">Aliens are invading!</span>
+            <strong>Escape the Solar System!</strong>
+            <span>Coast through gate 1, then aim for gate 2.</span>
             <span>Avoid {course.body}. A red path means impact.</span>
+            <Scoreboard scores={scores} />
             <b>
               <FiPlay />
               <span className="launch-default">
@@ -121,6 +157,7 @@ export default function Periapsis() {
         <Suspense fallback={null}>
           <DevLevelPicker
             onLaunch={(index) => {
+              setPractice(true);
               setLevel(index);
               setStarted(true);
             }}
@@ -172,16 +209,21 @@ export default function Periapsis() {
           <div role="status">
             <h2>{next ? "Mission complete!" : "Victory!"}</h2>
             <p>
-              {course.name} · All {course.gates.length} gates cleared
+              {unranked || !run
+                ? "Nice flying, pilot! Every gate cleared."
+                : `${course.name} · ${formatTime(run.times[level])} · Total ${formatTime(total(run))}`}
             </p>
           </div>
+          {!unranked && <Scoreboard scores={scores} current={run} />}
           <button
             onClick={() => {
+              setResult(null);
               if (next) {
-                setResult(null);
                 setLevel(level + 1);
               } else {
-                restart.current?.click();
+                setRun(null);
+                setPractice(false);
+                setLevel(0);
               }
             }}
           >
@@ -189,7 +231,7 @@ export default function Periapsis() {
               <>Next · {next.name} →</>
             ) : (
               <>
-                <FiRotateCcw /> Fly again
+                <FiRotateCcw /> New run
               </>
             )}
           </button>
