@@ -1,9 +1,9 @@
-import AboutMeBox from "../../components/about-me-boxes/AboutMeBox";
-import AboutGallery from "./AboutGallery";
-import AboutSkills from "./AboutSkills";
+import AboutMeBox from "./components/AboutMeBox";
+import AboutGallery from "./components/AboutGallery";
+import AboutSkills from "./components/AboutSkills";
 import PageMeta from "../../components/page-meta/PageMeta";
-import "./about.scss";
-import HobbiesSection from "../../components/hobbies-section/HobbiesSection";
+import "./styles/about.scss";
+import HobbiesSection from "./components/HobbiesSection";
 import {
   experienceSummaries,
   educationData,

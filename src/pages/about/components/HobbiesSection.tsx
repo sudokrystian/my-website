@@ -8,7 +8,7 @@ import {
 } from "react-icons/fa";
 import { TbGoGame } from "react-icons/tb";
 import { MdPsychology } from "react-icons/md";
-import "./hobbies-section.scss";
+import "../styles/hobbies-section.scss";
 import { useState } from "react";
 
 const hobbies = [

@@ -1,11 +1,11 @@
 import { useReducer, useRef } from "react";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa";
-import kluska from "../../assets/my_pictures/new/kluska.webp";
-import sea from "../../assets/my_pictures/new/sea.webp";
-import beer from "../../assets/my_pictures/new/beer.webp";
-import iceland from "../../assets/my_pictures/new/iceland.webp";
-import cave from "../../assets/my_pictures/new/cave.webp";
-import "./about-gallery.scss";
+import kluska from "../../../assets/my_pictures/new/kluska.webp";
+import sea from "../../../assets/my_pictures/new/sea.webp";
+import beer from "../../../assets/my_pictures/new/beer.webp";
+import iceland from "../../../assets/my_pictures/new/iceland.webp";
+import cave from "../../../assets/my_pictures/new/cave.webp";
+import "../styles/about-gallery.scss";
 
 const photos = [
   {

@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
-import { techIcons } from "../../constants/techIcons";
-import About from "./About";
+import { techIcons } from "../../../constants/techIcons";
+import About from "../About";
 
 it("links each About shortcut to the matching section", () => {
   render(<About />);

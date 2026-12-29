@@ -1,4 +1,4 @@
-import { techIcons } from "../../constants/techIcons";
+import { techIcons } from "../../../constants/techIcons";
 
 // Keep the dark-background icon colors local to About.
 const groups = {

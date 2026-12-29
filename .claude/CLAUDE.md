@@ -38,7 +38,7 @@ All of `lint`, `test:run`, and `build` must pass before deploying. The CI pipeli
 
 - **Framework**: Vitest + React Testing Library + jsdom
 - **Setup**: `vitest.config.ts` merges with `vite.config.ts`. Global setup in `src/test/setup.ts`.
-- **Pattern**: Test files live next to their component (`SkillBox.test.tsx` beside `SkillBox.tsx`)
+- **Pattern**: Shared components keep their tests alongside the component. Larger pages such as About and Periapsis use a local `tests/` folder.
 - **Mocking**: Components using particles, Unity, or SVG imports (`*.svg?react`) must be mocked in tests. Lazy-loaded route tests use `findByText` (async) instead of `getByText`.
 - **Tetris game logic**: Pure functions extracted to `tetrisHelpers.ts` for unit testing. The component uses `useRef` for mutable game state to avoid stale closures in intervals/event handlers.
 
@@ -57,16 +57,18 @@ src/
   components/
     header/             # Fixed navbar with mobile hamburger menu
     footer/             # Social media links
-    banner/             # Image carousel on About page
     skill-box/          # Technology pill badges
     project-card/       # Portfolio project cards
-    about-me-boxes/     # Quick-nav boxes on About page
-    hobbies-section/    # Hobby cards with hover animations
     particles/          # tsparticles background (capped at 2560px)
     falling-blocks/     # CSS-only falling tetromino animation (unused POC)
   pages/
     home/               # Landing page with particles + CTA buttons
     about/              # Bio, experience summary, skills, education, hobbies
+      About.tsx         # Route entry point
+      assets/           # Earth and stars
+      components/       # Gallery, section navigation, skills and hobbies
+      styles/           # Page and component styles
+      tests/            # Page and gallery tests
     experience/         # Detailed work experience with tech images
     portfolio/          # Project cards grid with particles background
     project/            # Single project detail (navigates via location.state)

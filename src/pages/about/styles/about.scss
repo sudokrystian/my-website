@@ -1,4 +1,4 @@
-@use "../../variables" as *;
+@use "../../../variables" as *;
 
 $padding-sides: 100px;
 $padding-sides-mobile: 20px;
@@ -12,7 +12,7 @@ $padding-sides-mobile: 20px;
   padding: 74px 0 70px;
   background:
     radial-gradient(ellipse 42% 430px at 78% 370px, #10356888, transparent),
-    url("./stars.svg") center top,
+    url("../assets/stars.svg") center top,
     #070f21;
   font: 400 clamp(16px, 1.4vw, 18px) / 1.7 system-ui, sans-serif;
   color: #c0d0e7;
@@ -57,7 +57,7 @@ $padding-sides-mobile: 20px;
       top: 48%;
       right: -2%;
       translate: 0 -50%;
-      background: url("./earth.webp") center / contain no-repeat;
+      background: url("../assets/earth.webp") center / contain no-repeat;
       mix-blend-mode: lighten;
       mask-image: radial-gradient(closest-side, black 90%, transparent);
       opacity: 0.88;

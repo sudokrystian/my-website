@@ -5,7 +5,7 @@ import {
   FaGamepad,
 } from "react-icons/fa";
 import { FiArrowDown } from "react-icons/fi";
-import "./about-me-box.scss";
+import "../styles/about-me-box.scss";
 
 const sections = [
   { id: "experience-div", label: "Experience", icon: FaBriefcase },

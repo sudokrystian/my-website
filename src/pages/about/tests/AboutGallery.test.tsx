@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import AboutGallery from "./AboutGallery";
+import AboutGallery from "../components/AboutGallery";
 
 function renderGallery() {
   const { container } = render(<AboutGallery />);
