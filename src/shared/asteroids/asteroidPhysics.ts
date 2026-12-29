@@ -1,4 +1,4 @@
-// Positions are CSS pixels from the centre of the welcome row, velocities px/s.
+// Positions are CSS pixels from the centre of the field, velocities px/s.
 type Point = { x: number; y: number };
 export type Body = Point & { vx: number; vy: number; radius: number };
 export type Area = { width: number; height: number };
@@ -89,9 +89,27 @@ export function visibility(
   content: Area,
   fadeDistance = 54,
   centerY = 0,
+  centerX = 0,
 ) {
-  const dx = Math.max(0, Math.abs(body.x) - content.width / 2);
+  const dx = Math.max(0, Math.abs(body.x - centerX) - content.width / 2);
   const dy = Math.max(0, Math.abs(body.y - centerY) - content.height / 2);
   const gap = Math.hypot(dx, dy) - body.radius;
   return 0.06 + 0.94 * Math.max(0, Math.min(1, gap / fadeDistance));
+}
+
+export function resolveCollisions(
+  rocks: { body: Body; active: boolean; shatter: () => void }[],
+) {
+  for (let i = 0; i < rocks.length; i++) {
+    const a = rocks[i];
+    if (!a.active) continue;
+    for (let j = 0; j < i; j++) {
+      const b = rocks[j];
+      if (!b.active || !collide(a.body, b.body)) continue;
+      a.active = b.active = false;
+      a.shatter();
+      b.shatter();
+      break;
+    }
+  }
 }

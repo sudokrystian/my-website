@@ -1,11 +1,12 @@
 import {
   advance,
   collide,
+  resolveCollisions,
   hitsVoyager,
   swipe,
   visibility,
   type Body,
-} from "../motion/asteroidPhysics";
+} from "../asteroidPhysics";
 
 const area = { width: 1000, height: 800 };
 function rock(props: Partial<Body> = {}): Body {
@@ -71,4 +72,14 @@ it("fades every trajectory against the reading area", () => {
   expect(visibility(rock(), area)).toBeCloseTo(0.06);
   expect(visibility(rock({ x: 540 }), area)).toBeGreaterThan(0.06);
   expect(visibility(rock({ y: 490 }), area)).toBe(1);
+});
+
+it("breaks a pair once and ignores inactive rocks", () => {
+  const rocks = [false, true, true, true].map((active) => ({
+    active,
+    body: rock(),
+    shatter: vi.fn(),
+  }));
+  resolveCollisions(rocks);
+  expect(rocks.map((r) => r.shatter.mock.calls.length)).toEqual([0, 1, 1, 0]);
 });

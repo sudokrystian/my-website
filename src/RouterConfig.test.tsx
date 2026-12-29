@@ -2,7 +2,9 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import RouterConfig from "./RouterConfig";
 
-vi.mock("./components/particles/MyParticles", () => ({ default: () => null }));
+vi.mock("./pages/projects/motion/projectField", () => ({
+  startProjectField: vi.fn(),
+}));
 vi.mock("./components/page-meta/PageMeta", () => ({ default: () => null }));
 vi.mock("./pages/home/Home", () => ({
   default: () => <div>Home Page</div>,

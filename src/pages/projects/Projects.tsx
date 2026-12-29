@@ -1,10 +1,11 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { FaArrowRight } from "react-icons/fa";
 import { Link, useLocation } from "react-router-dom";
 import cover from "../../assets/books/front_cover_min.jpg";
 import PageMeta from "../../components/page-meta/PageMeta";
 import ProjectCard from "../../components/project-card/ProjectCard";
 import projects from "../../shared/data/projectData";
+import ProjectAsteroids from "./components/ProjectAsteroids";
 import "./styles/projects.scss";
 
 const BooksBanner = () => (
@@ -32,6 +33,7 @@ const BooksBanner = () => (
 );
 
 export default function Projects() {
+  const gallery = useRef<HTMLDivElement>(null);
   const { hash } = useLocation();
 
   useEffect(() => {
@@ -50,8 +52,13 @@ export default function Projects() {
         title="Projects"
         description="Explore Krystian’s software projects, from games and web apps to REST APIs and embedded systems, and his fantasy novel Island of Peace."
       />
-      <h1 className="orbit-title">Projects</h1>
-      <div className="projects-gallery">
+      <div className="projects-heading">
+        <h1 className="orbit-title">
+          <span>Projects</span>
+        </h1>
+        <ProjectAsteroids gallery={gallery} />
+      </div>
+      <div className="projects-gallery" ref={gallery}>
         {cards.slice(0, 3)}
         <BooksBanner />
         {cards.slice(3)}

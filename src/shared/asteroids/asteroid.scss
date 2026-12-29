@@ -1,0 +1,103 @@
+@use "../../variables" as *;
+
+.asteroid-drift {
+  button {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    display: grid;
+    place-items: center;
+    width: max(44px, var(--size));
+    aspect-ratio: 1;
+    height: auto;
+    border: 0;
+    border-radius: 50%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    touch-action: manipulation;
+
+    &:focus-visible {
+      outline: 2px solid $orbit-cyan;
+    }
+
+    &[aria-disabled="true"] {
+      pointer-events: none;
+    }
+  }
+
+  .rock,
+  .fragments {
+    opacity: var(--rock-opacity, 0.66);
+    filter: brightness(0.9) blur(0.4px);
+  }
+
+  .rock,
+  .fragments span {
+    display: block;
+    width: var(--size);
+    aspect-ratio: 1;
+    background: url("./asteroids.webp") center var(--texture) / 100% 400%;
+  }
+
+  .fragments {
+    width: var(--size);
+    display: grid;
+    place-items: center;
+    span {
+      grid-area: 1 / 1;
+      width: calc(var(--size) * 0.32);
+    }
+    @for $i from 1 through 7 {
+      span:nth-child(#{$i}) {
+        --angle: #{$i * 51deg};
+        --texture: #{($i % 4) * 33.333%};
+        --travel: #{48px + ($i % 3) * 24px};
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rock {
+      animation:
+        asteroid-spin calc(30s + var(--start) * -30s) linear infinite,
+        asteroid-return 0.7s ease-out;
+    }
+    .fragments span {
+      animation: asteroid-burst 1.65s cubic-bezier(0.15, 0.65, 0.4, 1) forwards;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fragments span {
+      transform: rotate(var(--angle)) translateX(calc(var(--size) * 0.4));
+    }
+  }
+}
+
+@keyframes asteroid-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes asteroid-return {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+@keyframes asteroid-burst {
+  from {
+    transform: rotate(var(--angle));
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    transform: rotate(var(--angle)) translateX(var(--travel)) rotate(240deg)
+      scale(0.35);
+    opacity: 0;
+  }
+}

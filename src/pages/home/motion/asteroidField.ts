@@ -1,14 +1,14 @@
 import {
   advance,
-  collide,
+  resolveCollisions,
   hitsVoyager,
   swipe,
   visibility,
   type Area,
   type Body,
-} from "./asteroidPhysics";
+} from "../../../shared/asteroids/asteroidPhysics";
 
-export type Field = Map<HTMLDivElement, () => void>;
+import type { Field } from "../../../shared/asteroids/Asteroid";
 
 type Cursor = { x: number; y: number; time: number };
 
@@ -148,18 +148,7 @@ export function startField(
       rock.touchingProbe = touching;
     }
 
-    for (let i = 0; !compact && i < rocks.length; i++) {
-      const a = rocks[i];
-      if (!a.active) continue;
-      for (let j = 0; j < i; j++) {
-        const b = rocks[j];
-        if (!b.active || !collide(a.body, b.body)) continue;
-        a.active = b.active = false;
-        a.shatter();
-        b.shatter();
-        break;
-      }
-    }
+    if (!compact) resolveCollisions(rocks);
 
     for (const rock of rocks) paint(rock.element, rock.body);
     paint(voyager, probe);
