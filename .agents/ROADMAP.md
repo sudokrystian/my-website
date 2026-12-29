@@ -1,6 +1,6 @@
-# Portfolio and game development roadmap
+# Portfolio website roadmap
 
-Keep the React and Vite site on Firebase. Give visitors two clear paths from the homepage, one into engineering case studies and one straight into a playable game. Use the first browser game to find a mechanic worth exploring in Unreal.
+Keep the React and Vite site on Firebase. Give visitors two clear paths from the homepage, one into engineering case studies and one straight into a playable game. See the [game roadmap](GAME-ROADMAP.md) for Thrust Away!, Neon Drifter and Unreal Engine.
 
 ## 1. Establish a reliable baseline
 
@@ -16,42 +16,37 @@ Keep the React and Vite site on Firebase. Give visitors two clear paths from the
 - [x] Check the homepage, games catalogue, Tetris and Unity startup in a production preview.
 - [ ] Before the next deployment, check real device controls and Firebase cache headers for the large Unity assets.
 
-## 3. Prototype a gravity racer
+## 3. Midnight Orbit
 
-**Thrust Away!** (internal name Periapsis) starts with First Flight around the Moon and Martian Orbit around Mars. Both use the same flight physics.
+Review each step separately. Preserve the existing URLs and leave professional copy for last.
 
-**Next game task after the website refresh** — give each planet and the Moon its own gravitational strength. Playtesters liked the current difficulty curve. Preserve it as the baseline.
+1. Refresh navigation with the white SK logo, a midnight blue bar, a cyan active indicator and a keyboard-accessible mobile menu.
+2. Review the homepage layout with the current portrait, Thrust Away! and CV buttons.
+3. Prototype the shared space background. Keep the centre calm and put the brightest clouds near the edges. Test readability with real portfolio cards and long experience entries.
+4. Adapt one page at a time. Review the footer and shared components for consistency.
 
-- [ ] Before tuning, record representative flights, clear times and close calls with chickens for each existing level.
-- [ ] Tune one level at a time. Adjust gate positions and chicken trajectories and timing to suit the new gravity. Check that the predicted path still matches the flight.
-- [ ] Compare against the baseline on keyboard and touch, then playtest with people familiar with the current levels before moving on.
+### Palette
 
-**Campaign idea for review** — six Solar System levels followed by a final boss in open space beyond the Solar System.
+Use midnight blue `#0D203D` for navigation, deep space `#070F21` for the background and the existing brand blue `#205081` for emphasis. Use `#F1F6FF` for headings, `#C0D0E7` for body text, `#81CDFF` for highlights, `#74D7FF` for interaction and `#7046C9` for nebula accents.
 
-See [space Easter eggs and the Golden Record conspiracy](easter-eggs.md) for the story reveal and optional sightings by level.
+| Page | Region |
+| --- | --- |
+| Home | Blue and violet nebula with an occasional Voyager flyby |
+| About | Quiet stars and a distant Earth |
+| Work experience | Deep space with minimal motion |
+| Portfolio | Blue nebula and sparse asteroids outside the cards |
+| Other projects | Violet clouds |
+| Games | A livelier asteroid belt |
+| Contact | Sunrise over a distant planet |
 
-- [x] Introduce the alien invasion and the goal of escaping the Solar System alongside the launch instructions in the **First Flight** briefing.
-- Level 3, **Poultry in Motion** (Jupiter), introduces a chicken astronaut on alternating horizontal paths.
-- Level 4, **Lord of the Wings** (Saturn), has five gates and a repeating sequence of horizontal crossings and diagonal dives. The rings are decorative. Chickens that hit Saturn burst into feathers.
-- Level 5, **Uranus**, starts with a development-only planet preview. Review the artwork before adding the [golden chicken and lightning bolts](decisions/0002-uranus-pickups.md). Review collection separately before implementing short boosts and tuning a wider course.
-- Leave level 6 and the boss mechanics open until we have more playtest feedback.
+### Readability and interaction
 
-**Playtest** — watch five people without coaching. Aim for four to clear a gate within a minute and three to voluntarily retry. Record where they lose control. If drifting feels better than orbit planning, try a neon time trial with the same gates and scoring.
+- Keep moving objects away from text and controls. Use opaque reading surfaces where needed. Check contrast against the brightest part of the background.
+- Explore cached nebula artwork, faint twinkling stars, rare shooting stars and slowly rotating asteroids with parallax. Let the pointer repel rocks and clicks split them into fragments without interfering with links, scrolling or text selection.
+- Respect reduced motion, limit mobile rendering costs and pause background work in hidden tabs.
+- Foreshadow the [game sightings](easter-eggs.md) on the homepage. Try Voyager with a glint of its Golden Record, a distant blue Earth or a rare chicken astronaut. Keep the invasion reveal for the game.
 
-**Implementation** — use Canvas 2D and a pure TypeScript simulation with fixed steps, capped catch-up and recorded inputs. Test gravity, collisions, gate order, scoring and restart. React owns menus and lifecycle. Pause on blur, clear held inputs and dispose listeners and animation frames on exit.
-
-**Release** — add touch and keyboard controls, local best runs and a ghost replay. Target 60 fps on named test devices and a restart under one second. Drive cards and lazy routes from shared game metadata, preserving existing URLs. Extract shared game utilities only after a second game needs them.
-
-## 4. Prove the UE5 and MCP workflow
-
-Start a small integration spike once the browser loop is playable. Keep editor automation local and separate from the deployed site.
-
-1. Identify the installed UE5 version, editor project and MCP client. Evaluate bridge compatibility, supported operations and maintenance before choosing a dependency.
-2. Use a disposable project under version control. First read the active map and selected actors. Then create a test gate in a scratch level, inspect its transform, undo and verify the original state. Keep arbitrary command execution outside the initial tool set.
-3. Rebuild one playable orbit in UE5. Compare against recorded browser inputs and sampled positions within a tolerance. Share level data and tuning values where useful. Keep per-frame physics inside the engine.
-4. Publish a short capture and technical write-up alongside the browser game. Decide on distribution after measuring build size, latency and hosting cost. Revisit Gladius as a separate project after this milestone.
-
-## 5. Show engineering judgment
+## 4. Show engineering judgment
 
 - [ ] Introduce Krystian as a Senior Software Engineer. Feature one engineering story and a Play action. Keep CV and contact accessible. Review CV, dates and titles together.
 - [ ] Start with a real Elasticsearch or JVM performance decision from the Stibo experience. Describe the constraint, alternatives, personal contribution, validation and outcome. Use only confirmed, publishable details. Add a second story about architecture or mentoring.

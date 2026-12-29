@@ -5,7 +5,7 @@ description: Implement or tune an approved browser game mechanic, control or ren
 
 # Develop a browser game
 
-Follow the [review workflow](../../rules/review.md). Consult the [roadmap](../../ROADMAP.md) for design context. A planned feature still needs approval before work begins.
+Follow the [review workflow](../../rules/review.md). Consult the [game roadmap](../../GAME-ROADMAP.md) for design context. A planned feature still needs approval before work begins.
 
 Inspect the relevant game under `src/pages/games/`. Work on one observable behavior at a time. For a new physics simulation, keep the update step independent of React and rendering so fixed inputs can be tested with Vitest.
 

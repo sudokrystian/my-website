@@ -17,9 +17,9 @@ vi.mock("../../assets/logo/SK_LOGO-02.svg", () => ({
   default: "logo.svg",
 }));
 
-const renderHeader = () =>
+const renderHeader = (path = "/") =>
   render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[path]}>
       <Header />
     </MemoryRouter>,
   );
@@ -41,10 +41,51 @@ describe("Header", () => {
     expect(screen.getByText("Contact")).toBeInTheDocument();
   });
 
-  it("renders the logo", () => {
+  it("links the logo to the homepage", () => {
     renderHeader();
-    const logo = screen.getByAltText("logo");
-    expect(logo).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "sudokrystian home" }),
+    ).toHaveAttribute("href", "/");
+  });
+
+  it.each([
+    ["/books", "Other projects"],
+    ["/project/example", "Portfolio"],
+    ["/froggers", "Games"],
+    ["/experience", "Work experience"],
+  ])("highlights the current section for %s", (path, title) => {
+    renderHeader(path);
+    expect(screen.getByRole("link", { name: title })).toHaveClass(
+      "active-link",
+    );
+    expect(document.querySelectorAll(".active-link")).toHaveLength(1);
+  });
+
+  it("closes on Escape and returns focus to the toggle", async () => {
+    const user = userEvent.setup();
+    renderHeader();
+    const toggle = screen.getByLabelText("Open menu");
+    // jsdom does not apply the mobile media query.
+    toggle.style.display = "flex";
+    await user.click(toggle);
+    await user.tab();
+    expect(screen.getByText("Home")).toHaveFocus();
+    await user.keyboard("{Escape}");
+    expect(toggle).toHaveFocus();
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("closes after navigation and on outside clicks", async () => {
+    const user = userEvent.setup();
+    renderHeader();
+    const toggle = screen.getByLabelText("Open menu");
+    await user.click(toggle);
+    await user.click(screen.getByText("Games"));
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByText("Games")).toHaveAttribute("aria-current", "page");
+    await user.click(toggle);
+    await user.click(document.body);
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 
   it("toggles mobile menu on click", async () => {
