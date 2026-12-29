@@ -120,6 +120,10 @@
       text-wrap: pretty;
     }
 
+    p + p {
+      margin-top: 0.6em;
+    }
+
     p,
     li:last-child {
       margin-bottom: 0;
@@ -210,8 +214,18 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .about-list {
+    .entry-group {
       grid-column: 2 / -1;
+
+      h4 {
+        margin: 0 0 0.5em;
+        color: $orbit-cyan;
+        font-size: 1.05em;
+        font-weight: 600;
+      }
+    }
+
+    .about-list {
       line-height: 1.55;
 
       li {
@@ -267,7 +281,7 @@
     }
 
     .entry-heading,
-    .about-list {
+    .entry-group {
       grid-column: 1 / -1;
     }
 

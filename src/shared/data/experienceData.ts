@@ -7,12 +7,14 @@ import maskinmesterskole from "../../assets/about/maskinmesterskole.png";
 
 import type { Technology } from "../technologies/technologyBadges";
 
+export type SummaryGroup = { heading?: string; bullets: string[] };
+
 export interface ExperienceSummary {
   company: string;
   logo: string;
   date: string;
   role: string;
-  bullets: string[];
+  groups: SummaryGroup[];
 }
 
 export interface ExperienceDetail {
@@ -39,11 +41,24 @@ export const experienceSummaries: ExperienceSummary[] = [
     company: "Stibo Systems",
     logo: stiboAbout,
     date: "08/2022 – now",
-    role: "Full Stack Senior Software Engineer, System design",
-    bullets: [
-      "Building and optimizing search systems with Java, Elasticsearch and React",
-      "Mentoring junior developers and designing solution architecture",
-      "Bridging backend, DevOps, and deployment teams across projects",
+    role: "Senior Full-Stack Software Engineer · System Design",
+    groups: [
+      {
+        heading: "AI-Assisted Engineering",
+        bullets: [
+          "I use ARTEX to poke holes in our test systems, then patch them before someone else finds them.",
+          "My security work ranges from unsafe frontend routing and risky JavaScript execution on the Java backend to Azure certificates and Keycloak.",
+          "I orchestrate coding agents and write reusable skills, rules, and project instructions in files like CLAUDE.md. I want the next person (or robot) working on my components to know how and why they work.",
+        ],
+      },
+      {
+        heading: "Engineering Foundations",
+        bullets: [
+          "I build and optimize search systems with Java, Elasticsearch, and React.",
+          "I mentor junior developers and design software architecture.",
+          "I bring backend, DevOps, and deployment teams together across projects.",
+        ],
+      },
     ],
   },
   {
@@ -51,10 +66,14 @@ export const experienceSummaries: ExperienceSummary[] = [
     logo: cern,
     date: "08/2020 – 09/2021",
     role: "DevOps, System Design",
-    bullets: [
-      "Author of a new version of CBNG — custom Gradle build tool",
-      "Co-author of Controls Artifact Service — Spring REST service",
-      "Support for Java, Groovy, Kotlin, Bash scripts in legacy applications",
+    groups: [
+      {
+        bullets: [
+          "Author of a new version of CBNG — custom Gradle build tool",
+          "Co-author of Controls Artifact Service — Spring REST service",
+          "Support for Java, Groovy, Kotlin, Bash scripts in legacy applications",
+        ],
+      },
     ],
   },
   {
@@ -62,11 +81,15 @@ export const experienceSummaries: ExperienceSummary[] = [
     logo: holme,
     date: "04/2019 – 08/2020",
     role: "Full Stack Web Developer, System Design",
-    bullets: [
-      "Maintenance and further development of old systems (PHP 5.3)",
-      "Creating automated systems for loans and RKI verification",
-      "Writing custom plugins for WordPress and PrestaShop with PHP 7",
-      "Designing and implementing new websites",
+    groups: [
+      {
+        bullets: [
+          "Maintenance and further development of old systems (PHP 5.3)",
+          "Creating automated systems for loans and RKI verification",
+          "Writing custom plugins for WordPress and PrestaShop with PHP 7",
+          "Designing and implementing new websites",
+        ],
+      },
     ],
   },
 ];
