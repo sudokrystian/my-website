@@ -151,7 +151,7 @@ export const experienceDetails: ExperienceDetail[] = [
           "As a part-time Java instructor, I learned as much from my students as I taught them. Inexperience doesn't always mean being wrong—fresh perspectives often surprised me and challenged my own ways of thinking. It reminded me that even as someone who likes to think outside the box, there's always more room to grow.\n\nTeaching showed me how important communication is in programming. Sometimes, just five extra minutes of explanation or a different point of view can save hours of confusion. I really enjoyed presenting logical problems and hearing insights from students with diverse backgrounds. I encouraged teamwork, open-mindedness, and independent projects, and was proud to see several students become passionate about game development as a result.",
       },
       {
-        title: "Student Guard (08/2021 – now)",
+        title: "Student Guard (08/2021 – 09/2022)",
         content:
           "As a student guard, I help both students and visitors at VIA University College. This role has helped me further develop my people skills and taught me a lot about patience and cultural awareness. Interacting with people from many backgrounds, I've learned how different perspectives can either cause conflict or lead to unique insights, depending on how you approach them. Finding common ground and appreciating individual differences has made me a better communicator and teammate.",
       },
