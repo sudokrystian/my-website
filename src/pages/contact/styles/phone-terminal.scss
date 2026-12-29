@@ -41,23 +41,15 @@
     }
   }
 
-  button {
+  .terminal-photo {
     position: relative;
     width: 100%;
-    height: auto;
     aspect-ratio: 0.9;
     align-self: stretch;
-    padding: 0;
-    margin: 0;
     overflow: hidden;
     border: 1px solid #74d7ff88;
     border-radius: 8px;
     background: #061327;
-
-    &:focus-visible {
-      outline: 2px solid $orbit-cyan;
-      outline-offset: 3px;
-    }
 
     img {
       position: absolute;
@@ -80,10 +72,6 @@
       @media (prefers-reduced-motion: no-preference) {
         transition: opacity 240ms ease;
       }
-    }
-
-    &[aria-pressed="true"]::after {
-      opacity: 0;
     }
 
     @media (hover: hover) {
