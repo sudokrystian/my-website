@@ -5,6 +5,7 @@ import froggers from "../../assets/my_projects/froggers.png";
 import tetris from "../../assets/games/tetris.webp";
 import thrustAway from "./assets/thrust-away.webp";
 import "./styles/games.scss";
+import "./styles/chicken-mode.scss";
 
 const games = [
   {
@@ -38,8 +39,21 @@ export default function Games() {
         title="Games"
         description="Play Thrust Away!, Tetris and Froggers — browser games built with React and Unity."
       />
+      <div className="games-sky">
+        <h1 className="games-content orbit-title">
+          <span className="games-title">Games</span>
+          <span className="chicken-title" aria-hidden="true">
+            Chicken Arcade
+            <span className="golden-chicken" />
+          </span>
+        </h1>
+        <div className="chicken-flight" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
       <div className="games-content">
-        <h1 className="orbit-title">Games</h1>
         <div className="games-list">
           {games.map((game) => (
             <Link
