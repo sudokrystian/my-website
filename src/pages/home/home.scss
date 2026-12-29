@@ -36,7 +36,7 @@
   min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: 110px 6vw;
+  padding: 142px 6vw;
   background: #070f21 url("./nebula.webp") center / 100% 100% no-repeat;
   font-family: system-ui, sans-serif;
 
@@ -90,6 +90,7 @@
 }
 
 .welcome-img {
+  z-index: 1;
   width: min(24vw, 274px);
   aspect-ratio: 1;
   object-fit: cover;
@@ -99,6 +100,7 @@
 }
 
 .welcome-text {
+  z-index: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -231,7 +233,7 @@
 
 @media (max-width: 760px), (max-width: 960px) and (orientation: portrait) {
   .home-root {
-    padding: 88px 6vw 104px;
+    padding: 128px 6vw 104px;
   }
 
   .welcome-row {

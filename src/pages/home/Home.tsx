@@ -1,4 +1,5 @@
 import "./home.scss";
+import Asteroids from "./Asteroids";
 import PageMeta from "../../components/page-meta/PageMeta";
 import cv from "../../assets/documents/CV.pdf";
 import ghibli from "../../assets/my_pictures/new/ghibli.webp";
@@ -43,6 +44,7 @@ const Home = () => {
             </a>
           </div>
         </div>
+        <Asteroids />
       </div>
     </main>
   );
