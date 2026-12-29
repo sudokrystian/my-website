@@ -17,6 +17,7 @@ import { advance, drawGate, type Course } from "./course";
 import { moon, fighter } from "../rendering/lunar";
 import { bindTouchControls } from "./touchControls";
 import { jupiter } from "../rendering/jupiter";
+import { drawJuno } from "../rendering/juno";
 import { mars } from "../rendering/mars";
 import { drawCuriosity } from "../rendering/curiosity";
 import { saturn } from "../rendering/saturn";
@@ -292,6 +293,8 @@ export function fly(
     c.drawImage(globe, -2 * radius, -2 * radius, 4 * radius, 4 * radius);
     if (course.body === "Mars")
       drawCuriosity(c, radius, ticks * dt, reducedMotion.matches);
+    if (course.body === "Jupiter")
+      drawJuno(c, radius, ticks * dt, reducedMotion.matches);
     const future = { ...ship };
     c.beginPath();
     c.moveTo(ship.x, ship.y);

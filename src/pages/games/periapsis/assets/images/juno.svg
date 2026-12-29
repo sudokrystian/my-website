@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="-120 -120 240 240">
+  <defs>
+    <linearGradient id="cells" x2=".28" y2="1">
+      <stop stop-color="#455269"/>
+      <stop offset=".38" stop-color="#27354e"/>
+      <stop offset="1" stop-color="#101829"/>
+    </linearGradient>
+    <radialGradient id="dish" cx=".62" cy=".7" r=".7">
+      <stop stop-color="#f8e6bf"/>
+      <stop offset=".65" stop-color="#c5b7a3"/>
+      <stop offset="1" stop-color="#766356"/>
+    </radialGradient>
+    <g id="panel">
+      <rect x="-13" y="-22" width="26" height="22" fill="url(#cells)" stroke="#ae9577" stroke-width="1.5"/>
+      <path d="M-6.5-22V0M0-22V0M6.5-22V0M-13-11H13" stroke="#8594a8" stroke-width=".8" opacity=".65"/>
+    </g>
+    <g id="wing">
+      <path d="M-5-13L-9-26H9L5-13" fill="#584332" stroke="#cda977" stroke-width="2"/>
+      <use href="#panel" y="-25"/>
+      <use href="#panel" y="-48"/>
+      <use href="#panel" y="-71"/>
+    </g>
+  </defs>
+  <g transform="rotate(120)">
+    <use href="#wing"/>
+    <use href="#panel" y="-94"/>
+  </g>
+  <g transform="rotate(-120)">
+    <use href="#wing"/>
+    <use href="#panel" y="-94"/>
+  </g>
+  <!-- The magnetometer boom replaces the end panel on one array. -->
+  <use href="#wing"/>
+  <path d="M-6-94L0-116 6-94M0-94V-116" fill="none" stroke="#675039" stroke-width="3"/>
+  <path d="M-4-118H4V-112H-4ZM-5-106H5V-101H-5Z" fill="#b88b50"/>
+  <path d="M-22 0L-11-19H11L22 0 11 19H-11Z" fill="#483125" stroke="#a57a44" stroke-width="3"/>
+  <path d="M-22 0L-11-19H11L-3 6-11 19Z" fill="#ca9151"/>
+  <circle r="16" fill="url(#dish)" stroke="#eedaba" stroke-width="2"/>
+  <path d="M-13 8L0-2 13 8M0-15V-2" stroke="#61564e" stroke-width="1.5" fill="none"/>
+  <circle cy="-2" r="3.5" fill="#4a3c35"/>
+</svg>
