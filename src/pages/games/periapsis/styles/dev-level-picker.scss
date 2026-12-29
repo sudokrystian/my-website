@@ -33,7 +33,7 @@
     width: min(94vw, 580px);
     padding: 10px;
     gap: 4px;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     small {
       grid-column: 1 / -1;
     }
@@ -44,5 +44,8 @@
       height: 100%;
       font-size: 12px;
     }
+  }
+  @media (max-width: 460px) {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

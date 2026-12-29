@@ -18,8 +18,9 @@ import { moon, fighter } from "../rendering/lunar";
 import { bindTouchControls } from "./touchControls";
 import { jupiter } from "../rendering/jupiter";
 import { mars } from "../rendering/mars";
+import { saturn } from "../rendering/saturn";
 import { sky } from "../rendering/art";
-import { createChicken, hitsChicken } from "./chicken";
+import { createChicken } from "./chicken";
 
 export type FlightResult = "victory" | "chicken" | "planet" | "belt" | null;
 
@@ -35,13 +36,16 @@ export function fly(
   explosion.volume = 0.48;
   const squawk = hud.querySelector<HTMLAudioElement>("[data-squawk]");
   const impact = hud.querySelector<HTMLAudioElement>("[data-impact]");
-  const chicken = squawk && impact ? createChicken(squawk, impact) : null;
+  const chicken =
+    squawk && impact ? createChicken(squawk, impact, course.chickens) : null;
   const globe =
-    course.body === "Jupiter"
-      ? jupiter()
-      : course.body === "Mars"
-        ? mars()
-        : moon();
+    import.meta.env.DEV && course.body === "Saturn"
+      ? saturn()
+      : course.body === "Jupiter"
+        ? jupiter()
+        : course.body === "Mars"
+          ? mars()
+          : moon();
   const { gates, gateRadius } = course;
   const courseRadius =
     Math.max(...gates.map(({ x, y }) => Math.hypot(x, y))) + gateRadius;
@@ -237,13 +241,11 @@ export function fly(
         else onResult(impact);
       }
       if (chicken && !ship.crashed) {
-        const start = chicken.position(halfWidth);
-        chicken.tick();
-        if (hitsChicken(before, ship, start, chicken.position(halfWidth))) {
+        if (chicken.hits(before, ship, halfWidth)) {
           chicken.impact();
           onResult("chicken");
           ship.crashed = true;
-        }
+        } else chicken.tick();
       }
       if (!ship.crashed) {
         index = advance(course, index, before, ship);
@@ -283,19 +285,14 @@ export function fly(
     const future = { ...ship };
     c.beginPath();
     c.moveTo(ship.x, ship.y);
-    let bird = chicken?.position(halfWidth);
     const previousPosition = { x: 0, y: 0 };
     let beltCourse = false;
     for (let i = 0; i < 720 && !future.crashed; i++) {
       previousPosition.x = future.x;
       previousPosition.y = future.y;
       beltCourse = step(future) === "belt";
-      if (chicken) {
-        const nextBird = chicken.position(halfWidth, i + 1);
-        if (hitsChicken(previousPosition, future, bird ?? null, nextBird))
-          future.crashed = true;
-        bird = nextBird;
-      }
+      if (chicken?.hits(previousPosition, future, halfWidth, i))
+        future.crashed = true;
       if (i % 4 === 0 || future.crashed) c.lineTo(future.x, future.y);
     }
     c.setLineDash([1 / scale, 7 / scale]);

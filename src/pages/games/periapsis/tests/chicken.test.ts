@@ -2,11 +2,70 @@ import {
   chickenPosition,
   createChicken,
   crossing,
+  divePosition,
   tickChicken,
   hitsChicken,
 } from "../game/chicken";
 import { advance, poultryInMotion } from "../game/course";
-import { dt, launch, step } from "../game/physics";
+import { dt, launch, radius, step } from "../game/physics";
+
+describe("Lord of the Wings", () => {
+  function setup() {
+    const squawk = new Audio();
+    const impact = new Audio();
+    for (const clip of [squawk, impact]) {
+      clip.pause = vi.fn();
+      clip.play = vi.fn().mockResolvedValue(undefined);
+    }
+    return { birds: createChicken(squawk, impact, "flock"), impact };
+  }
+
+  it("dives from opposite sides, touches the surface, then repeats", () => {
+    expect(divePosition(4 / dt - 1)).toBeNull();
+    const right = divePosition(5 / dt)!;
+    const left = divePosition(13 / dt)!;
+    expect(right.x).toBeGreaterThan(0);
+    expect(left.x).toBe(-right.x);
+    expect(left.y).toBe(right.y);
+    const end = divePosition(7 / dt)!;
+    expect(end.y).toBeGreaterThan(right.y);
+    expect(Math.hypot(end.x, end.y)).toBeCloseTo(radius + 32);
+    expect(divePosition(7 / dt + 1)).toBeNull();
+    expect(divePosition(21 / dt)).toEqual(right);
+  });
+
+  it("predicts both simultaneous hazards without advancing the live flight", () => {
+    const { birds, impact } = setup();
+    const horizontal = { x: 220, y: -126 };
+    const diagonal = divePosition(5 / dt)!;
+    for (const point of [horizontal, diagonal]) {
+      expect(birds.hits(point, point, 780, 5 / dt)).toBe(true);
+      expect(birds.hits(point, point, 780)).toBe(false);
+    }
+    expect(impact.play).not.toHaveBeenCalled();
+    for (let i = 0; i < 5 / dt; i++) birds.tick();
+    for (const point of [horizontal, diagonal]) {
+      expect(birds.hits(point, point, 780)).toBe(true);
+    }
+  });
+
+  it("plays one sound per dive, clears the wreck and restarts the schedule", () => {
+    const { birds, impact } = setup();
+    const end = divePosition(7 / dt)!;
+    for (let i = 0; i < 7 / dt; i++) birds.tick();
+    expect(impact.play).toHaveBeenCalledOnce();
+    expect(birds.hits(end, end, 780)).toBe(false);
+    for (let i = 0; i < 9 / dt; i++) birds.tick();
+    expect(impact.play).toHaveBeenCalledTimes(2);
+    for (let i = 0; i < 6 / dt; i++) birds.tick();
+    birds.reset();
+    for (let i = 0; i < 2 / dt; i++) birds.tick();
+    expect(impact.play).toHaveBeenCalledTimes(2);
+    impact.muted = true;
+    for (let i = 0; i < 5 / dt; i++) birds.tick();
+    expect(impact.play).toHaveBeenCalledTimes(2);
+  });
+});
 
 it("replaces a flyby with the impact clip and respects retry and mute", () => {
   const squawk = new Audio();

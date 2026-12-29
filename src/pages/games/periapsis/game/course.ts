@@ -22,6 +22,7 @@ export const martianOrbit = {
 export const poultryInMotion = {
   name: "Poultry in Motion",
   body: "Jupiter",
+  chickens: "crossing" as const,
   gateRadius: 34,
   gates: [
     { x: 201, y: -140 },
@@ -30,11 +31,32 @@ export const poultryInMotion = {
     { x: 129, y: 136 },
   ],
 };
-export const courses: Course[] = [firstFlight, martianOrbit, poultryInMotion];
+export const lordOfTheWings = {
+  name: "Lord of the Wings",
+  body: "Saturn",
+  chickens: "flock" as const,
+  gateRadius: 34,
+  gates: [
+    { x: 188, y: -158 },
+    { x: -10, y: -238 },
+    { x: -135, y: -95 },
+    { x: -130, y: 185 },
+    { x: 165, y: 140 },
+  ],
+};
 export type Course = typeof martianOrbit & {
+  chickens?: "crossing" | "flock";
   hint?: string;
   touchHint?: string;
 };
+
+export const courses: Course[] = [
+  firstFlight,
+  martianOrbit,
+  poultryInMotion,
+  ...(import.meta.env.DEV ? [lordOfTheWings] : []),
+];
+
 export function advance(
   { gates, gateRadius }: Course,
   index: number,

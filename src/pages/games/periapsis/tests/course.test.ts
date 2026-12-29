@@ -1,5 +1,11 @@
-import { advance, firstFlight, martianOrbit } from "../game/course";
-import { launch, step } from "../game/physics";
+import {
+  advance,
+  firstFlight,
+  lordOfTheWings,
+  martianOrbit,
+} from "../game/course";
+import { launch, step, warningRadius } from "../game/physics";
+import { createChicken } from "../game/chicken";
 it("teaches gate one by coasting but requires a maneuver to win", () => {
   const ship = launch();
   let index = 0;
@@ -21,6 +27,47 @@ it("Martian Orbit allows a single short braking burn at gate one", () => {
   expect(ship.crashed).toBe(false);
   expect(index).toBe(3);
 });
+
+it("Lord of the Wings lets a coasting ship clear only the opening pair", () => {
+  const ship = launch();
+  let gate = 0;
+  for (let tick = 0; tick < 1400; tick++) {
+    const before = { ...ship };
+    step(ship);
+    gate = advance(lordOfTheWings, gate, before, ship);
+  }
+  expect(gate).toBe(2);
+});
+
+it.each([22, 25, 28])(
+  "clears all five Saturn gates with a %i-tick opening brake and normal thrust",
+  (ticks) => {
+    const ship = launch();
+    const flock = createChicken(
+      new Audio(),
+      new Audio(),
+      lordOfTheWings.chickens,
+    );
+    let gate = 0;
+    let peak = 0;
+    for (let tick = 0; tick < 1200 && gate < 5; tick++) {
+      const before = { ...ship };
+      // Brake at gate 1, thrust left at gate 3, then brake again near gate 4.
+      const braking =
+        (tick >= 145 && tick < 145 + ticks) || (tick >= 680 && tick < 710);
+      const brake = braking ? -95 / Math.hypot(ship.vx, ship.vy) : 0;
+      const left = tick >= 470 && tick < 525 ? -95 : 0;
+      step(ship, ship.vx * brake + left, ship.vy * brake);
+      if (flock.hits(before, ship, 780, tick))
+        throw new Error(`Chicken collision at tick ${tick}`);
+      gate = advance(lordOfTheWings, gate, before, ship);
+      peak = Math.max(peak, Math.hypot(ship.x, ship.y));
+    }
+    expect(ship.crashed).toBe(false);
+    expect(peak).toBeLessThan(warningRadius);
+    expect(gate).toBe(5);
+  },
+);
 it("only counts the active gate and detects crossing between ticks", () => {
   expect(
     advance(martianOrbit, 0, martianOrbit.gates[1], martianOrbit.gates[1]),

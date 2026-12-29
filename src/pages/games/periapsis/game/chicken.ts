@@ -1,9 +1,17 @@
-import { dt } from "./physics";
+import { dt, radius } from "./physics";
+import type { Course } from "./course";
+import { drawFeathers } from "../rendering/feathers";
 import sprite from "../assets/images/astronaut.webp";
 
 const flightTicks = Math.round(8 / dt);
 const gapTicks = Math.round(3 / dt);
 const cycleTicks = flightTicks + gapTicks;
+const flockTicks = Math.round(16 / dt);
+const diveTicks = Math.round(3 / dt);
+const diveStart = Math.round(4 / dt);
+const diveInterval = flockTicks / 2;
+const timeSinceImpact = (tick: number) =>
+  (tick % diveInterval) - diveStart - diveTicks;
 const crossingSpeed = 220;
 const halfPath = (crossingSpeed * flightTicks * dt) / 2;
 const courseEdge = 280;
@@ -12,9 +20,10 @@ const size = 90;
 const hitRadius = 32; // Suit and helmet only. Wings and feet are safe.
 
 // Only the call time varies. Keep it away from both screen edges.
-export function crossing(pass = 0) {
+export function crossing(pass = 0, pattern: Course["chickens"] = "crossing") {
   return {
     pass,
+    pattern,
     tick: 0,
     callAt: Math.round((0.2 + Math.random() * 0.6) * flightTicks),
   };
@@ -22,8 +31,8 @@ export function crossing(pass = 0) {
 
 export function tickChicken(state: ReturnType<typeof crossing>) {
   state.tick++;
-  if (state.tick === cycleTicks) {
-    Object.assign(state, crossing(state.pass + 1));
+  if (state.tick === (state.pattern === "flock" ? flockTicks : cycleTicks)) {
+    Object.assign(state, crossing(state.pass + 1, state.pattern));
   }
   return state.tick === state.callAt;
 }
@@ -36,7 +45,8 @@ export function chickenPosition(
   ahead = 0,
 ) {
   const ticks = state.tick + ahead;
-  const tick = ticks % cycleTicks;
+  const flock = state.pattern === "flock";
+  const tick = ticks % (flock ? flockTicks : cycleTicks);
   if (tick >= flightTicks) return null;
   const pass = state.pass + Math.floor(ticks / cycleTicks);
   const progress = tick / flightTicks;
@@ -50,9 +60,20 @@ export function chickenPosition(
       Math.sign(x) *
         edge *
         (Math.max(courseEdge, halfWidth + size / 2) - halfPath),
-    y: lanes[pass % lanes.length],
+    y: flock ? -126 : lanes[pass % lanes.length],
     progress,
   };
+}
+
+// One dive per half-cycle. The suit touches Saturn at 7s and 15s.
+export function divePosition(ticks: number) {
+  const tick = ticks % flockTicks;
+  const age = (tick % diveInterval) - diveStart;
+  if (age < 0 || age > diveTicks) return null;
+  const side = tick < diveInterval ? 1 : -1;
+  const progress = age / diveTicks;
+  const distance = radius + hitRadius + (1 - progress) * 510;
+  return { x: side * 0.8 * distance, y: -0.6 * distance, progress };
 }
 
 // Test relative motion over the tick so a fast ship cannot tunnel through.
@@ -76,10 +97,26 @@ export function hitsChicken(
 export function createChicken(
   squawk: HTMLAudioElement,
   impact: HTMLAudioElement,
+  pattern: Course["chickens"] = "crossing",
 ) {
   const image = new Image();
   image.src = sprite;
-  let state = crossing();
+  let state = crossing(0, pattern);
+  const flock = pattern === "flock";
+  function drawBird(
+    c: CanvasRenderingContext2D,
+    position: ReturnType<typeof chickenPosition>,
+    diving = false,
+  ) {
+    if (!position || !image.naturalWidth) return;
+    const { progress, x, y } = position;
+    c.save();
+    c.translate(x, y);
+    if (diving) c.rotate(Math.sign(x) * progress * Math.PI * 3);
+    else c.rotate(0.28 * Math.sin(progress * Math.PI * 4));
+    c.drawImage(image, -size / 2, -size / 2, size, size);
+    c.restore();
+  }
   squawk.volume = impact.volume = 0.65;
   function silence() {
     for (const clip of [squawk, impact]) {
@@ -99,24 +136,37 @@ export function createChicken(
     impact: () => play(impact),
     reset() {
       silence();
-      state = crossing();
+      state = crossing(0, pattern);
     },
-    position(halfWidth: number, ahead = 0) {
-      return chickenPosition(state, halfWidth, ahead);
+    // Both the dotted trajectory and live flight check the same two paths.
+    hits(from: Point, to: Point, halfWidth: number, ahead = 0) {
+      if (
+        hitsChicken(
+          from,
+          to,
+          chickenPosition(state, halfWidth, ahead),
+          chickenPosition(state, halfWidth, ahead + 1),
+        )
+      )
+        return true;
+      const tick = state.tick + ahead;
+      return (
+        flock &&
+        hitsChicken(from, to, divePosition(tick), divePosition(tick + 1))
+      );
     },
     tick() {
       if (tickChicken(state)) play(squawk);
+      if (flock && timeSinceImpact(state.tick) === 0) play(impact);
     },
     draw(c: CanvasRenderingContext2D, halfWidth: number) {
-      const position = chickenPosition(state, halfWidth);
-      if (!position || !image.naturalWidth) return;
-      const { progress, x, y } = position;
-
-      c.save();
-      c.translate(x, y);
-      c.rotate(0.28 * Math.sin(progress * Math.PI * 4));
-      c.drawImage(image, -size / 2, -size / 2, size, size);
-      c.restore();
+      drawBird(c, chickenPosition(state, halfWidth));
+      if (!flock) return;
+      const sinceHit = timeSinceImpact(state.tick);
+      const dive = divePosition(state.tick - Math.max(0, sinceHit));
+      if (!dive) return;
+      if (sinceHit < 0) drawBird(c, dive, true);
+      else drawFeathers(c, dive, sinceHit * dt);
     },
   };
 }

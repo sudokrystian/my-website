@@ -1,4 +1,4 @@
-import { courses, poultryInMotion } from "./game/course";
+import { courses } from "./game/course";
 import { FaRocket, FaTrophy, FaStar } from "react-icons/fa";
 import PageMeta from "../../../components/page-meta/PageMeta";
 import { Music } from "./components/Music";
@@ -74,7 +74,7 @@ export default function Periapsis() {
           <small>{title}</small>
         </div>
         <nav>
-          <Music started={started} chicken={course === poultryInMotion} />
+          <Music started={started} chicken={!!course.chickens} />
           <button data-pause disabled={!started}>
             <FiPause />
             <FiPlay />
