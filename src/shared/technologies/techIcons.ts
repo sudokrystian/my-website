@@ -16,6 +16,7 @@ import {
 } from "react-icons/fa";
 import {
   SiClaudecode,
+  SiKeycloak,
   SiModelcontextprotocol,
   SiDotnet,
   SiGradle,
@@ -53,6 +54,8 @@ import {
   TbTools,
   TbFileSettings,
   TbShieldSearch,
+  TbCertificate,
+  TbZoomScan,
 } from "react-icons/tb";
 
 // Color scheme to fit your playful yet professional look!
@@ -139,6 +142,17 @@ export const techIcons: Record<
     color: colors[1],
   },
   ARTEX: { icon: TbShieldSearch, text: "ARTEX", color: colors[5] },
+  Hermes: {
+    icon: TbZoomScan,
+    text: "Hermes (security testing)",
+    color: colors[2],
+  },
+  Keycloak: { icon: SiKeycloak, text: "Keycloak", color: colors[10] },
+  "Azure certificates": {
+    icon: TbCertificate,
+    text: "Azure certificates",
+    color: colors[1],
+  },
   "Machine learning": {
     icon: GiArtificialIntelligence,
     text: "Machine learning",

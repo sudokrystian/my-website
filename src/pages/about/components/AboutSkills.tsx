@@ -58,7 +58,7 @@ const groups: Record<string, Skill[]> = {
     "Prometheus",
     "Nginx",
   ],
-  Security: ["ARTEX", "JWT"],
+  Security: ["ARTEX", "Hermes", "Keycloak", "JWT", "Azure certificates"],
   "Machine learning": ["Machine learning", "Neural network", "tensorflow"],
 };
 
