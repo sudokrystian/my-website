@@ -144,7 +144,7 @@ export const techIcons: Record<
   ARTEX: { icon: TbShieldSearch, text: "ARTEX", color: colors[5] },
   Hermes: {
     icon: TbZoomScan,
-    text: "Hermes (security testing)",
+    text: "Hermes",
     color: colors[2],
   },
   Keycloak: { icon: SiKeycloak, text: "Keycloak", color: colors[10] },

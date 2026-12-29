@@ -128,6 +128,8 @@ export const experienceDetails: ExperienceDetail[] = [
       { technology: "Codex" },
       { technology: "MCP" },
       { technology: "ARTEX" },
+      { technology: "Keycloak" },
+      { technology: "Azure Cloud", label: "Azure" },
       { technology: "Python" },
       { technology: "Jenkins" },
       { technology: "GIT", label: "git" },
