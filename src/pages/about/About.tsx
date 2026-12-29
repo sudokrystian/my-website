@@ -153,11 +153,10 @@ const About = () => {
         </div>
       </section>
 
-      <div id="hobbies-div">
+      <section id="hobbies-div" className="about-section">
         <h2>Hobbies</h2>
-        <hr />
         <HobbiesSection />
-      </div>
+      </section>
     </main>
   );
 };

@@ -1,8 +1,5 @@
 @use "../../../variables" as *;
 
-$padding-sides: 100px;
-$padding-sides-mobile: 20px;
-
 .about-section-gap {
   margin-top: 2rem;
 }
@@ -349,11 +346,6 @@ $padding-sides-mobile: 20px;
   }
 
   #hobbies-div {
-    @media (max-width: 648px) {
-      padding: 0px $padding-sides-mobile;
-    }
-    @media (min-width: 649px) {
-      padding: 0px $padding-sides;
-    }
+    margin-bottom: 0;
   }
 }
