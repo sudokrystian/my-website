@@ -13,28 +13,34 @@
   font: 400 clamp(16px, 1.4vw, 18px) / 1.7 system-ui, sans-serif;
 
   // Keep the belt behind the heading while the star field continues down the gallery.
-  &::before {
-    content: "";
+  .asteroid-belt {
     position: absolute;
     z-index: -1;
     inset: 0 0 auto;
     height: clamp(400px, 54vw, 960px);
-    background: url("../assets/asteroid-belt.webp") center min(0px, 236px - 21vw) /
-      max(100%, 740px) auto no-repeat;
+    overflow: hidden;
     mask-image: linear-gradient(black 52%, transparent);
     pointer-events: none;
+
+    img {
+      position: absolute;
+      width: max(100%, 740px);
+      top: min(0px, 236px - 21vw);
+      left: 50%;
+      translate: -50% 0;
+
+      @media (max-width: 640px) {
+        top: 35px;
+        left: 76%;
+        translate: -76% 0;
+      }
+    }
   }
 
   .orbit-title {
     width: min(88%, 1260px);
     margin-inline: auto;
     text-shadow: 0 2px 18px #070f21;
-  }
-
-  @media (max-width: 640px) {
-    &::before {
-      background-position: 76% 35px;
-    }
   }
 
   .projects-gallery {

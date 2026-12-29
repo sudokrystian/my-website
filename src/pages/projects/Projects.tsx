@@ -4,7 +4,13 @@ import { Link, useLocation } from "react-router-dom";
 import cover from "../../assets/books/front_cover_min.jpg";
 import PageMeta from "../../components/page-meta/PageMeta";
 import ProjectCard from "../../components/project-card/ProjectCard";
+import ResponsiveBackground from "../../shared/components/ResponsiveBackground/ResponsiveBackground";
 import projects from "../../shared/data/projectData";
+import belt1280 from "./assets/asteroid-belt-1280.webp";
+import belt1920 from "./assets/asteroid-belt-1920.webp";
+import belt2560 from "./assets/asteroid-belt-2560.webp";
+import belt3840 from "./assets/asteroid-belt-3840.webp";
+import belt5120 from "./assets/asteroid-belt-5120.webp";
 import ProjectAsteroids from "./components/ProjectAsteroids";
 import "./styles/projects.scss";
 
@@ -59,6 +65,18 @@ export default function Projects() {
       <PageMeta
         title="Projects"
         description="Explore Krystian’s software projects, from games and web apps to REST APIs and embedded systems, and his fantasy novel Island of Peace."
+      />
+      <ResponsiveBackground
+        className="asteroid-belt"
+        src={belt1920}
+        sizes="max(100vw, 740px)"
+        variants={{
+          1280: belt1280,
+          1920: belt1920,
+          2560: belt2560,
+          3840: belt3840,
+          5120: belt5120,
+        }}
       />
       <div className="projects-heading">
         <h1 className="orbit-title">
