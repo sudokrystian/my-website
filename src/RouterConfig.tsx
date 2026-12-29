@@ -10,8 +10,8 @@ const Contact = lazy(() => import("./pages/contact/Contact"));
 const Books = lazy(() => import("./pages/books/Books"));
 const Tetris = lazy(() => import("./pages/games/tetris/Tetris"));
 const Games = lazy(() => import("./pages/games/Games"));
-const FroggersGame = lazy(
-  () => import("./pages/games/froggers-game/FroggersGame"),
+const FroggersRoute = lazy(
+  () => import("./pages/games/froggers-game/FroggersRoute"),
 );
 const Gladius = import.meta.env.DEV
   ? lazy(() => import("./pages/games/gladius/Gladius"))
@@ -57,7 +57,7 @@ const RouterConfig = () => {
           path="/froggers"
           element={
             <ErrorBoundary fallback={GameErrorFallback}>
-              <FroggersGame />
+              <FroggersRoute />
             </ErrorBoundary>
           }
         />

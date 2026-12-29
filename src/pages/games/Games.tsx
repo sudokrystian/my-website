@@ -1,5 +1,7 @@
 import { FaPlay, FaStar } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import { FiMonitor, FiSmartphone } from "react-icons/fi";
+import { useFroggersSupport } from "./froggers-game/useFroggersSupport";
 import GamesSky from "./components/GamesSky";
 import PageMeta from "../../components/page-meta/PageMeta";
 import forest from "./assets/forest.webp";
@@ -13,7 +15,6 @@ const games = [
     description: "Escape the Solar System. Avoid the chickens.",
     image: thrustAway,
     link: "/thrust-away",
-    platforms: "Desktop & mobile",
     featured: true,
   },
   {
@@ -22,7 +23,6 @@ const games = [
     image: blocks,
     theme: "neon-blocks",
     link: "/tetris",
-    platforms: "Desktop & mobile",
   },
   {
     title: "Froggers",
@@ -30,11 +30,12 @@ const games = [
     image: forest,
     theme: "emerald-forest",
     link: "/froggers",
-    platforms: "Desktop only",
+    desktopOnly: true,
   },
 ];
 
 export default function Games() {
+  const froggersSupported = useFroggersSupport();
   return (
     <main className="games-page orbit-page">
       <PageMeta
@@ -44,35 +45,49 @@ export default function Games() {
       <GamesSky />
       <div className="games-content">
         <div className="games-list">
-          {games.map((game) => (
-            <Link
-              key={game.link}
-              to={game.link}
-              className={
-                game.featured
-                  ? "game-card featured-game"
-                  : `game-card arcade-game ${game.theme}`
-              }
-            >
-              <img src={game.image} alt="" />
-              <div className="game-info">
-                {game.featured && (
-                  <span className="game-feature">
-                    <FaStar aria-hidden="true" /> Featured game
-                  </span>
-                )}
-                <h2>{game.title}</h2>
-                <p>{game.description}</p>
-                <div className="game-launch">
-                  <span>
-                    <FaPlay aria-hidden="true" />
-                    {game.featured ? "Play now" : "Play"}
-                  </span>
-                  {game.platforms}
+          {games.map((game) => {
+            const unavailable = game.desktopOnly && !froggersSupported;
+            const className = game.featured
+              ? "game-card featured-game"
+              : `game-card arcade-game ${game.theme}`;
+            const content = (
+              <>
+                <img src={game.image} alt="" />
+                <div className="game-info">
+                  {game.featured && (
+                    <span className="game-feature">
+                      <FaStar aria-hidden="true" /> Featured game
+                    </span>
+                  )}
+                  <h2>{game.title}</h2>
+                  <p>{game.description}</p>
+                  <div className="game-launch">
+                    {!unavailable && (
+                      <span className="game-play">
+                        <FaPlay aria-hidden="true" />
+                        {game.featured ? "Play now" : "Play"}
+                      </span>
+                    )}
+                    <span className="game-devices">
+                      <FiMonitor aria-hidden="true" />
+                      {!game.desktopOnly && <FiSmartphone aria-hidden="true" />}
+                      {game.desktopOnly ? "Desktop only" : "Desktop & mobile"}
+                    </span>
+                    {unavailable && "Keyboard required"}
+                  </div>
                 </div>
-              </div>
-            </Link>
-          ))}
+              </>
+            );
+            return unavailable ? (
+              <article key={game.link} className={className}>
+                {content}
+              </article>
+            ) : (
+              <Link key={game.link} to={game.link} className={className}>
+                {content}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </main>

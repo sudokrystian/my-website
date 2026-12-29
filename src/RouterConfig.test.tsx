@@ -154,6 +154,29 @@ describe("RouterConfig", () => {
     expect(await screen.findByText("Froggers Page")).toBeInTheDocument();
   });
 
+  it("explains desktop-only support on the card and direct Froggers route", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: query.includes("pointer: coarse"),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    try {
+      const gallery = renderRoute("/games");
+      expect(await screen.findByText("Desktop only")).toBeVisible();
+      expect(screen.queryByRole("link", { name: /Froggers/ })).toBeNull();
+      expect(screen.getAllByText("Desktop & mobile")).toHaveLength(2);
+      gallery.unmount();
+
+      renderRoute("/froggers");
+      expect(
+        await screen.findByRole("link", { name: "Back to Games" }),
+      ).toHaveAttribute("href", "/games");
+      expect(screen.queryByText("Froggers Page")).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("keeps project links available outside the prototype route", async () => {
     renderRoute("/project/example");
     expect(await screen.findByText("Project Page")).toBeInTheDocument();
