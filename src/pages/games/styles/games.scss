@@ -68,22 +68,22 @@
   .game-card {
     --arcade-accent: #{$orbit-cyan};
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 40%;
+    grid-template-columns: 55% 45%;
     position: relative;
     isolation: isolate;
     overflow: hidden;
     border-radius: 20px;
-    background: linear-gradient(130deg, #162e4e, #0b1930);
-    border: 1px solid #97caff55;
+    border: 1px solid color-mix(in srgb, var(--arcade-accent) 42%, transparent);
     box-shadow: 0 14px 36px #02061b66;
 
     img {
-      grid-area: 1 / 2;
-      position: absolute;
-      width: 100%;
+      grid-area: 1 / 1 / 2 / -1;
+      justify-self: end;
+      width: 60%;
       height: 100%;
+      z-index: -1;
       object-fit: cover;
-      mask-image: linear-gradient(90deg, transparent, black 25%);
+      mask-image: linear-gradient(90deg, transparent 9%, #0003 22%, black 36%);
     }
 
     &:hover,
@@ -147,10 +147,38 @@
     }
   }
 
+  .neon-blocks {
+    --arcade-accent: #65eeff;
+    background: radial-gradient(ellipse at 25% 120%, #361763, transparent 65%), #090e29;
+  }
+
+  .emerald-forest {
+    --arcade-accent: #75ffbd;
+    background: radial-gradient(ellipse at 25% 120%, #07423e, transparent 65%), #061a28;
+  }
+
+  .arcade-game {
+    h2 {
+      color: var(--arcade-accent);
+      text-shadow: 0 0 18px color-mix(in srgb, currentColor 35%, transparent);
+    }
+
+    p {
+      color: #e2eaff;
+      text-wrap: balance;
+    }
+
+    &:hover,
+    &:focus-visible {
+      .game-launch span {
+        box-shadow: 0 0 20px color-mix(in srgb, var(--arcade-accent) 38%, transparent);
+      }
+    }
+  }
+
   .featured-game {
     --arcade-accent: #ffda80;
     grid-column: 1 / -1;
-    grid-template-columns: 55% 45%;
     background:
       radial-gradient(ellipse at 30% 100%, #43175177, transparent 53%),
       url("../../../assets/stars.svg"),
@@ -158,14 +186,9 @@
     border-color: #e89cff88;
 
     img {
-      grid-area: 1 / 1 / 2 / -1;
-      position: static;
-      justify-self: end;
       width: 71%;
-      height: 100%;
       aspect-ratio: 1859 / 846;
       object-position: right center;
-      z-index: -1;
       mask-image: linear-gradient(90deg, transparent, #0003 17%, black 43%);
     }
 
@@ -235,19 +258,20 @@
       mask-image: linear-gradient(90deg, transparent 4%, black 47%);
     }
 
-    .game-card:not(.featured-game) {
+    .arcade-game {
       grid-template-columns: 1fr;
 
       img {
         grid-area: 1 / 1;
-        position: static;
-        height: 180px;
-        mask-image: linear-gradient(black 75%, transparent);
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1.8;
+        mask-image: linear-gradient(black 68%, transparent);
       }
 
       .game-info {
         grid-area: 2 / 1;
-        padding: 24px;
+        padding: 0 22px 24px;
       }
     }
   }
@@ -282,7 +306,6 @@
 
       img {
         grid-area: 1 / 1;
-        position: static;
         width: 100%;
         height: auto;
         mask-image: linear-gradient(black 80%, transparent);

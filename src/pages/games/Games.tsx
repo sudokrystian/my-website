@@ -1,8 +1,8 @@
 import { FaPlay, FaStar } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import PageMeta from "../../components/page-meta/PageMeta";
-import froggers from "../../assets/my_projects/froggers.png";
-import tetris from "../../assets/games/tetris.webp";
+import forest from "./assets/forest.webp";
+import blocks from "./assets/blocks.webp";
 import thrustAway from "./assets/thrust-away.webp";
 import "./styles/games.scss";
 import "./styles/chicken-mode.scss";
@@ -18,15 +18,17 @@ const games = [
   },
   {
     title: "Tetris",
-    description: "Classic falling blocks game. Challenge your reflexes!",
-    image: tetris,
+    description: "Clear the lines before the blocks reach the top!",
+    image: blocks,
+    theme: "neon-blocks",
     link: "/tetris",
     platforms: "Desktop & mobile",
   },
   {
     title: "Froggers",
-    description: "Become a legendary frog warrior looking for his pond!",
-    image: froggers,
+    description: "Leap through the forest and fight your way back to the pond.",
+    image: forest,
+    theme: "emerald-forest",
     link: "/froggers",
     platforms: "Desktop only",
   },
@@ -60,7 +62,9 @@ export default function Games() {
               key={game.link}
               to={game.link}
               className={
-                game.featured ? "game-card featured-game" : "game-card"
+                game.featured
+                  ? "game-card featured-game"
+                  : `game-card arcade-game ${game.theme}`
               }
             >
               <img src={game.image} alt="" />
