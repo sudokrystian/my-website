@@ -130,3 +130,12 @@ Keep source links visible. Add live demos, playable games or documentation only 
 - [ ] Introduce Krystian as a Senior Software Engineer. Feature one engineering story and a Play action. Keep CV and contact accessible. Review CV, dates and titles together.
 - [ ] Start with a real Elasticsearch or JVM performance decision from the Stibo experience. Describe the constraint, alternatives, personal contribution, validation and outcome. Use only confirmed, publishable details. Add a second story about architecture or mentoring.
 - [ ] Keep older projects in an archive with stable links. Check keyboard navigation, reduced motion, contrast and mobile layouts.
+
+## 5. English and Polish localization
+
+Plan this for a later website pass. The next development focus is Blender graphics for Thrust Away!
+
+- [ ] Keep English as the default and add Polish for recruiters and engineering teams in Poland. Start with navigation, Home, About, Work Experience and Contact, then cover the remaining pages, metadata and accessibility labels.
+- [ ] Try a compact EN / PL switch on the right of the desktop navigation and in the mobile menu. Use English and Polski as accessible names, show the selected language and make any flags decorative. If using the footer instead, keep the social links centered and put the switch on the right.
+- [ ] Preserve current English URLs. Support direct links to Polish pages and keep the current page and section when switching. Remember the choice and update the document language.
+- [ ] Review Polish phrasing and technical terms with Krystian. Check diacritics, longer labels, keyboard navigation and narrow screens before publishing.

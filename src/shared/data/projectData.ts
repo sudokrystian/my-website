@@ -134,7 +134,7 @@ for such small projects. Every cloud system has its tweaks and tricks, therefore
 time to time to stay up to date. Google Cloud requires a bit more work when it comes to setting up 
 a proper CI/CD than AWS or Azure, therefore I encourage to checkout the old yaml files in the repository. 
 The website is a classic example of React component based application, that makes use of the best 
-functionalities like states. I hope you played with  the particles on the home page!`;
+functionalities like states. I hope you played with the asteroids on the home page!`;
 
 const thisWebsiteProjectUrl = "https://github.com/sudokrystian/my-website";
 

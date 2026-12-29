@@ -22,7 +22,6 @@ All of `lint`, `test:run`, and `build` must pass before deploying. The CI pipeli
 - **Routing**: React Router v6 with lazy-loaded pages via `React.lazy()` + `Suspense` in `RouterConfig.tsx`
 - **Styling**: SCSS modules per component, global styles/variables in `main.scss`. Bootstrap is imported but used minimally.
 - **Icons**: `react-icons` library exclusively. Do NOT use Font Awesome — it was removed for bundle size reasons (saved ~1.5MB).
-- **Particles**: `@tsparticles/react` v3 with `@tsparticles/slim`. Canvas is capped at 2560px width for 4K performance. Used on Home, Portfolio, and Games pages.
 - **Games**: Tetris is a custom React implementation. Froggers is a Unity WebGL game via `react-unity-webgl`.
 
 ## Key conventions
@@ -40,7 +39,7 @@ All of `lint`, `test:run`, and `build` must pass before deploying. The CI pipeli
 - **Framework**: Vitest + React Testing Library + jsdom
 - **Setup**: `vitest.config.ts` merges with `vite.config.ts`. Global setup in `src/test/setup.ts`.
 - **Pattern**: Shared components keep their tests alongside the component. Larger pages such as About and Periapsis use a local `tests/` folder.
-- **Mocking**: Components using particles, Unity, or SVG imports (`*.svg?react`) must be mocked in tests. Lazy-loaded route tests use `findByText` (async) instead of `getByText`.
+- **Mocking**: Components using Unity or SVG imports (`*.svg?react`) must be mocked in tests. Lazy-loaded route tests use `findByText` (async) instead of `getByText`.
 - **Tetris game logic**: Pure functions extracted to `tetrisHelpers.ts` for unit testing. The component uses `useRef` for mutable game state to avoid stale closures in intervals/event handlers.
 
 ## Project structure
@@ -63,7 +62,6 @@ src/
     footer/             # Social media links
     skill-box/          # Technology pill badges
     project-card/       # Portfolio project cards
-    particles/          # tsparticles background (capped at 2560px)
     falling-blocks/     # CSS-only falling tetromino animation (unused POC)
   pages/
     home/
@@ -80,7 +78,7 @@ src/
       styles/           # Page and component styles
       tests/            # Page and gallery tests
     experience/         # Detailed work experience with tech images
-    portfolio/          # Project cards grid with particles background
+    projects/           # Project cards with interactive asteroids
     project/            # Single project detail (navigates via location.state)
     contact/            # Contact methods
     books/              # Book showcase with download links
@@ -98,5 +96,4 @@ GitHub Actions workflow at `.github/workflows/firebase-deployment.yml`. Triggers
 ## Things to watch out for
 
 - The `package-lock.json` must use the public npm registry (`registry.npmjs.org`), not private registries. If regenerating, run: `npm install --registry https://registry.npmjs.org`
-- tsparticles on 4K screens: canvas is capped at 2560px via CSS wrapper. Don't set `detectRetina: true`.
 - Tetris game state uses `useRef` mirrors alongside `useState` — both must be kept in sync. The refs are read inside `useCallback` handlers to avoid stale closures.
