@@ -72,7 +72,7 @@ src/
       tests/            # Page and physics tests
     about/              # Bio, experience summary, skills, education, hobbies
       About.tsx         # Route entry point
-      assets/           # Earth and stars
+      assets/           # Earth artwork (shared stars live in src/assets)
       components/       # Gallery, section navigation, skills and hobbies
       styles/           # Page and component styles
       tests/            # Page and gallery tests

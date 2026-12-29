@@ -1,0 +1,59 @@
+@use "../../../variables" as *;
+
+.experience-page {
+  isolation: isolate;
+  padding: 74px 0 calc(var(--footer-height) + 70px);
+  background:
+    radial-gradient(ellipse min(70vw, 1000px) 540px at 72% 180px, #28246b55, transparent),
+    url("../../../assets/stars.svg") center top,
+    #060d1d;
+  color: #c0d0e7;
+  font: 400 clamp(16px, 1.4vw, 18px) / 1.7 system-ui, sans-serif;
+
+  @media (max-width: 960px) {
+    padding-top: 60px;
+  }
+
+  .experience-content {
+    width: min(88%, 1260px);
+    margin-inline: auto;
+  }
+
+  .experience-title {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(196px, 22vw, 318px);
+    color: $starlight;
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    margin: 0;
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      right: -5%;
+      top: 50%;
+      translate: 0 -50%;
+      width: 63%;
+      aspect-ratio: 3 / 2;
+      background: url("../assets/galaxy.webp") center / contain no-repeat;
+      mix-blend-mode: screen;
+      mask-image: radial-gradient(ellipse closest-side, black 64%, transparent);
+      pointer-events: none;
+    }
+
+    @media (max-width: 680px) {
+      min-height: 0;
+      padding-block: 34vw 26px;
+
+      &::before {
+        top: 17vw;
+        width: 90%;
+      }
+    }
+  }
+}

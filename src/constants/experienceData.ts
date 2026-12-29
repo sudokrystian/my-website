@@ -29,7 +29,7 @@ import php from "../assets/experience/technologies/php.png";
 import gwt from "../assets/experience/technologies/gwt.png";
 import osgi from "../assets/experience/technologies/osgi.png";
 import svn from "../assets/experience/technologies/svn.png";
-import elasticsearch from "../assets/experience/technologies/elasticsearch.png";
+import elasticsearch from "../assets/experience/technologies/elasticsearch2.png";
 import git from "../assets/experience/technologies/git.png";
 import neuralNetwork from "../assets/experience/technologies/neural-network.webp";
 
