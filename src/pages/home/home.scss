@@ -1,73 +1,141 @@
 @use "../../variables" as *;
 
-.home-root {
-  position: relative;
-  min-height: 90vh;
-  max-height: 100vh;
-  width: 100vw;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: transparent;
+// The homepage sky extends behind the shared footer.
+#root:has(> .home-root) {
+  padding-bottom: 0;
+
+  .footer-div {
+    background: transparent;
+    height: 74px;
+    box-shadow: inset 0 1px #c0dcff15;
+    color: #c0d0e7;
+
+    a {
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      margin: 0;
+
+      &:hover,
+      &:focus-visible {
+        color: $orbit-cyan;
+      }
+    }
+
+    .footer-icon {
+      width: 23px;
+      height: 23px;
+    }
+  }
 }
 
-.welcome-section {
+.home-root {
   position: relative;
-  z-index: 1;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 2rem 1rem;
-  height: 100%;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 110px 6vw;
+  background: #070f21 url("./nebula.webp") center / 100% 100% no-repeat;
+  font-family: system-ui, sans-serif;
+
+  @media (orientation: portrait), (max-width: 760px) {
+    background-image: url("./nebula-portrait.webp");
+  }
+}
+
+.starlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  span {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: $starlight;
+    box-shadow: 0 0 6px 1px #81cdff;
+    opacity: 0.6;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    span {
+      animation: home-twinkle 4s ease-in-out infinite alternate;
+    }
+  }
+
+  @each $i, $x, $y, $delay in (1, 8%, 35%, 0s), (2, 33%, 18%, -3s),
+    (3, 88%, 22%, -5s), (4, 95%, 58%, -1s), (5, 74%, 81%, -4s), (6, 16%, 74%, -6s) {
+    span:nth-child(#{$i}) {
+      left: $x;
+      top: $y;
+      animation-delay: $delay;
+    }
+  }
+}
+
+@keyframes home-twinkle {
+  from { opacity: 0.15; }
+  to { opacity: 0.95; }
 }
 
 .welcome-row {
+  position: relative;
   display: flex;
-  flex-direction: row;
   align-items: center;
-  gap: 4rem;
-  max-width: 1000px;
-  margin: 0 auto;
-  background: rgba($bg-white, 0.8);
-  border-radius: 1.7rem;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.07);
-  padding: 2.5rem 2.2rem;
+  gap: min(5.2vw, 75px);
+  width: min(100%, 1000px);
 }
 
 .welcome-img {
-  width: 240px;
-  height: 240px;
+  width: min(24vw, 274px);
+  aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;
-  box-shadow: 0 4px 16px rgba($primary, 0.1);
-  background: $bg-white;
+  box-shadow: 0 0 0 1px #99d5ff80, 0 0 65px #308ad736;
   flex-shrink: 0;
 }
 
 .welcome-text {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 1.5rem;
+  gap: 23px;
+
   h1 {
-    font-size: 1.9rem;
+    font-size: clamp(36px, 4.5vw, 56px);
     font-weight: 700;
-    margin: 0 0 0.5rem 0;
-    color: $primary;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    color: $starlight;
+    margin: 0;
+
+    span {
+      display: block;
+      margin-top: 0.1em;
+      color: #81cdff;
+      font-size: 0.81em;
+      font-weight: 550;
+    }
   }
+
   p {
-    font-size: 1.10rem;
+    font-size: clamp(17px, 1.7vw, 20px);
+    font-weight: 400;
     line-height: 1.6;
     margin: 0;
-    color: $text-body;
+    max-width: 605px;
+    color: #c0d0e7;
   }
 
   .home-buttons {
     display: flex;
     align-items: center;
-    gap: 0.8rem;
+    gap: 16px;
+    max-width: 590px;
+    margin-top: 8px;
   }
 
   .thrust-away-button,
@@ -102,7 +170,7 @@
       box-shadow: inset 0 0 0 2px #8bf9ff, 0 6px 24px #1574c066;
     }
     &:focus-visible {
-      outline: 3px solid $primary;
+      outline: 3px solid $orbit-cyan;
       outline-offset: 4px;
     }
     @media (prefers-reduced-motion: no-preference) {
@@ -161,55 +229,39 @@
   }
 }
 
-/* Responsive Design */
-@media (max-width: 1039px) {
-  .welcome-text .home-buttons {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-@media (max-width: 900px) {
-  .welcome-row {
-    gap: 2rem;
-    padding: 2rem 0.7rem;
-    max-width: 95vw;
-  }
-  .welcome-img {
-    width: 170px;
-    height: 170px;
-  }
-}
-
-@media (max-width: 700px) {
+@media (max-width: 760px), (max-width: 960px) and (orientation: portrait) {
   .home-root {
-    max-height: none;
-    overflow: visible;
-    min-height: auto;
-    padding-top: 60px;
-    padding-bottom: 2rem;
+    padding: 88px 6vw 104px;
   }
-  .welcome-section {
-    padding: 1rem 0.5rem;
-  }
+
   .welcome-row {
     flex-direction: column;
-    gap: 1.3rem;
-    padding: 1.5rem 1rem;
-    max-width: 95vw;
+    text-align: center;
+    gap: 24px;
   }
+
   .welcome-img {
-    width: 140px;
-    height: 140px;
+    width: clamp(126px, 38vw, 184px);
   }
-  .welcome-text h1 {
-    font-size: 1.4rem;
-    text-align: center;
-  }
-  .welcome-text p {
-    text-align: center;
-  }
-  .welcome-text .home-buttons {
+
+  .welcome-text {
+    gap: 18px;
     align-items: center;
+
+    h1 {
+      font-size: clamp(31px, 8.6vw, 44px);
+    }
+
+    .home-buttons {
+      width: 100%;
+      margin-top: 0;
+    }
+  }
+}
+
+@media (max-width: 540px) {
+  .welcome-text .home-buttons {
+    flex-direction: column;
+    gap: 12px;
   }
 }

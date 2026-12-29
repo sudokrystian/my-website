@@ -2,10 +2,6 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Home from "./Home";
 
-vi.mock("../../components/particles/MyParticles", () => ({
-  default: () => <div data-testid="particles-mock" />,
-}));
-
 describe("Home", () => {
   it("renders the heading text", () => {
     render(
