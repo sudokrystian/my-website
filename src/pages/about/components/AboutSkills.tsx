@@ -13,6 +13,14 @@ const groups: Record<string, Skill[]> = {
     "JavaScript",
     "TypeScript",
   ],
+  "AI-assisted engineering": [
+    "Claude Code",
+    "Codex",
+    "MCP",
+    "Agent orchestration",
+    "Reusable agent skills",
+    "Project rules",
+  ],
   "Backend & data": [
     "Spring",
     "Elasticsearch",
@@ -21,7 +29,6 @@ const groups: Record<string, Skill[]> = {
     "PostgreSQL",
     ".NET",
     "Django",
-    "JWT",
     "SOAP",
   ],
   "Web & apps": [
@@ -51,7 +58,8 @@ const groups: Record<string, Skill[]> = {
     "Prometheus",
     "Nginx",
   ],
-  "AI & ML": ["Machine learning", "Neural network", "tensorflow"],
+  Security: ["ARTEX", "JWT"],
+  "Machine learning": ["Machine learning", "Neural network", "tensorflow"],
 };
 
 export default function AboutSkills() {

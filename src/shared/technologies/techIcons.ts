@@ -15,6 +15,8 @@ import {
   FaLinux,
 } from "react-icons/fa";
 import {
+  SiClaudecode,
+  SiModelcontextprotocol,
   SiDotnet,
   SiGradle,
   SiJavascript,
@@ -44,7 +46,14 @@ import {
   GiRazorBlade,
 } from "react-icons/gi";
 import { IconType } from "react-icons";
-import { TbBrandAzure } from "react-icons/tb";
+import {
+  TbBrandAzure,
+  TbBrandOpenai,
+  TbTopologyStar3,
+  TbTools,
+  TbFileSettings,
+  TbShieldSearch,
+} from "react-icons/tb";
 
 // Color scheme to fit your playful yet professional look!
 const colors = [
@@ -111,6 +120,25 @@ export const techIcons: Record<
     text: "Elasticsearch",
     color: colors[23],
   },
+  "Claude Code": { icon: SiClaudecode, text: "Claude Code", color: colors[6] },
+  Codex: { icon: TbBrandOpenai, text: "Codex", color: colors[7] },
+  MCP: { icon: SiModelcontextprotocol, text: "MCP", color: colors[2] },
+  "Agent orchestration": {
+    icon: TbTopologyStar3,
+    text: "Agent orchestration",
+    color: colors[10],
+  },
+  "Reusable agent skills": {
+    icon: TbTools,
+    text: "Reusable agent skills",
+    color: colors[4],
+  },
+  "Project rules": {
+    icon: TbFileSettings,
+    text: "Project rules",
+    color: colors[1],
+  },
+  ARTEX: { icon: TbShieldSearch, text: "ARTEX", color: colors[5] },
   "Machine learning": {
     icon: GiArtificialIntelligence,
     text: "Machine learning",
