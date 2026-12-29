@@ -20,14 +20,16 @@ export function swipe(body: Body, from: Point, to: Point, seconds: number) {
   const length = Math.hypot(dx, dy);
   if (!length) return;
   const along = ((body.x - from.x) * dx + (body.y - from.y) * dy) / length;
-  const across = Math.abs((body.x - from.x) * dy - (body.y - from.y) * dx) / length;
+  const across =
+    Math.abs((body.x - from.x) * dy - (body.y - from.y) * dx) / length;
   const reach = body.radius + 32;
   if (across >= reach) return;
   const half = Math.sqrt(reach ** 2 - across ** 2);
   const contact = Math.min(length, along + half) - Math.max(0, along - half);
   if (contact <= 0) return;
   const speed = length / Math.max(seconds, 0.004);
-  const push = (contact / length) * Math.min(1.6, speed / 650) * (1 - across / reach);
+  const push =
+    (contact / length) * Math.min(1.6, speed / 650) * (1 - across / reach);
   accelerate(body, dx * push, dy * push);
 }
 
@@ -37,7 +39,12 @@ function wrap(position: number, span: number) {
   return position;
 }
 
-export function advance(body: Body, area: Area, seconds: number, cursor?: Point) {
+export function advance(
+  body: Body,
+  area: Area,
+  seconds: number,
+  cursor?: Point,
+) {
   if (cursor) {
     const dx = body.x - cursor.x;
     const dy = body.y - cursor.y;

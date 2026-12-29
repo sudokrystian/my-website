@@ -2,42 +2,10 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Home from "./Home";
 
+// jsdom has no layout engine. Test the motion model in asteroidPhysics.test.ts.
+vi.mock("./asteroidField", () => ({ startField: vi.fn() }));
+
 describe("Home", () => {
-  it("breaks both rocks on a diagonal impact but ignores near misses and horizontal pairs", () => {
-    vi.useFakeTimers();
-    try {
-      render(
-        <MemoryRouter>
-          <Home />
-        </MemoryRouter>,
-      );
-      const buttons = screen.getAllByRole("button", { name: /Break asteroid/ });
-      function place(index: number, x: number) {
-        const sprite = buttons[index].querySelector<HTMLElement>(".rock")!;
-        Object.defineProperty(sprite, "offsetWidth", { value: 30 });
-        sprite.getBoundingClientRect = () => new DOMRect(x, 100, 30, 30);
-      }
-
-      place(0, 100);
-      place(1, 110);
-      place(8, 145);
-      act(() => vi.advanceTimersByTime(100));
-      expect(document.querySelectorAll(".fragments")).toHaveLength(0);
-
-      place(8, 132);
-      act(() => vi.advanceTimersByTime(100));
-      expect(buttons[0]).toHaveAttribute("aria-disabled", "false");
-      expect(buttons[1]).toHaveAttribute("aria-disabled", "true");
-      expect(buttons[8]).toHaveAttribute("aria-disabled", "true");
-      expect(document.querySelectorAll(".fragments span")).toHaveLength(14);
-
-      act(() => vi.advanceTimersByTime(3500));
-      expect(document.querySelectorAll(".rock")).toHaveLength(12);
-    } finally {
-      vi.useRealTimers();
-    }
-  });
-
   it("breaks only the selected asteroid and restores it after the burst", () => {
     vi.useFakeTimers();
     try {

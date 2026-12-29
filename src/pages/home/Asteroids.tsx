@@ -42,12 +42,17 @@ function Asteroid({
 }) {
   const [broken, setBroken] = useState(false);
   const breakRock = useCallback(() => setBroken(true), []);
-  const register = useCallback((element: HTMLDivElement | null) => {
-    if (!element) return;
-    const active = field.current;
-    active.set(element, breakRock);
-    return () => { active.delete(element); };
-  }, [field, breakRock]);
+  const register = useCallback(
+    (element: HTMLDivElement | null) => {
+      if (!element) return;
+      const active = field.current;
+      active.set(element, breakRock);
+      return () => {
+        active.delete(element);
+      };
+    },
+    [field, breakRock],
+  );
 
   useEffect(() => {
     if (!broken) return;

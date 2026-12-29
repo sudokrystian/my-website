@@ -1,4 +1,11 @@
-import { advance, collide, swipe, visibility, type Area, type Body } from "./asteroidPhysics";
+import {
+  advance,
+  collide,
+  swipe,
+  visibility,
+  type Area,
+  type Body,
+} from "./asteroidPhysics";
 
 export type Field = Map<HTMLDivElement, () => void>;
 
@@ -6,7 +13,9 @@ type Cursor = { x: number; y: number; time: number };
 
 export function startField(field: Field) {
   const rocks = Array.from(field, ([element, shatter]) => ({
-    element, shatter, button: element.querySelector("button")!,
+    element,
+    shatter,
+    button: element.querySelector("button")!,
     body: { x: 0, y: 0, vx: 0, vy: 0, radius: 0 } as Body,
     active: false,
   }));
@@ -23,7 +32,7 @@ export function startField(field: Field) {
     const old = area;
     // Allow the largest rock to clear the edge before wrapping.
     area = { width: page.clientWidth + 108, height: page.clientHeight };
-    content = {width: row.clientWidth, height: row.clientHeight};
+    content = { width: row.clientWidth, height: row.clientHeight };
     rocks.forEach(({ element, button, body }, i) => {
       body.radius = button.firstElementChild!.clientWidth * 0.4;
       if (old) {
@@ -34,12 +43,21 @@ export function startField(field: Field) {
       const style = getComputedStyle(element);
       const progress = -Number(style.getPropertyValue("--start"));
       const diagonal = i >= 8;
-      const duration = diagonal ? (i % 2 ? 40 : 34) : parseFloat(style.getPropertyValue("--crossing"));
-      const rise = diagonal ? (i % 2 ? -1 : 1) * Math.max(content.height/2 + 34, area.height * 0.46 - 110) : 0;
+      const duration = diagonal
+        ? i % 2
+          ? 40
+          : 34
+        : parseFloat(style.getPropertyValue("--crossing"));
+      const rise = diagonal
+        ? (i % 2 ? -1 : 1) *
+          Math.max(content.height / 2 + 34, area.height * 0.46 - 110)
+        : 0;
       body.x = (progress - 0.5) * area.width;
-      body.y = diagonal ? rise * (1 - 2 * progress) : element.offsetTop - content.height/2;
+      body.y = diagonal
+        ? rise * (1 - 2 * progress)
+        : element.offsetTop - content.height / 2;
       body.vx = area.width / duration;
-      body.vy = -2 * rise / duration;
+      body.vy = (-2 * rise) / duration;
     });
   }
 
@@ -52,7 +70,8 @@ export function startField(field: Field) {
     };
     if (cursor && next.time - cursor.time < 120) {
       for (const rock of rocks) {
-        if (rock.active) swipe(rock.body, cursor, next, (next.time - cursor.time) / 1000);
+        if (rock.active)
+          swipe(rock.body, cursor, next, (next.time - cursor.time) / 1000);
       }
     }
     cursor = next;
@@ -66,8 +85,12 @@ export function startField(field: Field) {
     const dt = Math.min(0.05, Math.max(0, now - previous) / 1000);
     previous = now;
     for (const rock of rocks) {
-      const {button, body} = rock;
-      rock.active = button.ariaDisabled !== "true" && !(button === document.activeElement && button.matches(":focus-visible"));
+      const { button, body } = rock;
+      rock.active =
+        button.ariaDisabled !== "true" &&
+        !(
+          button === document.activeElement && button.matches(":focus-visible")
+        );
       advance(body, area, dt, rock.active ? cursor : undefined);
     }
 
@@ -84,10 +107,13 @@ export function startField(field: Field) {
       }
     }
 
-    for (const {element, body} of rocks) {
+    for (const { element, body } of rocks) {
       const edge = Math.max(0, (area.height / 2 - Math.abs(body.y) - 74) / 34);
       const opacity = Math.min(edge, visibility(body, content));
-      element.style.setProperty("--position", `translate3d(${body.x}px, ${body.y}px, 0)`);
+      element.style.setProperty(
+        "--position",
+        `translate3d(${body.x}px, ${body.y}px, 0)`,
+      );
       element.style.setProperty("--visibility", String(opacity));
     }
     frame = requestAnimationFrame(update);
@@ -101,7 +127,7 @@ export function startField(field: Field) {
   }
 
   resize();
-  for (const {element} of rocks) element.classList.add("simulating");
+  for (const { element } of rocks) element.classList.add("simulating");
   const observer = new ResizeObserver(resize);
   observer.observe(row);
   observer.observe(page);
@@ -117,7 +143,7 @@ export function startField(field: Field) {
     document.documentElement.removeEventListener("pointerleave", clearCursor);
     window.removeEventListener("scroll", clearCursor);
     document.removeEventListener("visibilitychange", resume);
-    for (const {element} of rocks) {
+    for (const { element } of rocks) {
       element.classList.remove("simulating");
       element.style.removeProperty("--position");
       element.style.removeProperty("--visibility");
