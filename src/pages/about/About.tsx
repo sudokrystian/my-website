@@ -43,7 +43,7 @@ const About = () => {
         description="Backend-focused software engineer — experience at CERN and Stibo Systems, skills in Java, Elasticsearch, Gradle, and React."
       />
       <div className="about-intro about-orbit">
-        <h1 className="about-title">About me</h1>
+        <h1 className="orbit-title">About me</h1>
         <div className="about-me-block">
           <h2>Who I am</h2>
           <p>

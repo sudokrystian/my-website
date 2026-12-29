@@ -22,7 +22,7 @@ const Experience = () => {
         description="Work experience at Stibo Systems, CERN, VIA University College, and Holme Gruppen — Java, DevOps, and full-stack development."
       />
       <div className="experience-content">
-        <h1 className="experience-title">My experience</h1>
+        <h1 className="orbit-title">My experience</h1>
         <ExperienceNavigation />
         <ol
           className="career-timeline"

@@ -1,7 +1,6 @@
 @use "../../../variables" as *;
 
 .experience-page {
-  --header-height: 74px;
   isolation: isolate;
   padding: var(--header-height) 0 calc(var(--footer-height) + 40px);
   background:
@@ -10,10 +9,6 @@
     #060d1d;
   color: #c0d0e7;
   font: 400 clamp(16px, 1.4vw, 18px) / 1.7 system-ui, sans-serif;
-
-  @media (max-width: 960px) {
-    --header-height: 60px;
-  }
 
   .experience-navigation,
   .career-timeline > li {
@@ -118,17 +113,8 @@
     }
   }
 
-  .experience-title {
+  .orbit-title {
     position: relative;
-    display: flex;
-    align-items: center;
-    min-height: clamp(196px, 22vw, 318px);
-    color: $starlight;
-    font-size: clamp(36px, 4.5vw, 64px);
-    font-weight: 750;
-    line-height: 1.1;
-    letter-spacing: -0.05em;
-    margin: 0;
 
     &::before {
       content: "";
@@ -137,7 +123,7 @@
       right: -5%;
       top: 50%;
       translate: 0 -50%;
-      width: 63%;
+      width: 53%;
       aspect-ratio: 3 / 2;
       background: url("../assets/galaxy.webp") center / contain no-repeat;
       mix-blend-mode: screen;
@@ -146,12 +132,9 @@
     }
 
     @media (max-width: 680px) {
-      min-height: 0;
-      padding-block: 34vw 26px;
-
       &::before {
-        top: 17vw;
-        width: 90%;
+        top: 24%;
+        width: 58%;
       }
     }
   }

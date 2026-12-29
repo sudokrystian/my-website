@@ -3,7 +3,6 @@ import { FaArrowRight } from "react-icons/fa";
 import { Link, useLocation } from "react-router-dom";
 import cover from "../../assets/books/front_cover_min.jpg";
 import PageMeta from "../../components/page-meta/PageMeta";
-import MyParticles from "../../components/particles/MyParticles";
 import ProjectCard from "../../components/project-card/ProjectCard";
 import projects from "../../shared/data/projectData";
 import "./styles/projects.scss";
@@ -45,16 +44,12 @@ export default function Projects() {
   ));
 
   return (
-    <main className="projects">
+    <main className="projects orbit-page">
       <PageMeta
         title="Projects"
         description="Explore Krystian’s software projects, from games and web apps to REST APIs and embedded systems, and his fantasy novel Island Of Peace."
       />
-      <MyParticles />
-      <header>
-        <h1>Projects</h1>
-        <hr />
-      </header>
+      <h1 className="orbit-title">Projects</h1>
       <div className="projects-gallery">
         {cards.slice(0, 3)}
         <BooksBanner />

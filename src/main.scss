@@ -80,6 +80,24 @@ h4 { font-size: 1.1rem; }
 h5 { font-size: 1rem; }
 h6 { font-size: 0.9rem; }
 
+.orbit-page {
+  --header-height: 74px;
+
+  @media (max-width: 960px) {
+    --header-height: 60px;
+  }
+
+  .orbit-title {
+    margin: 0;
+    padding-block: clamp(52px, 5vw, 86px) clamp(40px, 3.2vw, 46px);
+    color: $starlight;
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+  }
+}
+
 // Particles layout — capped at 2560px, centered, with white bleed on ultra-wide screens
 .particles-wrapper {
   position: absolute;

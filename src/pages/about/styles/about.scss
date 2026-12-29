@@ -6,7 +6,7 @@
 
 .about-div {
   isolation: isolate;
-  padding: 74px 0 calc(70px + var(--footer-height));
+  padding: var(--header-height) 0 calc(70px + var(--footer-height));
   background:
     radial-gradient(ellipse 42% 430px at 78% 370px, #10356888, transparent),
     url("../../../assets/stars.svg") center top,
@@ -14,7 +14,6 @@
   font: 400 clamp(16px, 1.4vw, 18px) / 1.7 system-ui, sans-serif;
   color: #c0d0e7;
 
-  h1,
   h2 {
     color: $starlight;
     letter-spacing: -0.035em;
@@ -44,7 +43,7 @@
 
   .about-orbit {
     position: relative;
-    padding-block: clamp(42px, 5vw, 86px);
+    padding-block: 0 clamp(42px, 5vw, 86px);
 
     &::before {
       content: "";
@@ -66,33 +65,11 @@
     }
   }
 
-  .about-title {
-    font-size: clamp(36px, 4.5vw, 64px);
-    font-weight: 750;
-    line-height: 1.1;
-    margin-bottom: 0.72em;
-    letter-spacing: -0.05em;
-  }
-
-  @media (max-width: 960px) {
-    padding-top: 60px;
-  }
-
   @media (max-width: 900px) {
     .about-orbit {
-      padding-top: 26px;
-
       &::before {
-        width: min(37vw, 190px);
-        top: 26px;
-        translate: none;
-      }
-
-      .about-title {
-        display: flex;
-        align-items: center;
-        min-height: min(37vw, 190px);
-        margin-bottom: 0.25em;
+        width: min(37vw, 150px);
+        top: 72px;
       }
 
       .about-me-block {
