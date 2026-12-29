@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import RouterConfig from "./RouterConfig";
 
@@ -41,34 +41,41 @@ function CurrentRoute() {
   );
 }
 
-const renderRoute = (path: string) =>
-  render(
+async function renderRoute(path: string) {
+  const view = render(
     <MemoryRouter initialEntries={[path]}>
       <RouterConfig />
       <CurrentRoute />
     </MemoryRouter>,
   );
 
+  // Let React commit the lazy route before the query timeout starts.
+  await act(async () => {
+    await vi.dynamicImportSettled();
+  });
+  return view;
+}
+
 describe("RouterConfig", () => {
   it("renders Home on /", async () => {
-    renderRoute("/");
+    await renderRoute("/");
     expect(await screen.findByText("Home Page")).toBeInTheDocument();
   });
 
   it("renders About on /about", async () => {
-    renderRoute("/about");
+    await renderRoute("/about");
     expect(await screen.findByText("About Page")).toBeInTheDocument();
   });
 
   it("renders Experience on /experience", async () => {
-    renderRoute("/experience");
+    await renderRoute("/experience");
     expect(await screen.findByText("Experience Page")).toBeInTheDocument();
   });
 
   it.each(["/projects", "/portfolio"])(
     "shows software and books from %s",
     async (path) => {
-      renderRoute(path);
+      await renderRoute(path);
       expect(
         await screen.findByRole("heading", { name: "Projects" }),
       ).toBeInTheDocument();
@@ -84,7 +91,7 @@ describe("RouterConfig", () => {
   );
 
   it("renders Contact on /contact", async () => {
-    renderRoute("/contact");
+    await renderRoute("/contact");
     expect(await screen.findByText("Contact Page")).toBeInTheDocument();
   });
 
@@ -96,7 +103,7 @@ describe("RouterConfig", () => {
     const original = HTMLElement.prototype.scrollIntoView;
     HTMLElement.prototype.scrollIntoView = scroll;
     try {
-      renderRoute(path);
+      await renderRoute(path);
       const entry = await screen.findByRole("link", { name });
       expect(screen.getByRole("status")).toHaveTextContent(destination);
       expect(scroll.mock.contexts).toContain(entry);
@@ -109,7 +116,7 @@ describe("RouterConfig", () => {
   it("links the book to both formats and back to its gallery banner", async () => {
     const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
     try {
-      renderRoute("/books");
+      await renderRoute("/books");
       expect(
         await screen.findByRole("heading", { name: "Island of Peace" }),
       ).toBeVisible();
@@ -128,12 +135,12 @@ describe("RouterConfig", () => {
   });
 
   it("renders Tetris on /tetris", async () => {
-    renderRoute("/tetris");
+    await renderRoute("/tetris");
     expect(await screen.findByText("Tetris Page")).toBeInTheDocument();
   });
 
   it("renders Games on /games", async () => {
-    renderRoute("/games");
+    await renderRoute("/games");
     expect(await screen.findByRole("heading", { name: "Games" })).toBeVisible();
     expect(screen.getByRole("link", { name: /Thrust Away!/ })).toHaveAttribute(
       "href",
@@ -150,7 +157,7 @@ describe("RouterConfig", () => {
   });
 
   it("renders Froggers on /froggers", async () => {
-    renderRoute("/froggers");
+    await renderRoute("/froggers");
     expect(await screen.findByText("Froggers Page")).toBeInTheDocument();
   });
 
@@ -161,13 +168,13 @@ describe("RouterConfig", () => {
       removeEventListener: vi.fn(),
     }));
     try {
-      const gallery = renderRoute("/games");
+      const gallery = await renderRoute("/games");
       expect(await screen.findByText("Desktop only")).toBeVisible();
       expect(screen.queryByRole("link", { name: /Froggers/ })).toBeNull();
       expect(screen.getAllByText("Desktop & mobile")).toHaveLength(2);
       gallery.unmount();
 
-      renderRoute("/froggers");
+      await renderRoute("/froggers");
       expect(
         await screen.findByRole("link", { name: "Back to Games" }),
       ).toHaveAttribute("href", "/games");
@@ -178,12 +185,12 @@ describe("RouterConfig", () => {
   });
 
   it("keeps project links available outside the prototype route", async () => {
-    renderRoute("/project/example");
+    await renderRoute("/project/example");
     expect(await screen.findByText("Project Page")).toBeInTheDocument();
   });
 
   it("renders Error on unknown route", async () => {
-    renderRoute("/some-nonexistent-path");
+    await renderRoute("/some-nonexistent-path");
     expect(await screen.findByText("Error Page")).toBeInTheDocument();
   });
 });
