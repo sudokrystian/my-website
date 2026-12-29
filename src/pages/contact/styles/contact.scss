@@ -17,7 +17,7 @@
     z-index: -1;
     inset: var(--header-height) 0 auto auto;
     width: var(--landscape-width);
-    height: calc(var(--landscape-width) * 941 / 1672);
+    height: calc(var(--landscape-width) * 9 / 16);
     mask-image: linear-gradient(black 80%, transparent);
     pointer-events: none;
 
