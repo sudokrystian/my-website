@@ -10,7 +10,6 @@ export default function ExperienceCard({ job }: { job: ExperienceDetail }) {
           <h2>{job.company}</h2>
           <span className="experience-role">{job.role}</span>
         </div>
-        <span className="experience-date">{job.date}</span>
       </header>
       <div className="experience-body">
         <div className="experience-copy">

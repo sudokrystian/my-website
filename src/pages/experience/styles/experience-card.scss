@@ -7,13 +7,9 @@
   border: 1px solid #74d7ff2b;
   border-radius: 22px;
 
-  & + & {
-    margin-top: clamp(24px, 3vw, 44px);
-  }
-
   header {
     display: grid;
-    grid-template-columns: clamp(130px, 13vw, 176px) 1fr auto;
+    grid-template-columns: clamp(130px, 13vw, 176px) 1fr;
     align-items: center;
     gap: 16px 1.5em;
     padding-bottom: 1.4em;
@@ -55,12 +51,6 @@
     font-size: 1.1em;
     line-height: 1.4;
     font-weight: 500;
-  }
-
-  .experience-date {
-    color: #adc2de;
-    font-size: 0.9em;
-    font-variant-numeric: tabular-nums;
   }
 
   .experience-body {
@@ -143,21 +133,12 @@
 
   @media (max-width: 680px) {
     header {
-      grid-template-columns: minmax(0, 1fr) auto;
-      column-gap: 8px;
+      grid-template-columns: 1fr;
 
       img {
-        max-width: 132px;
+        width: 132px;
         padding: 6px;
       }
-
-      div {
-        grid-column: 1 / -1;
-      }
-    }
-
-    .experience-date {
-      grid-area: 1 / 2;
     }
   }
 }

@@ -12,9 +12,21 @@ const Experience = () => {
       />
       <div className="experience-content">
         <h1 className="experience-title">My experience</h1>
-        {experienceDetails.map((job) => (
-          <ExperienceCard job={job} key={job.company} />
-        ))}
+        <ol
+          className="career-timeline"
+          aria-label="Career timeline"
+          role="list"
+        >
+          {experienceDetails.map((job) => (
+            <li key={job.company}>
+              <div className="career-period">
+                <span className="career-star" aria-hidden="true" />
+                {job.date}
+              </div>
+              <ExperienceCard job={job} />
+            </li>
+          ))}
+        </ol>
       </div>
     </main>
   );

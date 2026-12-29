@@ -69,7 +69,7 @@ export const experienceSummaries: ExperienceSummary[] = [
     company: "Stibo Systems",
     logo: stiboAbout,
     date: "08/2022 – now",
-    role: "Full Stack Software Engineer, System design",
+    role: "Full Stack Senior Software Engineer, System design",
     bullets: [
       "Building and optimizing search systems with Java, Elasticsearch and React",
       "Mentoring junior developers and designing solution architecture",
@@ -106,7 +106,7 @@ export const experienceDetails: ExperienceDetail[] = [
     company: "Stibo Systems",
     logo: stibo,
     date: "08/2022 – now",
-    role: "Full Stack Software Engineer",
+    role: "Full Stack Senior Software Engineer",
     sections: [
       {
         title: "Role & Impact",
