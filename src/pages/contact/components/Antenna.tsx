@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import ResponsiveBackground from "../../../shared/components/ResponsiveBackground/ResponsiveBackground";
 import landscape1280 from "../assets/last-transmission-1280.webp";
 import landscape1920 from "../assets/last-transmission-1920.webp";
 import landscape2560 from "../assets/last-transmission-2560.webp";
@@ -8,15 +9,19 @@ import "../styles/transmission.scss";
 
 function Landscape() {
   return (
-    <img
-      alt=""
-      fetchPriority="high"
+    <ResponsiveBackground
+      className="transmission-landscape"
+      src={landscape1920}
       sizes="(max-height: 520px) and (min-width: 540px) 100vw,
                  (max-width: 740px) min(145vw, 960px),
                  (max-width: 960px) and (orientation: portrait) min(145vw, 960px),
                  100vw"
-      srcSet={`${landscape1280} 1280w, ${landscape1920} 1920w, ${landscape2560} 2560w, ${landscape3840} 3840w`}
-      src={landscape1920}
+      variants={{
+        1280: landscape1280,
+        1920: landscape1920,
+        2560: landscape2560,
+        3840: landscape3840,
+      }}
     />
   );
 }

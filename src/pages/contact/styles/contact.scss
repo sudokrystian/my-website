@@ -21,7 +21,8 @@
     mask-image: linear-gradient(black 80%, transparent);
     pointer-events: none;
 
-    img {
+    .transmission-landscape,
+    .transmission-landscape img {
       width: 100%;
       height: 100%;
       display: block;

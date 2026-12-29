@@ -41,7 +41,8 @@ Use midnight blue `#0D203D` for navigation, deep space `#070F21` for the backgro
 
 ### Readability and interaction
 
-- [ ] Optimize the remaining Midnight Orbit artwork on Home, About, Work Experience, Projects, individual project pages, Books and Games. Follow Contact’s responsive WebP approach where appropriate. Size variants for the actual rendered crop and pixel density, verify image selection on phones through 4K, and check that each landscape downloads only once.
+- [x] Use the shared `ResponsiveBackground` component on Home, Projects, Games and Contact.
+- [ ] Optimize the remaining Midnight Orbit artwork on About, Work Experience, individual project pages and Books. Size variants for the actual rendered crop and pixel density, verify image selection on phones through 4K, and check that each landscape downloads only once.
 - Keep moving objects away from text and controls. Use opaque reading surfaces where needed. Check contrast against the brightest part of the background.
 - Explore cached nebula artwork, faint twinkling stars, rare shooting stars and slowly rotating asteroids with parallax. Let the pointer repel rocks and clicks split them into fragments without interfering with links, scrolling or text selection.
 - Respect reduced motion, limit mobile rendering costs and pause background work in hidden tabs.
@@ -56,6 +57,8 @@ Use midnight blue `#0D203D` for navigation, deep space `#070F21` for the backgro
 5. Share the homepage asteroid physics and artwork. Try six foreground rocks on desktop, cursor momentum, collisions and click-to-split fragments. Experiment with gentle deflection around cards and a faint border ripple on impact. Keep rocks clear of text and links. Limit mobile motion to the heading.
 6. Modernize individual project pages, then Books, in separate reviews.
 7. Hide crystals inside rare asteroids and a **golden chicken fossil** inside an exceptionally rare one.
+
+During visual polish, render the Asteroid Belt at 8K in Blender 5.3 (installed locally). Use a reproducible Python script with `bpy` in background mode. MCP is optional for interactive editing. Preserve the diagonal composition, blue-violet nebula and dark space behind the heading. Compare a test render of the left foreground rocks at native 4K with the current artwork before rendering the full scene. Export responsive WebPs offline and keep the interactive asteroids separate.
 
 Keep a single collection while there is only one book alongside the software. Revisit All, Software, Books and Research filters when the collection grows. Only show populated categories.
 
