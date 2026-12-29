@@ -2,13 +2,21 @@ import { courses, poultryInMotion } from "./course";
 import { FaRocket, FaTrophy, FaStar } from "react-icons/fa";
 import PageMeta from "../../../components/page-meta/PageMeta";
 import { Music } from "./Music";
-import { FiPause, FiPlay, FiRotateCcw, FiLogOut } from "react-icons/fi";
+import {
+  FiChevronsDown,
+  FiLogOut,
+  FiPause,
+  FiPlay,
+  FiRotateCcw,
+  FiRotateCw,
+} from "react-icons/fi";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { fly, type FlightResult } from "./flight";
 import chickenFlu from "./chicken-flu.svg";
 import explodingShip from "./exploding-ship.svg";
 import "./periapsis.scss";
+import "./touch-controls.scss";
 
 const DevLevelPicker = import.meta.env.DEV
   ? lazy(() => import("./DevLevelPicker"))
@@ -176,6 +184,20 @@ export default function Periapsis() {
       <aside>
         <output />
       </aside>
+      <div className="touch-controls" hidden={!started || !!result}>
+        <button data-control="KeyA" aria-label="Turn left">
+          <FiRotateCcw />
+        </button>
+        <button data-control="KeyD" aria-label="Turn right">
+          <FiRotateCw />
+        </button>
+        <button data-control="KeyS">
+          <FiChevronsDown /> Brake
+        </button>
+        <button data-control="KeyW">
+          <FaRocket /> Thrust
+        </button>
+      </div>
       <footer>
         <section>
           {["Speed · km/s", "Altitude · km", "Gravity · km/s²"].map((label) => (

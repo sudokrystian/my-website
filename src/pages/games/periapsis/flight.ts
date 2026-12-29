@@ -1,6 +1,7 @@
 import { launch, gravity, dt, radius, step } from "./physics";
 import { advance, drawGate, type Course } from "./course";
 import { moon, fighter } from "./lunar";
+import { bindTouchControls } from "./touchControls";
 import { jupiter } from "./jupiter";
 import { mars } from "./mars";
 import { sky } from "./art";
@@ -44,9 +45,11 @@ export function fly(
     frame = 0;
   const keys = new Set<string>();
   let pointer: { x: number; y: number } | null = null;
-  let held: number | null = null;
+  let canvasPointer: number | null = null;
   const events = new AbortController();
   const opts = { signal: events.signal };
+  const touch = bindTouchControls(hud, events.signal, clear);
+  const pressed = (code: string) => keys.has(code) || touch.has(code);
   const distance = () => Math.hypot(ship.x, ship.y);
   function resize() {
     width = canvas.clientWidth;
@@ -66,7 +69,8 @@ export function fly(
   }
   function clear() {
     keys.clear();
-    held = null;
+    touch.clear();
+    canvasPointer = null;
     pointer = null;
   }
   function reset() {
@@ -118,26 +122,29 @@ export function fly(
   );
   window.addEventListener("keyup", (e) => keys.delete(e.code), opts);
   function aim(e: PointerEvent) {
+    if (touch.active() && e.pointerId !== canvasPointer) return;
     pointer = { x: e.clientX - width / 2, y: e.clientY - height / 2 };
   }
   canvas.addEventListener("pointermove", aim, opts);
   canvas.addEventListener(
     "pointerdown",
     (e) => {
-      if (e.button !== 0 || held !== null) return;
+      if (!started || paused || e.button !== 0 || canvasPointer !== null)
+        return;
       canvas.setPointerCapture(e.pointerId);
-      held = e.pointerId;
+      canvasPointer = e.pointerId;
       aim(e);
     },
     opts,
   );
-  canvas.addEventListener(
-    "lostpointercapture",
-    (e) => {
-      if (held === e.pointerId) held = null;
-    },
-    opts,
-  );
+  function releaseAim(e: PointerEvent) {
+    if (canvasPointer !== e.pointerId) return;
+    canvasPointer = null;
+    if (e.type === "pointercancel") pointer = null;
+  }
+  canvas.addEventListener("pointerup", releaseAim, opts);
+  canvas.addEventListener("pointercancel", releaseAim, opts);
+  canvas.addEventListener("lostpointercapture", releaseAim, opts);
   canvas.addEventListener(
     "wheel",
     (e) => {
@@ -152,8 +159,11 @@ export function fly(
   const status = hud.querySelector("aside output")!;
   function draw(now: number) {
     const running = started && !paused && !ship.crashed && index < gates.length;
-    const brake = keys.has("KeyS");
-    const burning = running && (held !== null || keys.has("KeyW") || brake);
+    const brake = pressed("KeyS");
+    const mouseBurn = canvasPointer !== null && !touch.active();
+    const burning = running && (mouseBurn || pressed("KeyW") || brake);
+    const left = pressed("KeyA");
+    const right = pressed("KeyD");
     if (running) elapsed += Math.min(0.1, (now - previous) / 1000);
     previous = now;
     const span = Math.min(width * 0.43, height * (width <= 1100 ? 0.27 : 0.32));
@@ -167,14 +177,14 @@ export function fly(
     const offsetY = -ship.y * pan;
     const halfWidth = (width / 2 + Math.abs(offsetX)) / scale;
     while (running && elapsed >= dt && !ship.crashed && index < gates.length) {
-      if (pointer)
+      if (pointer && !left && !right)
         angle = Math.atan2(
           pointer.y - offsetY - ship.y * scale,
           pointer.x - offsetX - ship.x * scale,
         );
-      else
-        angle +=
-          (Number(keys.has("KeyD")) - Number(keys.has("KeyA"))) * dt * 3.6;
+      else angle += (Number(right) - Number(left)) * dt * 3.6;
+      // Even a tap between frames gets one aim update, then keeps that heading.
+      if (canvasPointer === null && touch.active()) pointer = null;
       const dir = brake ? Math.atan2(-ship.vy, -ship.vx) : angle;
       const thrust = burning ? 95 : 0;
       const before = { x: ship.x, y: ship.y };
@@ -192,7 +202,10 @@ export function fly(
         index = advance(course, index, before, ship);
         if (index === gates.length) onResult("victory");
       }
-      if (ship.crashed || index === gates.length) chicken?.silence();
+      if (ship.crashed || index === gates.length) {
+        chicken?.silence();
+        clear();
+      }
       trail.push({ x: ship.x, y: ship.y });
       if (trail.length > 260) trail.shift();
       elapsed -= dt;
@@ -283,6 +296,7 @@ export function fly(
   resize();
   frame = requestAnimationFrame(draw);
   return () => {
+    clear();
     chicken?.silence();
     events.abort();
     cancelAnimationFrame(frame);
