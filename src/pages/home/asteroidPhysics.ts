@@ -57,6 +57,13 @@ export function advance(
   body.y = wrap(body.y + body.vy * seconds, area.height);
 }
 
+export function hitsVoyager(rock: Readonly<Body>, voyager: Readonly<Body>) {
+  return (
+    Math.hypot(rock.x - voyager.x, rock.y - voyager.y) <=
+    rock.radius + voyager.radius
+  );
+}
+
 export function collide(a: Body, b: Body) {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
@@ -77,9 +84,9 @@ export function collide(a: Body, b: Body) {
   return true;
 }
 
-export function visibility(body: Body, content: Area) {
+export function visibility(body: Body, content: Area, fadeDistance = 54) {
   const dx = Math.max(0, Math.abs(body.x) - content.width / 2);
   const dy = Math.max(0, Math.abs(body.y) - content.height / 2);
   const gap = Math.hypot(dx, dy) - body.radius;
-  return 0.06 + 0.94 * Math.max(0, Math.min(1, gap / 54));
+  return 0.06 + 0.94 * Math.max(0, Math.min(1, gap / fadeDistance));
 }

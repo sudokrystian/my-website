@@ -8,6 +8,43 @@
   --lane: min(-34px, calc((100% - 100svh + 148px) / 4));
   --crossing: 72s;
 
+  .voyager {
+    position: absolute;
+    left: 76%;
+    top: var(--lane);
+    width: clamp(86px, 8.5vw, 138px);
+    aspect-ratio: 10 / 7;
+    translate: -50% -50%;
+    background: url("./voyager.svg") center / contain no-repeat;
+    opacity: 0.88;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 54.67%;
+      top: 69.52%;
+      translate: -50% -50%;
+      width: 14%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(
+        white,
+        #fff5b4 20%,
+        #ffb63888 55%,
+        transparent 70%
+      );
+      box-shadow: 0 0 12px 3px #ffb53799;
+      opacity: 0;
+    }
+
+    &.simulating {
+      top: 50%;
+      left: 50%;
+      transform: var(--position);
+      opacity: calc(0.88 * var(--visibility));
+    }
+  }
+
   .asteroid-drift {
     position: absolute;
     width: 0;
@@ -172,6 +209,9 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    .voyager::after {
+      animation: golden-record 8s ease-in-out infinite;
+    }
     .asteroid-drift {
       &.simulating:not(:has(:focus-visible)) {
         top: 50%;
@@ -179,12 +219,6 @@
         left: 50%;
         transform: var(--position);
         opacity: var(--visibility);
-      }
-
-      @media (max-width: 760px), (max-width: 960px) and (orientation: portrait) {
-        left: 50%;
-        animation: asteroid-pass var(--crossing) linear infinite;
-        animation-delay: calc(var(--crossing) * var(--start));
       }
 
       &:has(:focus-visible) {
@@ -226,6 +260,10 @@
 
   @media (max-width: 760px), (max-width: 960px) and (orientation: portrait) {
     --lane: min(-34px, calc((100% - 100svh + 138px) / 4));
+    .voyager {
+      width: 68px;
+      left: 50%;
+    }
     .asteroid-drift:nth-child(n + 5) {
       display: none;
     }
@@ -256,12 +294,17 @@
   }
 }
 
-@keyframes asteroid-pass {
-  from {
-    translate: calc(-50vw - 54px) var(--rise);
+@keyframes golden-record {
+  0%,
+  19%,
+  32%,
+  100% {
+    opacity: 0;
+    scale: 0.5;
   }
-  to {
-    translate: calc(50vw + 54px) calc(-1 * var(--rise));
+  24% {
+    opacity: 1;
+    scale: 1.15;
   }
 }
 

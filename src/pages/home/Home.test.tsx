@@ -18,6 +18,11 @@ describe("Home", () => {
         name: /Break asteroid/,
       });
       fireEvent.click(rock);
+      expect(
+        screen.getByRole("img", {
+          name: /voyager carrying the golden record/i,
+        }),
+      ).toBeInTheDocument();
       expect(rock).toHaveAttribute("aria-disabled", "true");
       expect(rock.querySelectorAll(".fragments span").length).toBeGreaterThan(
         1,

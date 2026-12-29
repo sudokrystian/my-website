@@ -3,35 +3,10 @@ import {
   useRef,
   useCallback,
   useState,
-  type PointerEvent,
   type RefObject,
 } from "react";
 import { startField, type Field } from "./asteroidField";
 import "./asteroids.scss";
-
-function deflect(event: PointerEvent<HTMLButtonElement>) {
-  const button = event.currentTarget;
-  if (
-    event.pointerType !== "mouse" ||
-    button.closest(".simulating") ||
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    button.getAnimations().length
-  )
-    return;
-
-  // One gentle bend per encounter. Leave the horizontal speed alone.
-  const { top, height } = button.getBoundingClientRect();
-  const lift = Math.min(16, height * 0.22);
-  const offset = event.clientY < top + height / 2 ? lift : -lift;
-  button.animate(
-    [
-      { translate: "0 0", easing: "ease-in-out" },
-      { translate: `0 ${offset}px`, offset: 0.35, easing: "ease-in-out" },
-      { translate: "0 0" },
-    ],
-    2600,
-  );
-}
 
 function Asteroid({
   number,
@@ -66,7 +41,6 @@ function Asteroid({
         type="button"
         aria-label={`Break asteroid ${number}`}
         aria-disabled={broken}
-        onPointerEnter={deflect}
         onClick={breakRock}
       >
         {broken ? (
@@ -85,22 +59,28 @@ function Asteroid({
 
 export default function Asteroids() {
   const field = useRef<Field>(new Map());
+  const voyager = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const inactive = window.matchMedia(
-      "(prefers-reduced-motion: reduce), (max-width: 760px), (max-width: 960px) and (orientation: portrait)",
+    const inactive = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const compact = window.matchMedia(
+      "(max-width: 760px), (max-width: 960px) and (orientation: portrait)",
     );
     const rocks = field.current;
     let stop: (() => void) | undefined;
     function sync() {
       stop?.();
-      stop = inactive.matches ? undefined : startField(rocks);
+      stop = inactive.matches
+        ? undefined
+        : startField(rocks, voyager.current!, compact.matches);
     }
     sync();
     inactive.addEventListener("change", sync);
+    compact.addEventListener("change", sync);
     return () => {
       stop?.();
       inactive.removeEventListener("change", sync);
+      compact.removeEventListener("change", sync);
     };
   }, []);
 
@@ -109,6 +89,12 @@ export default function Asteroids() {
       {Array.from({ length: 12 }, (_, i) => (
         <Asteroid key={i} number={i + 1} field={field} />
       ))}
+      <div
+        className="voyager"
+        ref={voyager}
+        role="img"
+        aria-label="Voyager carrying the Golden Record"
+      />
     </div>
   );
 }

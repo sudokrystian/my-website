@@ -1,6 +1,7 @@
 import {
   advance,
   collide,
+  hitsVoyager,
   swipe,
   visibility,
   type Area,
@@ -11,21 +12,31 @@ export type Field = Map<HTMLDivElement, () => void>;
 
 type Cursor = { x: number; y: number; time: number };
 
-export function startField(field: Field) {
+export function startField(
+  field: Field,
+  voyager: HTMLDivElement,
+  compact: boolean,
+) {
+  const probe: Body = { x: 0, y: 0, vx: 0, vy: 0, radius: 0 };
   const rocks = Array.from(field, ([element, shatter]) => ({
     element,
     shatter,
     button: element.querySelector("button")!,
     body: { x: 0, y: 0, vx: 0, vy: 0, radius: 0 } as Body,
     active: false,
-  }));
-  const row = rocks[0].element.parentElement!;
+    touchingProbe: false,
+    rise: compact
+      ? parseFloat(getComputedStyle(element).getPropertyValue("--rise"))
+      : 0,
+  })).filter(({ element }) => !compact || element.getClientRects().length);
+  const row = voyager.parentElement!;
   const page = row.closest("main")!;
   let area: Area;
   let content: Area;
   let cursor: Cursor | undefined;
   let previous = performance.now();
   let frame: number;
+  let lane = 0;
 
   function resize() {
     cursor = undefined;
@@ -33,6 +44,18 @@ export function startField(field: Field) {
     // Allow the largest rock to clear the edge before wrapping.
     area = { width: page.clientWidth + 108, height: page.clientHeight };
     content = { width: row.clientWidth, height: row.clientHeight };
+    probe.radius = voyager.offsetWidth * 0.21;
+    lane =
+      Math.min(-34, (content.height - area.height + 138) / 4) -
+      content.height / 2;
+    if (old) {
+      probe.x *= area.width / old.width;
+      probe.y = compact ? lane : (probe.y * area.height) / old.height;
+    } else {
+      probe.x = area.width * 0.24;
+      probe.y = compact ? lane : lane + 12;
+      probe.vx = -area.width / (compact ? 54 : 118);
+    }
     rocks.forEach(({ element, button, body }, i) => {
       body.radius = button.firstElementChild!.clientWidth * 0.4;
       if (old) {
@@ -64,13 +87,14 @@ export function startField(field: Field) {
   function move(event: PointerEvent) {
     if (event.pointerType !== "mouse" || event.buttons) return;
     const next = {
-      x: event.pageX - page.clientWidth / 2,
+      x: event.pageX - (area.width - 108) / 2,
       y: event.pageY - area.height / 2,
       time: event.timeStamp,
     };
     if (cursor && next.time - cursor.time < 120) {
+      swipe(probe, cursor, next, (next.time - cursor.time) / 1000);
       for (const rock of rocks) {
-        if (rock.active)
+        if (!compact && rock.active)
           swipe(rock.body, cursor, next, (next.time - cursor.time) / 1000);
       }
     }
@@ -84,6 +108,7 @@ export function startField(field: Field) {
   function update(now: number) {
     const dt = Math.min(0.05, Math.max(0, now - previous) / 1000);
     previous = now;
+    advance(probe, area, dt, cursor);
     for (const rock of rocks) {
       const { button, body } = rock;
       rock.active =
@@ -91,10 +116,18 @@ export function startField(field: Field) {
         !(
           button === document.activeElement && button.matches(":focus-visible")
         );
-      advance(body, area, dt, rock.active ? cursor : undefined);
+      advance(body, area, dt, rock.active && !compact ? cursor : undefined);
+      if (compact) body.y = lane - (2 * rock.rise * body.x) / area.width;
+      // Count sustained contact once, even if a rock respawns alongside Voyager.
+      const touching = hitsVoyager(body, probe);
+      if (rock.active && touching && !rock.touchingProbe) {
+        rock.active = false;
+        rock.shatter();
+      }
+      rock.touchingProbe = touching;
     }
 
-    for (let i = 0; i < rocks.length; i++) {
+    for (let i = 0; !compact && i < rocks.length; i++) {
       const a = rocks[i];
       if (!a.active) continue;
       for (let j = 0; j < i; j++) {
@@ -107,16 +140,26 @@ export function startField(field: Field) {
       }
     }
 
-    for (const { element, body } of rocks) {
-      const edge = Math.max(0, (area.height / 2 - Math.abs(body.y) - 74) / 34);
-      const opacity = Math.min(edge, visibility(body, content));
-      element.style.setProperty(
-        "--position",
-        `translate3d(${body.x}px, ${body.y}px, 0)`,
-      );
-      element.style.setProperty("--visibility", String(opacity));
-    }
+    for (const rock of rocks) paint(rock.element, rock.body);
+    paint(voyager, probe);
     frame = requestAnimationFrame(update);
+  }
+
+  function paint(element: HTMLElement, body: Body) {
+    const edge = Math.max(
+      0,
+      (area.height / 2 - Math.abs(body.y) - (compact ? 60 : 74)) /
+        (compact ? 18 : 34),
+    );
+    const opacity =
+      compact && body !== probe
+        ? 1
+        : Math.min(edge, visibility(body, content, body === probe ? 18 : 54));
+    element.style.setProperty(
+      "--position",
+      `translate3d(${body.x}px, ${body.y}px, 0)`,
+    );
+    element.style.setProperty("--visibility", String(opacity));
   }
 
   function resume() {
@@ -127,6 +170,7 @@ export function startField(field: Field) {
   }
 
   resize();
+  voyager.classList.add("simulating");
   for (const { element } of rocks) element.classList.add("simulating");
   const observer = new ResizeObserver(resize);
   observer.observe(row);
@@ -143,7 +187,7 @@ export function startField(field: Field) {
     document.documentElement.removeEventListener("pointerleave", clearCursor);
     window.removeEventListener("scroll", clearCursor);
     document.removeEventListener("visibilitychange", resume);
-    for (const { element } of rocks) {
+    for (const element of [voyager, ...rocks.map((rock) => rock.element)]) {
       element.classList.remove("simulating");
       element.style.removeProperty("--position");
       element.style.removeProperty("--visibility");

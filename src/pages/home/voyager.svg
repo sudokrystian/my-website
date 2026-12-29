@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="210" viewBox="0 0 300 210">
+  <defs>
+    <linearGradient id="bus" x2="0.9" y2=".38">
+      <stop stop-color="#ebe1c2"/>
+      <stop offset=".18" stop-color="#86775f"/>
+      <stop offset=".45" stop-color="#3c3b42"/>
+      <stop offset=".68" stop-color="#191d2c"/>
+      <stop offset="1" stop-color="#090e1e"/>
+    </linearGradient>
+    <radialGradient id="dish" cx=".62" cy=".7" r=".75">
+      <stop stop-color="#f8f2d9"/>
+      <stop offset=".55" stop-color="#c5c6c7"/>
+      <stop offset=".83" stop-color="#8793a7"/>
+      <stop offset="1" stop-color="#58647f"/>
+    </radialGradient>
+    <linearGradient id="disc" x2=".95" y2=".45">
+      <stop stop-color="#8f4d0b"/>
+      <stop offset=".29" stop-color="#f3a927"/>
+      <stop offset=".53" stop-color="#fff5a9"/>
+      <stop offset=".78" stop-color="#dd9220"/>
+      <stop offset="1" stop-color="#9a5c14"/>
+    </linearGradient>
+    <g id="rtg">
+      <path d="M0-9H21V9H0Z" fill="#252331" stroke="#97815c" stroke-width="2"/>
+      <path d="M1-12V12M6-12V12M11-12V12M16-12V12M21-12V12" stroke="#867766" stroke-width="2"/>
+      <path d="M0-4H21M0 4H21" stroke="#191e2a" stroke-width="3"/>
+    </g>
+  </defs>
+  <!-- Magnetometer truss, instrument boom and long wire antennas. -->
+  <g fill="none" stroke="#93a5b7" stroke-width="2">
+    <path d="M138 131L7 186l132-39M181 118l73-40-58 52M158 134L67 207m96-72 87 69"/>
+    <path stroke="#d3bc8c" d="M22 180l20-4-3-4 23-2-2-7 25 0-5-8 26 1-4-10 26 4-6-12m69-25 16 6-1-15 17 2 3-13 12 1"/>
+  </g>
+  <path fill="#292638" stroke="#af9772" stroke-width="2" d="M3 182l8-3 3 8-9 3zm231-109 17-11 20 9-7 20-26 3z"/>
+  <g fill="#11192a" stroke="#abb8ca" stroke-width="3">
+    <circle cx="246" cy="79" r="7"/><circle cx="262" cy="76" r="5"/>
+  </g>
+  <g transform="translate(192 143) rotate(13)">
+    <path d="M-19 0H46" stroke="#b09b7d" stroke-width="7"/>
+    <use href="#rtg" x="19"/><use href="#rtg" x="43"/><use href="#rtg" x="67"/>
+  </g>
+  <!-- Faceted equipment bus and the gold-plated record cover. -->
+  <path fill="url(#bus)" stroke="#897967" stroke-width="3" d="M106 113l30-24 52 3 21 29-8 33-41 17-40-12z"/>
+  <path fill="#0c1220" d="M117 129l30 11 2 24-29-6zm65 1 23-11-6 34-18 7z"/>
+  <path stroke="#bfa773" stroke-width="3" d="M128 132l3 28m58-36-2 34"/>
+  <circle cx="164" cy="146" r="22" fill="#231e26"/>
+  <circle cx="164" cy="146" r="19" fill="url(#disc)" stroke="#ffdc72" stroke-width="2"/>
+  <g stroke="#774411" stroke-width="1" opacity=".8" fill="none">
+    <circle cx="164" cy="146" r="15"/>
+    <circle cx="158" cy="140" r="5"/>
+    <path d="M153 154l6-3 6 6m-10 0 4-6 9-4m-9 4 2-6m5-7h7v5h-7z"/>
+  </g>
+  <!-- High gain antenna and feed support. -->
+  <g transform="translate(136 82) rotate(-23)">
+    <path d="M-80 0Q-63 56 0 60Q62 55 80 0" fill="url(#bus)"/>
+    <ellipse rx="80" ry="39" fill="url(#dish)" stroke="#dfebef" stroke-width="3"/>
+    <path fill="none" stroke="#566476" opacity=".48" d="M-80 0H80M0-38V38M-55-27L55 27M55-27L-55 27"/>
+    <ellipse rx="20" ry="10" fill="#687281" stroke="#fff4e0" stroke-width="2"/>
+    <path d="M-66 22L0-56 66 22M0-55V0" fill="none" stroke="#26303e" stroke-width="3"/>
+    <path d="M-9-67H9V-49H-9z" fill="url(#bus)" stroke="#e1c592" stroke-width="2"/>
+  </g>
+</svg>

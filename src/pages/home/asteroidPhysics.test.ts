@@ -1,6 +1,7 @@
 import {
   advance,
   collide,
+  hitsVoyager,
   swipe,
   visibility,
   type Body,
@@ -10,6 +11,14 @@ const area = { width: 1000, height: 800 };
 function rock(props: Partial<Body> = {}): Body {
   return { x: 0, y: 0, vx: 20, vy: 0, radius: 15, ...props };
 }
+
+it("detects repeated contacts without deflecting Voyager or reversing the rocks", () => {
+  const probe = Object.freeze(rock({ vx: -12, radius: 20 }));
+  expect(hitsVoyager(rock({ x: 36 }), probe)).toBe(false);
+  for (const x of [-35, 0, 35]) {
+    expect(hitsVoyager(Object.freeze(rock({ x })), probe)).toBe(true);
+  }
+});
 
 it("detects horizontal and diagonal impacts using the rock radii", () => {
   const first = rock();
