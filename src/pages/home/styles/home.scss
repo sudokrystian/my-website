@@ -1,4 +1,4 @@
-@use "../../variables" as *;
+@use "../../../variables" as *;
 
 // The homepage sky extends behind the shared footer.
 #root:has(> .home-root) {
@@ -37,11 +37,11 @@
   display: grid;
   place-items: center;
   padding: 142px 6vw;
-  background: #070f21 url("./nebula.webp") center / 100% 100% no-repeat;
+  background: #070f21 url("../assets/nebula.webp") center / 100% 100% no-repeat;
   font-family: system-ui, sans-serif;
 
   @media (orientation: portrait), (max-width: 760px) {
-    background-image: url("./nebula-portrait.webp");
+    background-image: url("../assets/nebula-portrait.webp");
   }
 }
 
@@ -185,7 +185,7 @@
 
   .thrust-away-button {
     position: relative;
-    background: #03091a url("../../assets/games/thrust-away-banner.webp") center / cover;
+      background: #03091a url("../../../assets/games/thrust-away-banner.webp") center / cover;
 
     &::after {
       content: "";
@@ -194,7 +194,7 @@
       right: 15%;
       width: 7%;
       aspect-ratio: 1;
-      background: url("./space-chicken.svg") center / contain no-repeat;
+      background: url("../assets/space-chicken.svg") center / contain no-repeat;
       transform: rotate(-15deg);
     }
 
@@ -217,7 +217,7 @@
   .cv-button {
     background:
       linear-gradient(90deg, transparent 10%, #070d2aee 31% 69%, transparent 90%),
-      #0b1135 url("./circuit.svg") center / cover;
+      #0b1135 url("../assets/circuit.svg") center / cover;
 
     svg {
       color: #83f6ed;

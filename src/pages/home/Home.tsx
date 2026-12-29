@@ -1,5 +1,5 @@
-import "./home.scss";
-import Asteroids from "./Asteroids";
+import "./styles/home.scss";
+import Asteroids from "./components/Asteroids";
 import PageMeta from "../../components/page-meta/PageMeta";
 import cv from "../../assets/documents/CV.pdf";
 import portrait from "../../assets/my_pictures/new/midnight-orbit.webp";

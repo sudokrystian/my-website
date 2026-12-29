@@ -1,9 +1,9 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import Home from "./Home";
+import Home from "../Home";
 
 // jsdom has no layout engine. Test the motion model in asteroidPhysics.test.ts.
-vi.mock("./asteroidField", () => ({ startField: vi.fn() }));
+vi.mock("../motion/asteroidField", () => ({ startField: vi.fn() }));
 
 describe("Home", () => {
   it("breaks only the selected asteroid and restores it after the burst", () => {

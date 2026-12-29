@@ -1,4 +1,4 @@
-@use "../../variables" as *;
+@use "../../../variables" as *;
 
 .asteroid-field {
   position: absolute;
@@ -15,7 +15,7 @@
     width: clamp(86px, 8.5vw, 138px);
     aspect-ratio: 10 / 7;
     translate: -50% -50%;
-    background: url("./voyager.svg") center / contain no-repeat;
+    background: url("../assets/voyager.svg") center / contain no-repeat;
     opacity: 0.88;
 
     &::after {
@@ -188,7 +188,7 @@
     display: block;
     width: var(--size);
     aspect-ratio: 1;
-    background: url("./asteroids.webp") center var(--texture) / 100% 400%;
+    background: url("../assets/asteroids.webp") center var(--texture) / 100% 400%;
   }
 
   .fragments {

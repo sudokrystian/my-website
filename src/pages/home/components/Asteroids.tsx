@@ -5,8 +5,8 @@ import {
   useState,
   type RefObject,
 } from "react";
-import { startField, type Field } from "./asteroidField";
-import "./asteroids.scss";
+import { startField, type Field } from "../motion/asteroidField";
+import "../styles/asteroids.scss";
 
 function Asteroid({
   number,

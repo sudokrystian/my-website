@@ -5,7 +5,7 @@ import {
   swipe,
   visibility,
   type Body,
-} from "./asteroidPhysics";
+} from "../motion/asteroidPhysics";
 
 const area = { width: 1000, height: 800 };
 function rock(props: Partial<Body> = {}): Body {

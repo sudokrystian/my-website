@@ -28,7 +28,8 @@ All of `lint`, `test:run`, and `build` must pass before deploying. The CI pipeli
 ## Key conventions
 
 - **Component files**: PascalCase (`Home.tsx`, `SkillBox.tsx`)
-- **SCSS files**: lowercase/kebab-case matching folder name (`home.scss`, `skill-box.scss`)
+- **SCSS files**: lowercase/kebab-case matching the page or component (`home.scss`, `skill-box.scss`)
+- **Page layout**: Keep the route entry at the page root. As a page grows, group its local files in `components/`, `assets/`, `styles/` and `tests/` as needed. Give substantial page-specific logic its own descriptive folder.
 - **Data constants**: Separate from UI components in `src/constants/`. Experience/education data is shared between About and Experience pages via `experienceData.ts`.
 - **No `<br />` for layout**: Use CSS margins/padding. Multi-paragraph text uses `\n\n` split into separate `<p>` tags.
 - **No buttons inside links**: Style `<Link>` or `<a>` directly with button classes.
@@ -62,7 +63,13 @@ src/
     particles/          # tsparticles background (capped at 2560px)
     falling-blocks/     # CSS-only falling tetromino animation (unused POC)
   pages/
-    home/               # Landing page with particles + CTA buttons
+    home/
+      Home.tsx          # Route entry point
+      assets/           # Nebula, asteroids, Voyager and button artwork
+      components/       # React components for the landing page
+      motion/           # Asteroid field, physics and cursor interaction
+      styles/           # Page and asteroid styles
+      tests/            # Page and physics tests
     about/              # Bio, experience summary, skills, education, hobbies
       About.tsx         # Route entry point
       assets/           # Earth and stars
