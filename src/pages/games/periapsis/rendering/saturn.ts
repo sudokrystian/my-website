@@ -1,6 +1,9 @@
 import { createNoise } from "./noise";
+import { drawCassini } from "./cassini";
 
 let cached: HTMLCanvasElement | undefined;
+let foreground: HTMLCanvasElement;
+const tilt = 0.4;
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 
 // Optical density by equatorial radius. The same profile casts the shadow.
@@ -26,8 +29,11 @@ export function saturn() {
   const surface = c.createImageData(canvas.width, canvas.height);
   const pixels = surface.data;
   const noise = createNoise(608);
-  const tilt = 0.4,
-    sin = Math.sin(tilt),
+  foreground = document.createElement("canvas");
+  foreground.width = foreground.height = radius * 2;
+  const front = foreground.getContext("2d")!;
+  const rings = front.createImageData(radius * 2, radius * 2);
+  const sin = Math.sin(tilt),
     cos = Math.cos(tilt);
   const opening = 0.34,
     axis = Math.sqrt(1 - opening ** 2);
@@ -37,8 +43,10 @@ export function saturn() {
   const sunElevation = -axis * sunY + opening * sunZ;
 
   for (let i = 0; i < pixels.length; i += 4) {
-    const sx = (((i / 4) % surface.width) + 0.5) / radius - 2;
-    const sy = (Math.floor(i / 4 / surface.width) + 0.5) / radius - 2;
+    const px = (i / 4) % surface.width;
+    const py = Math.floor(i / 4 / surface.width);
+    const sx = (px + 0.5) / radius - 2;
+    const sy = (py + 0.5) / radius - 2;
     // Work in a frame where the projected equator runs horizontally.
     const x = cos * sx - sin * sy;
     const y = sin * sx + cos * sy;
@@ -89,12 +97,15 @@ export function saturn() {
     const value =
       (0.87 + 0.08 * Math.cos(37 * r) + 0.07 * Math.sin(117 * r)) *
       (1 - 0.68 * shade);
-    const mix = depth > 0 ? opacity : 1;
-    pixels[i] += (255 * value - pixels[i]) * mix;
-    pixels[i + 1] += (226 * value - pixels[i + 1]) * mix;
-    pixels[i + 2] += (185 * value + 18 - pixels[i + 2]) * mix;
-    if (depth <= 0) pixels[i + 3] = 255 * opacity;
+    // Keep only the bands crossing the disc in front of Cassini.
+    const layer = depth > 0 ? rings.data : pixels;
+    const j = depth > 0 ? 4 * ((py - radius) * rings.width + px - radius) : i;
+    layer[j] = 255 * value;
+    layer[j + 1] = 226 * value;
+    layer[j + 2] = 185 * value + 18;
+    layer[j + 3] = 255 * opacity;
   }
+  front.putImageData(rings, 0, 0);
   c.putImageData(surface, 0, 0);
   c.translate(2 * radius, 2 * radius);
   const glow = c.createRadialGradient(0, 0, radius, 0, 0, radius * 1.5);
@@ -102,8 +113,36 @@ export function saturn() {
   glow.addColorStop(0.15, "#efb96b38");
   glow.addColorStop(1, "#e29c4800");
   c.globalCompositeOperation = "destination-over";
+  // Earth peeks through the Cassini Division at the right ansa.
+  c.save();
+  c.rotate(-tilt);
+  c.translate(1.8125 * radius, 0);
+  c.fillStyle = "#84daff";
+  c.shadowColor = "#359fff";
+  c.shadowBlur = 7;
+  c.beginPath();
+  c.arc(0, 0, 4.5, 0, 2 * Math.PI);
+  c.fill();
+  c.restore();
   c.fillStyle = glow;
   c.fillRect(-2 * radius, -2 * radius, 4 * radius, 4 * radius);
   cached = canvas;
   return canvas;
+}
+
+export function drawSaturnForeground(
+  c: CanvasRenderingContext2D,
+  radius: number,
+  seconds: number,
+  reducedMotion: boolean,
+) {
+  c.save();
+  c.scale(radius, radius);
+  c.beginPath();
+  c.arc(0, 0, 1, 0, 2 * Math.PI);
+  c.clip();
+  c.rotate(-tilt);
+  drawCassini(c, seconds, reducedMotion);
+  c.restore();
+  c.drawImage(foreground, -radius, -radius, 2 * radius, 2 * radius);
 }

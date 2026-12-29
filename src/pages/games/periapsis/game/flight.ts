@@ -20,7 +20,7 @@ import { jupiter } from "../rendering/jupiter";
 import { drawJuno } from "../rendering/juno";
 import { mars } from "../rendering/mars";
 import { drawCuriosity } from "../rendering/curiosity";
-import { saturn } from "../rendering/saturn";
+import { drawSaturnForeground, saturn } from "../rendering/saturn";
 import { uranus } from "../rendering/uranus";
 import { sky } from "../rendering/art";
 import { createChicken } from "./chicken";
@@ -295,6 +295,8 @@ export function fly(
       drawCuriosity(c, radius, ticks * dt, reducedMotion.matches);
     if (course.body === "Jupiter")
       drawJuno(c, radius, ticks * dt, reducedMotion.matches);
+    if (course.body === "Saturn")
+      drawSaturnForeground(c, radius, ticks * dt, reducedMotion.matches);
     const future = { ...ship };
     c.beginPath();
     c.moveTo(ship.x, ship.y);

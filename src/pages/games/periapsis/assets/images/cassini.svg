@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-100 -100 200 200">
+  <defs>
+    <linearGradient id="foil" x2="1" y2=".15">
+      <stop stop-color="#745027"/>
+      <stop offset=".24" stop-color="#f8d78e"/>
+      <stop offset=".47" stop-color="#aa6924"/>
+      <stop offset=".7" stop-color="#64350e"/>
+      <stop offset="1" stop-color="#372426"/>
+    </linearGradient>
+    <radialGradient id="dish" cx=".65" cy=".72" r=".75">
+      <stop stop-color="#fff5da"/>
+      <stop offset=".65" stop-color="#cabca7"/>
+      <stop offset="1" stop-color="#706760"/>
+    </radialGradient>
+    <g id="generator">
+      <path fill="#24222a" d="M-8 0H8V36H-8z"/>
+      <path stroke="#756a5b" stroke-width="3" d="M-10 4H10M-10 11H10M-10 18H10M-10 25H10M-10 32H10"/>
+    </g>
+  </defs>
+  <!-- Magnetometer boom and radio antennas. -->
+  <path fill="none" stroke="#373138" stroke-width="3" d="M-24-14L-96 5l71-10M-24 17L-81 52M21 21l66 39"/>
+  <path stroke="#d4ab65" stroke-width="2" d="M-24-12L-96 5"/>
+  <path fill="#26232a" d="M-98 0h8v9h-8zM-22-45h44v92h-44zM-12 42h24l7 27h-38z"/>
+  <use href="#generator" transform="translate(-19 33) rotate(34)"/>
+  <use href="#generator" transform="translate(19 33) rotate(-34)"/>
+  <use href="#generator" transform="translate(0 41)"/>
+  <!-- Insulated bus, instrument platform and optical cameras. -->
+  <path fill="url(#foil)" d="M-27-38h54v74l-17 8h-24l-13-9z"/>
+  <path fill="#28252b" d="M-31-32h63v13h-63zM-32 6h64v9h-64zM-38-11h14v32h-14zM22-16h28v20H22z"/>
+  <path fill="#dbab60" d="M-25-18l15 5-6 15-9-6zM-24 16l17 5 5 17-17-7zM12 17l11-2-4 19z"/>
+  <path fill="#4a3431" d="M-13-17h11v19h-11zM-5 18h14v19H-5z"/>
+  <circle cx="44" cy="-11" r="9" stroke="#a49c88" stroke-width="4" fill="#121d30"/>
+  <circle cx="32" cy="-9" r="5" fill="#141b25" stroke="#b48b4e" stroke-width="2"/>
+  <!-- Broad high-gain antenna with a supported central feed. -->
+  <ellipse cy="-44" rx="58" ry="25" fill="#433c38"/>
+  <ellipse cy="-51" rx="58" ry="26" fill="url(#dish)" stroke="#eee1c7" stroke-width="3"/>
+  <path d="M-49-39L0-85 49-39M0-51V-85" fill="none" stroke="#504641" stroke-width="3"/>
+  <path fill="#201e25" d="M-7-91H7V-80H-7z"/>
+</svg>
