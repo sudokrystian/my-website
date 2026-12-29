@@ -239,9 +239,9 @@ const businessLayerProjectTechnologies: Technology[] = ["Java", "Spring"];
 
 const businessLayerProjectDescription = `Could you create a REST service that will.." YES, THE ANSWER 
 IS SPRING. In all honesty that part of the distributed system is completely artificial in this case, 
-but the client wanted the entirety to be super flexible. Therefore here we go, a business layer! If 
-you want to see the diagram for the architecture, click on the Spring image, it is displayed in 
-README.md in the repo. As a business layer should, this applicaiton handles the business rules, 
+but the client wanted the entirety to be super flexible. Therefore here we go, a business layer!
+The architecture diagram is in the repository README. Use “View source on GitHub” to see it.
+As a business layer should, this application handles the business rules,
 calculations and cleans up the data before forwarding it to the Data Layer.`;
 
 const businessLayerProjectUrl =

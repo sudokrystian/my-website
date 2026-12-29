@@ -27,14 +27,18 @@ it("links directly to the gallery and shows the project stack and repository", (
   expect(
     screen.getByRole("link", { name: "Back to projects" }),
   ).toHaveAttribute("href", "/projects");
-  expect(
-    screen.getByRole("link", { name: "View MovieToo on GitHub" }),
-  ).toHaveAttribute("href", "https://github.com/sudokrystian/SEP6-frontend");
   expect(screen.getByText("Angular")).toBeVisible();
   expect(screen.getByText("Azure Cloud")).toBeVisible();
   expect(
     screen.getByRole("link", { name: "View source on GitHub" }),
   ).toHaveAttribute("href", "https://github.com/sudokrystian/SEP6-frontend");
+});
+
+it("keeps the project image static", () => {
+  renderProject("1");
+  const image = screen.getByRole("img", { name: "MovieToo" });
+  expect(image.closest("a, button")).toBeNull();
+  expect(screen.queryByRole("dialog", { hidden: true })).toBeNull();
 });
 
 it("preserves bookmarked projects and cycles in display order after reordering", async () => {

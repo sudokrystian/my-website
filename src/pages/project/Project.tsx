@@ -83,19 +83,11 @@ export default function Project() {
         </h1>
         <p className="project-summary">{project.summary}</p>
         <div className="project-details">
-          <a
-            className="project-preview-link"
-            href={project.projectUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`View ${project.projectTitle} on GitHub`}
-          >
-            <img
-              className="project-art"
-              src={project.projectImage}
-              alt={project.projectTitle}
-            />
-          </a>
+          <img
+            className="project-art"
+            src={project.projectImage}
+            alt={project.projectTitle}
+          />
           <div className="project-overview">
             <h2>Technology stack</h2>
             <ul className="technology-list">
