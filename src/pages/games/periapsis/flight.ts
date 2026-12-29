@@ -1,4 +1,13 @@
-import { launch, gravity, dt, radius, step } from "./physics";
+import {
+  launch,
+  gravity,
+  dt,
+  radius,
+  step,
+  warningRadius,
+  beltRadius,
+} from "./physics";
+import { drawBelt, drawStrike, drawExplosion, blastDuration } from "./belt";
 import { advance, drawGate, type Course } from "./course";
 import { moon, fighter } from "./lunar";
 import { bindTouchControls } from "./touchControls";
@@ -7,7 +16,7 @@ import { mars } from "./mars";
 import { sky } from "./art";
 import { createChicken, hitsChicken } from "./chicken";
 
-export type FlightResult = "victory" | "chicken" | "planet" | null;
+export type FlightResult = "victory" | "chicken" | "planet" | "belt" | null;
 
 export function fly(
   canvas: HTMLCanvasElement,
@@ -17,6 +26,8 @@ export function fly(
   onResult: (result: FlightResult) => void,
 ) {
   const c = canvas.getContext("2d")!;
+  const explosion = hud.querySelector<HTMLAudioElement>("[data-explosion]")!;
+  explosion.volume = 0.48;
   const squawk = hud.querySelector<HTMLAudioElement>("[data-squawk]");
   const impact = hud.querySelector<HTMLAudioElement>("[data-impact]");
   const chicken = squawk && impact ? createChicken(squawk, impact) : null;
@@ -30,8 +41,11 @@ export function fly(
   const courseRadius =
     Math.max(...gates.map(({ x, y }) => Math.hypot(x, y))) + gateRadius;
   let index = 0;
-  const hint = hud.querySelector<HTMLElement>(".mission span")!;
+  const hint = hud.querySelector<HTMLElement>(".course-hint")!;
   const mission = hud.querySelector(".mission strong")!;
+  const warning = hud.querySelector<HTMLElement>(".belt-warning")!;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let blastStart: number | null = null;
   let background: HTMLCanvasElement;
   let ship = launch(),
     trail: { x: number; y: number }[] = [];
@@ -84,6 +98,9 @@ export function fly(
     pointer = null;
   }
   function reset() {
+    blastStart = null;
+    explosion.pause();
+    explosion.currentTime = 0;
     chicken?.reset();
     clear();
     ship = launch();
@@ -207,10 +224,12 @@ export function fly(
       const thrust = burning || pendingTap ? 95 : 0;
       pendingTap = false;
       const before = { x: ship.x, y: ship.y };
-      step(ship, thrust * Math.cos(dir), thrust * Math.sin(dir));
-      if (ship.crashed) {
+      const impact = step(ship, thrust * Math.cos(dir), thrust * Math.sin(dir));
+      if (impact) {
         chicken?.silence();
-        onResult("planet");
+        if (!explosion.muted) void explosion.play().catch(() => {});
+        if (impact === "belt" && !reducedMotion.matches) blastStart = now;
+        else onResult(impact);
       }
       if (chicken && !ship.crashed) {
         const start = chicken.position(halfWidth);
@@ -234,6 +253,24 @@ export function fly(
       elapsed -= dt;
     }
     c.drawImage(background, -width / 2, -height / 2);
+    const approaching =
+      !ship.crashed && index < gates.length && distance() >= warningRadius;
+    const danger = Math.min(
+      1,
+      (distance() - warningRadius) / (beltRadius - warningRadius),
+    );
+    const blast =
+      blastStart === null ? 0 : Math.min(1, (now - blastStart) / blastDuration);
+    if ((approaching && !paused) || blastStart !== null) {
+      drawBelt(
+        c,
+        width,
+        height,
+        danger,
+        reducedMotion.matches ? 0 : now,
+        1 - blast,
+      );
+    }
     c.save();
     c.translate(offsetX, offsetY);
     c.scale(scale, scale);
@@ -243,10 +280,11 @@ export function fly(
     c.moveTo(ship.x, ship.y);
     let bird = chicken?.position(halfWidth);
     const previousPosition = { x: 0, y: 0 };
+    let beltCourse = false;
     for (let i = 0; i < 720 && !future.crashed; i++) {
       previousPosition.x = future.x;
       previousPosition.y = future.y;
-      step(future);
+      beltCourse = step(future) === "belt";
       if (chicken) {
         const nextBird = chicken.position(halfWidth, i + 1);
         if (hitsChicken(previousPosition, future, bird ?? null, nextBird))
@@ -276,8 +314,19 @@ export function fly(
     c.restore();
     c.save();
     c.translate(ship.x * scale + offsetX, ship.y * scale + offsetY);
-    c.rotate(brake ? Math.atan2(-ship.vy, -ship.vx) : angle);
-    fighter(c, burning, now);
+    if (distance() < beltRadius) {
+      if (approaching && !paused && !reducedMotion.matches) {
+        drawStrike(c, danger, Math.atan2(ship.y, ship.x), span);
+      }
+      c.rotate(brake ? Math.atan2(-ship.vy, -ship.vx) : angle);
+      fighter(c, burning, now);
+    } else if (blastStart !== null) {
+      if (blast < 1) drawExplosion(c, blast);
+      else {
+        blastStart = null;
+        onResult("belt");
+      }
+    }
     c.restore();
     const values = [
       Math.hypot(ship.vx, ship.vy),
@@ -291,7 +340,24 @@ export function fly(
     const won = index === gates.length;
     const progress = index + " / " + gates.length;
     if (mission.textContent !== progress) mission.textContent = progress;
-    hint.hidden = !course.hint || index !== 1 || ship.crashed;
+    // The projected course can reveal the danger before the belt is visible.
+    warning.hidden =
+      !running || ship.crashed || won || (!approaching && !beltCourse);
+    if (!warning.hidden) {
+      const message = approaching
+        ? "⚠ Asteroid belt approaching"
+        : "⚠ Belt course";
+      const action = beltCourse
+        ? mobile
+          ? " · Brake!"
+          : " · Press S to brake!"
+        : "";
+      const text = message + action;
+      if (warning.textContent !== text) warning.textContent = text;
+      warning.classList.toggle("danger", approaching);
+    }
+    hint.hidden =
+      !course.hint || index !== 1 || ship.crashed || !warning.hidden;
     if (!hint.hidden && course.hint) {
       const text = mobile ? (course.touchHint ?? course.hint) : course.hint;
       if (hint.textContent !== text) hint.textContent = text;
@@ -325,6 +391,8 @@ export function fly(
   resize();
   frame = requestAnimationFrame(draw);
   return () => {
+    explosion.pause();
+    explosion.currentTime = 0;
     observer.disconnect();
     clear();
     chicken?.silence();

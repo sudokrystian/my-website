@@ -15,6 +15,7 @@ import { Link } from "react-router-dom";
 import { fly, type FlightResult } from "./flight";
 import chickenFlu from "./chicken-flu.svg";
 import explodingShip from "./exploding-ship.svg";
+import meteor from "./meteor.svg";
 import "./periapsis.scss";
 import "./touch-controls.scss";
 
@@ -128,14 +129,20 @@ export default function Periapsis() {
       )}
       <div className="mission" hidden={!started}>
         Gates · <strong>0 / {course.gates.length}</strong>
-        <span hidden>{course.hint}</span>
+        <span className="course-hint" hidden>
+          {course.hint}
+        </span>
+        <span className="belt-warning" role="alert" hidden />
       </div>
-      {(result === "planet" || result === "chicken") && (
+      {result && result !== "victory" && (
         <div className="mission-panel failure">
           <div className="mission-emblem" aria-hidden="true">
             <FaStar />
+            {result === "belt" && (
+              <img className="meteor" src={meteor} alt="" />
+            )}
             <img
-              src={result === "planet" ? explodingShip : chickenFlu}
+              src={result === "chicken" ? chickenFlu : explodingShip}
               alt=""
             />
             <FaStar />
@@ -143,9 +150,11 @@ export default function Periapsis() {
           <div role="status">
             <h2>Mission failed!</h2>
             <p>
-              {result === "planet"
-                ? `I don't think your insurance covered crashing into ${course.body}. Gravity wins again!`
-                : "You caught a deadly case of space chicken flu!"}
+              {result === "belt"
+                ? "You successfully escaped gravity. Unfortunately, you also discovered the asteroid belt."
+                : result === "planet"
+                  ? `I don't think your insurance covered crashing into ${course.body}. Gravity wins again!`
+                  : "You caught a deadly case of space chicken flu!"}
             </p>
           </div>
           <button onClick={() => restart.current?.click()}>

@@ -1,5 +1,8 @@
 export const dt = 1 / 120;
 export const radius = 85;
+// Both distances are measured from the planet's centre, not its surface.
+export const warningRadius = 320;
+export const beltRadius = 650;
 const mu = 5_000_000;
 const start = 245;
 
@@ -38,9 +41,13 @@ export function step(s: Ship, ax = 0, ay = 0) {
     s.x += dx * Math.max(0, t);
     s.y += dy * Math.max(0, t);
     s.crashed = true;
-    return;
+    return "planet";
   }
   s.x += dx;
   s.y += dy;
+  if (s.x * s.x + s.y * s.y >= beltRadius ** 2) {
+    s.crashed = true;
+    return "belt";
+  }
   kick();
 }

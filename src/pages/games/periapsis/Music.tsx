@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { FiVolume2, FiVolumeX } from "react-icons/fi";
 import squawk from "./squawk.wav";
 import chickenImpact from "./chicken-impact.wav";
+import explosion from "./explosion.wav";
 import nebulite from "../../../assets/music/Nebulite - Back To Synthwave.mp3";
 import cassiopeia from "../../../assets/music/Zambolino - Cassiopeia.mp3";
 import nightDrive from "../../../assets/music/Walen - Night Drive.mp3";
@@ -52,6 +53,7 @@ export function Music({
         preload="none"
         onEnded={() => setTrack((i) => (i + 1) % tracks.length)}
       />
+      <audio data-explosion src={explosion} muted={muted} preload="auto" />
       {chicken && (
         <>
           <audio data-squawk src={squawk} muted={muted} preload="auto" />
