@@ -1,49 +1,29 @@
-import { FaUserTie, FaTools, FaGraduationCap, FaGamepad } from "react-icons/fa";
+import {
+  FaBriefcase,
+  FaCode,
+  FaGraduationCap,
+  FaGamepad,
+} from "react-icons/fa";
+import { FiArrowDown } from "react-icons/fi";
 import "./about-me-box.scss";
 
-const AboutMeBox = (props: {
-  experienceSectionId: string | URL | undefined;
-  skillsSectionId: string | URL | undefined;
-  educationSectionId: string | URL | undefined;
-  hobbiesSectionId: string | URL | undefined;
-}) => {
-  const boxes = [
-    {
-      id: "experience-box",
-      label: "Experience",
-      icon: <FaUserTie />,
-      section: props.experienceSectionId,
-    },
-    {
-      id: "skills-box",
-      label: "Skills",
-      icon: <FaTools />,
-      section: props.skillsSectionId,
-    },
-    {
-      id: "education-box",
-      label: "Education",
-      icon: <FaGraduationCap />,
-      section: props.educationSectionId,
-    },
-    {
-      id: "hobbies-box",
-      label: "Hobbies",
-      icon: <FaGamepad />,
-      section: props.hobbiesSectionId,
-    },
-  ];
+const sections = [
+  { id: "experience-div", label: "Experience", icon: FaBriefcase },
+  { id: "skills-div", label: "Skills", icon: FaCode },
+  { id: "education-div", label: "Education", icon: FaGraduationCap },
+  { id: "hobbies-div", label: "Hobbies", icon: FaGamepad },
+];
 
+export default function AboutMeBox() {
   return (
-    <div className="about-me-boxes">
-      {boxes.map(({ id, label, icon, section }) => (
-        <a className="about-me-card" id={id} key={id} href={"#" + section}>
-          <div className="about-me-card-icon">{icon}</div>
-          <span>{label}</span>
+    <nav className="about-me-boxes" aria-label="About sections">
+      {sections.map(({ id, label, icon: Icon }) => (
+        <a key={id} href={`#${id}`}>
+          <Icon aria-hidden="true" />
+          {label}
+          <FiArrowDown aria-hidden="true" />
         </a>
       ))}
-    </div>
+    </nav>
   );
-};
-
-export default AboutMeBox;
+}

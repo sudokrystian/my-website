@@ -1,21 +1,41 @@
 import AboutMeBox from "../../components/about-me-boxes/AboutMeBox";
 import AboutGallery from "./AboutGallery";
-import SkillBox from "../../components/skill-box/SkillBox";
+import AboutSkills from "./AboutSkills";
 import PageMeta from "../../components/page-meta/PageMeta";
 import "./about.scss";
 import HobbiesSection from "../../components/hobbies-section/HobbiesSection";
-import { techIcons } from "../../constants/techIcons";
 import {
   experienceSummaries,
   educationData,
 } from "../../constants/experienceData";
 
-const About = () => {
-  const experienceSectionId = "experience-div";
-  const skillsSectionId = "skills-div";
-  const educationSectionId = "education-div";
-  const hobbiesSectionId = "hobbies-div";
+type EntryProps = {
+  logo: string;
+  title: string;
+  subtitle: string;
+  date: string;
+  bullets: string[];
+};
 
+function Entry({ logo, title, subtitle, date, bullets }: EntryProps) {
+  return (
+    <article className="about-entry">
+      <img src={logo} alt="" loading="lazy" />
+      <div className="entry-heading">
+        <h3>{title}</h3>
+        <span>{subtitle}</span>
+      </div>
+      <span className="entry-date">{date}</span>
+      <ul className="about-list">
+        {bullets.map((bullet) => (
+          <li key={bullet}>{bullet}</li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+const About = () => {
   return (
     <main className="about-div">
       <PageMeta
@@ -96,76 +116,42 @@ const About = () => {
         </div>
       </div>
 
-      <AboutMeBox
-        experienceSectionId={experienceSectionId}
-        skillsSectionId={skillsSectionId}
-        educationSectionId={educationSectionId}
-        hobbiesSectionId={hobbiesSectionId}
-      />
+      <AboutMeBox />
 
-      <div id="experience-div" className="about-section-gap">
+      <section id="experience-div" className="about-section">
         <h2>Experience</h2>
-        <hr />
-        <div className="experience-block">
-          {experienceSummaries.map((job) => (
-            <div className="experience-job" key={job.company}>
-              <div className="experience-card-header">
-                <img src={job.logo} alt={job.company} className="company-img" />
-                <div>
-                  <h3>{job.company}</h3>
-                  <span className="job-date">{job.date}</span>
-                  <div className="job-role">{job.role}</div>
-                </div>
-              </div>
-              <ul className="job-desc-list">
-                {job.bullets.map((bullet, i) => (
-                  <li key={i}>{bullet}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
+        {experienceSummaries.map(({ company, role, logo, date, bullets }) => (
+          <Entry
+            key={company}
+            title={company}
+            subtitle={role}
+            logo={logo}
+            date={date}
+            bullets={bullets}
+          />
+        ))}
+      </section>
 
-      <div id="skills-div" className="about-section-gap">
+      <section id="skills-div" className="about-section">
         <h2>Skills</h2>
-        <hr />
-        <div className="skillboxes-div">
-          <div className="skills-grid">
-            {Object.entries(techIcons).map(([key, { icon, text, color }]) => (
-              <SkillBox key={key} icon={icon} text={text} color={color} />
-            ))}
-          </div>
-        </div>
-      </div>
+        <AboutSkills />
+      </section>
 
-      <div id="education-div" className="about-section-gap">
+      <section id="education-div" className="about-section">
         <h2>Education</h2>
-        <hr />
-        <div className="education-block">
-          {educationData.map((edu) => (
-            <div className="education-card" key={edu.school}>
-              <div className="education-card-header">
-                <img
-                  src={edu.logo}
-                  alt={edu.school}
-                  className="education-image"
-                />
-                <div>
-                  <div className="edu-date">{edu.date}</div>
-                  <div className="edu-title">{edu.title}</div>
-                  <div className="edu-school">{edu.school}</div>
-                </div>
-              </div>
-              <ul className="edu-desc-list">
-                {edu.bullets.map((bullet, i) => (
-                  <li key={i}>{bullet}</li>
-                ))}
-              </ul>
-            </div>
+        <div className="education-grid">
+          {educationData.map(({ school, title, logo, date, bullets }) => (
+            <Entry
+              key={school}
+              title={title}
+              subtitle={school}
+              logo={logo}
+              date={date}
+              bullets={bullets}
+            />
           ))}
         </div>
-      </div>
+      </section>
 
       <div id="hobbies-div">
         <h2>Hobbies</h2>

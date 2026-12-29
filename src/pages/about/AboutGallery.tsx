@@ -26,7 +26,8 @@ const photos = [
   {
     src: iceland,
     alt: "Krystian leaning sideways on the coast of Iceland",
-    caption: "When your junior accidently commits to production on Friday at 5 PM",
+    caption:
+      "When your junior accidently commits to production on Friday at 5 PM",
   },
   {
     src: cave,
