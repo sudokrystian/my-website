@@ -8,7 +8,7 @@ import { FaCloudDownloadAlt, FaPlay } from "react-icons/fa";
 
 const Home = () => {
   return (
-    <main className="home-root">
+    <main className="home-root orbit-page">
       <PageMeta
         title="Home"
         description="Krystian's portfolio — software engineer specializing in Java, Elasticsearch, React, and system design."

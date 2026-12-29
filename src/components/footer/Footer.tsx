@@ -9,7 +9,7 @@ import "./footer.scss";
 
 const Footer = () => {
   return (
-    <div className="footer-div">
+    <footer className="site-footer">
       <a
         href="https://www.linkedin.com/in/krystian-gołuch-6996aa128"
         target="_blank"
@@ -50,7 +50,7 @@ const Footer = () => {
       >
         <FaGitlab className="footer-icon" />
       </a>
-    </div>
+    </footer>
   );
 };
 

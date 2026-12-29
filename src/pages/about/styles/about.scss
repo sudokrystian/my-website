@@ -6,7 +6,7 @@
 
 .about-div {
   isolation: isolate;
-  padding: 74px 0 70px;
+  padding: 74px 0 calc(70px + var(--footer-height));
   background:
     radial-gradient(ellipse 42% 430px at 78% 370px, #10356888, transparent),
     url("../assets/stars.svg") center top,

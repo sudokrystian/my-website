@@ -40,11 +40,16 @@ button {
 }
 
 #root {
+  --footer-height: 74px;
   min-height: 100vh;
   overflow: hidden;
   display: block;
   position: relative;
-  padding-bottom: 40px;
+
+  // Orbit pages reserve space in their own sky for the transparent footer.
+  &:has(> .site-footer):not(:has(> .orbit-page)) {
+    padding-bottom: var(--footer-height);
+  }
 }
 
 p {

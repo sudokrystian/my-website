@@ -3,6 +3,7 @@
 .hobby-progress {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.6em;
   font-size: clamp(14px, 1.2vw, 17px);
   margin-bottom: 16px;
@@ -12,7 +13,6 @@
   }
 
   span {
-    margin-left: auto;
     font-variant-numeric: tabular-nums;
     color: $orbit-cyan;
     white-space: nowrap;

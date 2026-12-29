@@ -1,37 +1,42 @@
-@use "sass:math";
 @use "../../variables" as *;
-$footer-color: $primary;
-$footer-height: 40px;
-$icons-size: 25px;
-// $icon-margin-top: ($footer-height - $icons-size) / 2;
-$icon-margin-top: math.div($footer-height - $icons-size, 2);
 
+.site-footer {
+  position: absolute;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: var(--footer-height);
+  background: $midnight;
+  box-shadow: inset 0 1px #c0dcff15;
+  color: #c0d0e7;
 
-.footer-div {
-    z-index: 2;
-    background-color: $footer-color;
-    height: $footer-height;
-    width: 100%;
-    color: white;
-    text-align: center;
-    position: absolute;
-    bottom: 0;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
+  a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: inherit;
 
-    a {
-        margin-right: 10px;
-        display: flex;
-        align-items: center;
-        &:hover {
-            color: unset;
-        }
+    &:hover,
+    &:focus-visible {
+      color: $orbit-cyan;
     }
 
-    .footer-icon {
-        width: $icons-size;
-        height: $icons-size;
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      border-radius: 8px;
     }
+  }
+
+  .footer-icon {
+    width: 23px;
+    height: 23px;
+  }
+}
+
+.orbit-page + .site-footer {
+  background: transparent;
 }

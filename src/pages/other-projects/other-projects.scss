@@ -1,7 +1,7 @@
 @use "../../variables" as *;
 
 .other-projects {
-  min-height: calc(100vh - 40px);
+  min-height: calc(100vh - var(--footer-height));
   padding: 50px 0 2rem;
 
   header {

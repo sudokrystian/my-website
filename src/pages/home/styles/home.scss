@@ -1,34 +1,5 @@
 @use "../../../variables" as *;
 
-// The homepage sky extends behind the shared footer.
-#root:has(> .home-root) {
-  padding-bottom: 0;
-
-  .footer-div {
-    background: transparent;
-    height: 74px;
-    box-shadow: inset 0 1px #c0dcff15;
-    color: #c0d0e7;
-
-    a {
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      margin: 0;
-
-      &:hover,
-      &:focus-visible {
-        color: $orbit-cyan;
-      }
-    }
-
-    .footer-icon {
-      width: 23px;
-      height: 23px;
-    }
-  }
-}
-
 .home-root {
   position: relative;
   box-sizing: border-box;

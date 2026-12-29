@@ -37,7 +37,7 @@ function Entry({ logo, title, subtitle, date, bullets }: EntryProps) {
 
 const About = () => {
   return (
-    <main className="about-div">
+    <main className="about-div orbit-page">
       <PageMeta
         title="About"
         description="Backend-focused software engineer — experience at CERN and Stibo Systems, skills in Java, Elasticsearch, Gradle, and React."
