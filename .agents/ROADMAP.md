@@ -70,7 +70,7 @@ Keep the three playable routes and the shared Midnight Orbit heading and footer.
 4. **Platform support.** Add device icons and explain the desktop requirement for Froggers before loading Unity on a phone. Keep every action accessible without hover.
 5. **Personal best.** Use the existing local scores for Thrust Away! to show levels completed and elapsed time only when a run exists.
 6. **Motion.** Try thrusters, a pulsing gate, speeding stars, a rotating chicken, falling blocks and a hopping frog. Keep sky effects occasional and lightweight. Respect reduced motion and avoid autoplay audio.
-7. **Chicken Mode.** While hovering over Thrust Away!, send chicken astronauts across the sunset, change the heading to Chicken Arcade and reveal a golden chicken in pixel sunglasses. Fade back to Games on pointer exit and allow unlimited repeats. Keep links usable throughout and respect reduced motion.
+7. **Chicken Mode.** While hovering over Thrust Away!, send chicken astronauts across the sunset, change the heading to Chicken Arcade and reveal a golden chicken in pixel sunglasses. Fade back to Games on pointer exit. On devices without hover, play once per visit after 1.2 seconds with at least 60% of the sunset visible. Fade back after five seconds and allow unlimited replays by tapping Games. Keep links usable throughout and respect reduced motion.
 
 ### Books · The Rift
 

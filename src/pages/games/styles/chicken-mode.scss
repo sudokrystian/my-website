@@ -9,11 +9,23 @@
   }
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .games-sky {
     .orbit-title {
       display: grid;
       align-items: start;
+    }
+
+    button.games-title {
+      pointer-events: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-shadow: inherit;
     }
 
     .games-title,
@@ -101,9 +113,10 @@
     }
   }
 
-  .games-page:has(.featured-game:hover) .games-sky {
+  @mixin chicken-mode {
     .games-title {
       opacity: 0;
+      pointer-events: none;
       transform: translateY(-0.35em);
     }
 
@@ -119,6 +132,16 @@
 
     .chicken-flight span {
       animation-play-state: running;
+    }
+  }
+
+  .games-sky[data-playing="true"] {
+    @include chicken-mode;
+  }
+
+  @media (hover: hover) {
+    .games-page:has(.featured-game:hover) .games-sky {
+      @include chicken-mode;
     }
   }
 }

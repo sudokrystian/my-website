@@ -1,11 +1,11 @@
 import { FaPlay, FaStar } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import GamesSky from "./components/GamesSky";
 import PageMeta from "../../components/page-meta/PageMeta";
 import forest from "./assets/forest.webp";
 import blocks from "./assets/blocks.webp";
 import thrustAway from "./assets/thrust-away.webp";
 import "./styles/games.scss";
-import "./styles/chicken-mode.scss";
 
 const games = [
   {
@@ -41,20 +41,7 @@ export default function Games() {
         title="Games"
         description="Play Thrust Away!, Tetris and Froggers — browser games built with React and Unity."
       />
-      <div className="games-sky">
-        <h1 className="games-content orbit-title">
-          <span className="games-title">Games</span>
-          <span className="chicken-title" aria-hidden="true">
-            Chicken Arcade
-            <span className="golden-chicken" />
-          </span>
-        </h1>
-        <div className="chicken-flight" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-      </div>
+      <GamesSky />
       <div className="games-content">
         <div className="games-list">
           {games.map((game) => (
