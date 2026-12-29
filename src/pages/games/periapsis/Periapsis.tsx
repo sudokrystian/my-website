@@ -64,7 +64,7 @@ export default function Periapsis() {
     <main className="periapsis" ref={hud}>
       <PageMeta
         title="Thrust Away!"
-        description="Pilot a spacecraft through orbital gates around the Moon, Mars and Jupiter."
+        description="Pilot a spacecraft through orbital gates around the Moon, Mars, Jupiter and Saturn."
       />
       <canvas ref={canvas} aria-label={`Spacecraft orbiting ${course.body}`} />
       <div className="flight-frame" aria-hidden="true" />

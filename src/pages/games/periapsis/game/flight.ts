@@ -26,10 +26,8 @@ import { createChicken } from "./chicken";
 export type FlightResult = "victory" | "chicken" | "planet" | "belt" | null;
 
 function renderPlanet(body: Course["body"]) {
-  if (import.meta.env.DEV) {
-    if (body === "Uranus") return uranus();
-    if (body === "Saturn") return saturn();
-  }
+  if (import.meta.env.DEV && body === "Uranus") return uranus();
+  if (body === "Saturn") return saturn();
   if (body === "Jupiter") return jupiter();
   if (body === "Mars") return mars();
   return moon();

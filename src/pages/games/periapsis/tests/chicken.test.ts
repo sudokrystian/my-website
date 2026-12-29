@@ -124,11 +124,33 @@ it("calls exactly once per pass at a new time while visible", () => {
       if (tickChicken(state)) calls.push(chickenPosition(state, 835)?.progress);
     }
     expect(calls).toHaveLength(2);
-    expect(calls[0]).toBeCloseTo(0.2);
-    expect(calls[1]).toBeCloseTo(0.794);
+    expect(calls[0]).toBeCloseTo(0.375);
+    expect(calls[1]).toBeCloseTo(0.6225);
   } finally {
     random.mockRestore();
   }
+});
+
+it.each([300, 540, 780])(
+  "keeps a constant horizontal speed across the viewport at half-width %i",
+  (halfWidth) => {
+    for (const pattern of ["crossing", "flock"] as const) {
+      const state = crossing(0, pattern);
+      for (let tick = 0; tick < 8 / dt - 1; tick++) {
+        const from = chickenPosition(state, halfWidth, tick)!;
+        const to = chickenPosition(state, halfWidth, tick + 1)!;
+        expect((to.x - from.x) / dt).toBeCloseTo(220);
+      }
+    }
+  },
+);
+
+it("joins the wide-screen approach to the course without a speed jump", () => {
+  const state = crossing();
+  const x = (tick: number) => chickenPosition(state, 1400, tick)!.x;
+  expect(x(0)).toBe(-1445);
+  const edge = Math.round((4 - 280 / 220) / dt);
+  expect(Math.abs(x(edge + 1) - 2 * x(edge) + x(edge - 1))).toBeLessThan(0.02);
 });
 
 it("detects fast crossings but ignores near misses and the respawn gap", () => {

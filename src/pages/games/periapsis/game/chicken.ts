@@ -19,13 +19,13 @@ const lanes = [-234, 178];
 const size = 90;
 const hitRadius = 32; // Suit and helmet only. Wings and feet are safe.
 
-// Only the call time varies. Keep it away from both screen edges.
+// Squawk near the gates, where even a portrait viewport can see the bird.
 export function crossing(pass = 0, pattern: Course["chickens"] = "crossing") {
   return {
     pass,
     pattern,
     tick: 0,
-    callAt: Math.round((0.2 + Math.random() * 0.6) * flightTicks),
+    callAt: Math.round(flightTicks / 2 + (Math.random() * 2 - 1) / dt),
   };
 }
 
@@ -50,16 +50,13 @@ export function chickenPosition(
   if (tick >= flightTicks) return null;
   const pass = state.pass + Math.floor(ticks / cycleTicks);
   const progress = tick / flightTicks;
-  // Keep the crossing through the gates identical on every screen. Only
-  // stretch the approach and departure to reach the edges in eight seconds.
+  // Narrow screens crop the flight instead of compressing its first and last
+  // seconds. Extra-wide views need a smooth extension beyond the gates.
   const x = (progress * 2 - 1) * halfPath;
   const edge = Math.max(0, Math.abs(x) - courseEdge) / (halfPath - courseEdge);
+  const extra = Math.max(0, halfWidth + size / 2 - halfPath);
   return {
-    x:
-      x +
-      Math.sign(x) *
-        edge *
-        (Math.max(courseEdge, halfWidth + size / 2) - halfPath),
+    x: x + Math.sign(x) * extra * edge ** 2,
     y: flock ? -126 : lanes[pass % lanes.length],
     progress,
   };

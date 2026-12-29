@@ -54,12 +54,10 @@ export const courses: Course[] = [
   firstFlight,
   martianOrbit,
   poultryInMotion,
+  lordOfTheWings,
+  // Borrow the Mars layout for the artwork review.
   ...(import.meta.env.DEV
-    ? [
-        lordOfTheWings,
-        // Borrow the Mars layout for the artwork review.
-        { ...martianOrbit, name: "Uranus", body: "Uranus" },
-      ]
+    ? [{ ...martianOrbit, name: "Uranus", body: "Uranus" }]
     : []),
 ];
 

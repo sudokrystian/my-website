@@ -6,6 +6,24 @@ import {
 } from "../game/course";
 import { launch, step, warningRadius } from "../game/physics";
 import { createChicken } from "../game/chicken";
+
+it("continues from Jupiter to Saturn in the production campaign", async () => {
+  vi.stubEnv("DEV", false);
+  try {
+    vi.resetModules();
+    const { courses: campaign } = await import("../game/course");
+    expect(campaign.map(({ body }) => body)).toEqual([
+      "the Moon",
+      "Mars",
+      "Jupiter",
+      "Saturn",
+    ]);
+  } finally {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  }
+});
+
 it("teaches gate one by coasting but requires a maneuver to win", () => {
   const ship = launch();
   let index = 0;
