@@ -22,9 +22,10 @@ Keep the React and Vite site on Firebase. Give visitors two clear paths from the
 
 **Campaign idea for review** — six Solar System levels followed by a final boss in open space beyond the Solar System.
 
-- Level 3, Poultry in Motion, could take place at Jupiter. Introduce at least one chicken astronaut. Randomly time one or two squawks per run, respecting pause and mute.
-- Level 4 could bring back the ringed planet as Saturn. Make it clear which parts can cause a collision.
-- Leave levels 5 and 6 and the boss mechanics open until we have more playtest feedback.
+- Level 3, **Poultry in Motion** (Jupiter), introduces a chicken astronaut on alternating horizontal paths.
+- Level 4, **Lord of the Wings** (Saturn), has five gates and a repeating sequence of horizontal crossings and diagonal dives. The rings are decorative. Chickens that hit Saturn burst into feathers.
+- Level 5, **Uranus**, starts with a development-only planet preview. Review the artwork before adding the [golden chicken and lightning bolts](decisions/0002-uranus-pickups.md). Review collection separately before implementing short boosts and tuning a wider course.
+- Leave level 6 and the boss mechanics open until we have more playtest feedback.
 
 **Playtest** — watch five people without coaching. Aim for four to clear a gate within a minute and three to voluntarily retry. Record where they lose control. If drifting feels better than orbit planning, try a neon time trial with the same gates and scoring.
 

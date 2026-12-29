@@ -19,10 +19,21 @@ import { bindTouchControls } from "./touchControls";
 import { jupiter } from "../rendering/jupiter";
 import { mars } from "../rendering/mars";
 import { saturn } from "../rendering/saturn";
+import { uranus } from "../rendering/uranus";
 import { sky } from "../rendering/art";
 import { createChicken } from "./chicken";
 
 export type FlightResult = "victory" | "chicken" | "planet" | "belt" | null;
+
+function renderPlanet(body: Course["body"]) {
+  if (import.meta.env.DEV) {
+    if (body === "Uranus") return uranus();
+    if (body === "Saturn") return saturn();
+  }
+  if (body === "Jupiter") return jupiter();
+  if (body === "Mars") return mars();
+  return moon();
+}
 
 export function fly(
   canvas: HTMLCanvasElement,
@@ -38,14 +49,7 @@ export function fly(
   const impact = hud.querySelector<HTMLAudioElement>("[data-impact]");
   const chicken =
     squawk && impact ? createChicken(squawk, impact, course.chickens) : null;
-  const globe =
-    import.meta.env.DEV && course.body === "Saturn"
-      ? saturn()
-      : course.body === "Jupiter"
-        ? jupiter()
-        : course.body === "Mars"
-          ? mars()
-          : moon();
+  const globe = renderPlanet(course.body);
   const { gates, gateRadius } = course;
   const courseRadius =
     Math.max(...gates.map(({ x, y }) => Math.hypot(x, y))) + gateRadius;
