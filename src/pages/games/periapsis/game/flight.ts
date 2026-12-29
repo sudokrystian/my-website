@@ -18,6 +18,7 @@ import { moon, fighter } from "../rendering/lunar";
 import { bindTouchControls } from "./touchControls";
 import { jupiter } from "../rendering/jupiter";
 import { mars } from "../rendering/mars";
+import { drawCuriosity } from "../rendering/curiosity";
 import { saturn } from "../rendering/saturn";
 import { uranus } from "../rendering/uranus";
 import { sky } from "../rendering/art";
@@ -289,6 +290,8 @@ export function fly(
     c.translate(offsetX, offsetY);
     c.scale(scale, scale);
     c.drawImage(globe, -2 * radius, -2 * radius, 4 * radius, 4 * radius);
+    if (course.body === "Mars")
+      drawCuriosity(c, radius, ticks * dt, reducedMotion.matches);
     const future = { ...ship };
     c.beginPath();
     c.moveTo(ship.x, ship.y);
