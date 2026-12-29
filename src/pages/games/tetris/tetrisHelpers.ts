@@ -1,6 +1,12 @@
 export const ROWS = 20;
 export const COLS = 10;
 
+export function getProgress(lines: number) {
+  const level = 1 + Math.floor(lines / 10);
+  const dropInterval = Math.max(100, Math.round(500 * 0.9 ** (level - 1)));
+  return { level, dropInterval };
+}
+
 export const TETROMINOS = [
   [[1, 1, 1, 1]], // I
   [

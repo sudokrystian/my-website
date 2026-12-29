@@ -1,12 +1,30 @@
 import {
   ROWS,
   COLS,
+  getProgress,
   TETROMINOS,
   emptyBoard,
   collide,
   rotate,
   randomTetromino,
 } from "./tetrisHelpers";
+
+describe("getProgress", () => {
+  it.each([
+    [0, 1, 500],
+    [9, 1, 500],
+    [10, 2, 450],
+    [19, 2, 450],
+    [20, 3, 405],
+    [160, 17, 100],
+    [200, 21, 100],
+  ])(
+    "sets the level and drop interval at %i lines",
+    (lines, level, dropInterval) => {
+      expect(getProgress(lines)).toEqual({ level, dropInterval });
+    },
+  );
+});
 
 describe("emptyBoard", () => {
   it("creates a board with correct dimensions", () => {
