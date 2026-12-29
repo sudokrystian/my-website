@@ -1,4 +1,4 @@
-import sprite from "./meteor.svg";
+import sprite from "../assets/images/meteor.svg";
 
 const meteor = new Image();
 meteor.src = sprite;

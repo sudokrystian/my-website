@@ -1,4 +1,4 @@
-import { bindTouchControls } from "./touchControls";
+import { bindTouchControls } from "../game/touchControls";
 
 function setup() {
   const events = new AbortController();

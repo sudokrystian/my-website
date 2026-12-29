@@ -1,5 +1,5 @@
-import { courses } from "./course";
-import "./dev-level-picker.scss";
+import { courses } from "../game/course";
+import "../styles/dev-level-picker.scss";
 
 export default function DevLevelPicker({
   onLaunch,

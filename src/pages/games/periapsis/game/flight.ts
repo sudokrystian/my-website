@@ -7,13 +7,18 @@ import {
   warningRadius,
   beltRadius,
 } from "./physics";
-import { drawBelt, drawStrike, drawExplosion, blastDuration } from "./belt";
+import {
+  drawBelt,
+  drawStrike,
+  drawExplosion,
+  blastDuration,
+} from "../rendering/belt";
 import { advance, drawGate, type Course } from "./course";
-import { moon, fighter } from "./lunar";
+import { moon, fighter } from "../rendering/lunar";
 import { bindTouchControls } from "./touchControls";
-import { jupiter } from "./jupiter";
-import { mars } from "./mars";
-import { sky } from "./art";
+import { jupiter } from "../rendering/jupiter";
+import { mars } from "../rendering/mars";
+import { sky } from "../rendering/art";
 import { createChicken, hitsChicken } from "./chicken";
 
 export type FlightResult = "victory" | "chicken" | "planet" | "belt" | null;

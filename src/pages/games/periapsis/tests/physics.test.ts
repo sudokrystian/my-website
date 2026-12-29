@@ -1,4 +1,11 @@
-import { beltRadius, dt, launch, radius, step, warningRadius } from "./physics";
+import {
+  beltRadius,
+  dt,
+  launch,
+  radius,
+  step,
+  warningRadius,
+} from "../game/physics";
 describe("Periapsis", () => {
   it("allows recovery inside the warning zone", () => {
     const ship = launch();

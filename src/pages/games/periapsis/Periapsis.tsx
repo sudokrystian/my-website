@@ -1,7 +1,7 @@
-import { courses, poultryInMotion } from "./course";
+import { courses, poultryInMotion } from "./game/course";
 import { FaRocket, FaTrophy, FaStar } from "react-icons/fa";
 import PageMeta from "../../../components/page-meta/PageMeta";
-import { Music } from "./Music";
+import { Music } from "./components/Music";
 import {
   FiChevronsDown,
   FiLogOut,
@@ -12,15 +12,15 @@ import {
 } from "react-icons/fi";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { fly, type FlightResult } from "./flight";
-import chickenFlu from "./chicken-flu.svg";
-import explodingShip from "./exploding-ship.svg";
-import meteor from "./meteor.svg";
-import "./periapsis.scss";
-import "./touch-controls.scss";
+import { fly, type FlightResult } from "./game/flight";
+import chickenFlu from "./assets/images/chicken-flu.svg";
+import explodingShip from "./assets/images/exploding-ship.svg";
+import meteor from "./assets/images/meteor.svg";
+import "./styles/periapsis.scss";
+import "./styles/touch-controls.scss";
 
 const DevLevelPicker = import.meta.env.DEV
-  ? lazy(() => import("./DevLevelPicker"))
+  ? lazy(() => import("./components/DevLevelPicker"))
   : null;
 
 export default function Periapsis() {

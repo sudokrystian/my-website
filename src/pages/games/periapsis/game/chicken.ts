@@ -1,5 +1,5 @@
 import { dt } from "./physics";
-import sprite from "./astronaut.webp";
+import sprite from "../assets/images/astronaut.webp";
 
 const flightTicks = Math.round(8 / dt);
 const gapTicks = Math.round(3 / dt);

@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { FiVolume2, FiVolumeX } from "react-icons/fi";
-import squawk from "./squawk.wav";
-import chickenImpact from "./chicken-impact.wav";
-import explosion from "./explosion.wav";
-import nebulite from "../../../assets/music/Nebulite - Back To Synthwave.mp3";
-import cassiopeia from "../../../assets/music/Zambolino - Cassiopeia.mp3";
-import nightDrive from "../../../assets/music/Walen - Night Drive.mp3";
-import neon from "../../../assets/music/ESCP - Neon Metaphor.mp3";
-import hawk from "../../../assets/music/HiLau - Night Hawk.mp3";
-import signal from "../../../assets/music/Johny Grimes - Signal.mp3";
-import midnight from "../../../assets/music/Sunborn - Midnight Drive.mp3";
+import squawk from "../assets/sounds/squawk.wav";
+import chickenImpact from "../assets/sounds/chicken-impact.wav";
+import explosion from "../assets/sounds/explosion.wav";
+import nebulite from "../../../../assets/music/Nebulite - Back To Synthwave.mp3";
+import cassiopeia from "../../../../assets/music/Zambolino - Cassiopeia.mp3";
+import nightDrive from "../../../../assets/music/Walen - Night Drive.mp3";
+import neon from "../../../../assets/music/ESCP - Neon Metaphor.mp3";
+import hawk from "../../../../assets/music/HiLau - Night Hawk.mp3";
+import signal from "../../../../assets/music/Johny Grimes - Signal.mp3";
+import midnight from "../../../../assets/music/Sunborn - Midnight Drive.mp3";
 
 const tracks = [nightDrive, cassiopeia, nebulite, neon, hawk, signal, midnight];
 

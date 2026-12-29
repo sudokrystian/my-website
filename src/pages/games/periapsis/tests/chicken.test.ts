@@ -4,9 +4,9 @@ import {
   crossing,
   tickChicken,
   hitsChicken,
-} from "./chicken";
-import { advance, poultryInMotion } from "./course";
-import { dt, launch, step } from "./physics";
+} from "../game/chicken";
+import { advance, poultryInMotion } from "../game/course";
+import { dt, launch, step } from "../game/physics";
 
 it("replaces a flyby with the impact clip and respects retry and mute", () => {
   const squawk = new Audio();

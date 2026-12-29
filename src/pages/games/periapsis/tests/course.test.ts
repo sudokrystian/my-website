@@ -1,5 +1,5 @@
-import { advance, firstFlight, martianOrbit } from "./course";
-import { launch, step } from "./physics";
+import { advance, firstFlight, martianOrbit } from "../game/course";
+import { launch, step } from "../game/physics";
 it("teaches gate one by coasting but requires a maneuver to win", () => {
   const ship = launch();
   let index = 0;
