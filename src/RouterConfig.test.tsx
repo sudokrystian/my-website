@@ -94,17 +94,19 @@ describe("RouterConfig", () => {
     expect(await screen.findByText("Contact Page")).toBeInTheDocument();
   });
 
-  it("takes old Other projects links to the book banner", async () => {
+  it.each([
+    ["/other-projects", "/projects#books", "My book Island of Peace"],
+    ["/projects#project-0", "/projects#project-0", "Star Wars game"],
+  ])("returns %s to its gallery entry", async (path, destination, name) => {
     const scroll = vi.fn();
     const original = HTMLElement.prototype.scrollIntoView;
     HTMLElement.prototype.scrollIntoView = scroll;
     try {
-      renderRoute("/other-projects");
-      const banner = await screen.findByRole("link", {
-        name: "My book Island of Peace",
-      });
-      expect(screen.getByRole("status")).toHaveTextContent("/projects#books");
-      expect(scroll.mock.contexts).toContain(banner);
+      renderRoute(path);
+      const entry = await screen.findByRole("link", { name });
+      expect(screen.getByRole("status")).toHaveTextContent(destination);
+      expect(scroll.mock.contexts).toContain(entry);
+      expect(entry).toHaveFocus();
     } finally {
       HTMLElement.prototype.scrollIntoView = original;
     }

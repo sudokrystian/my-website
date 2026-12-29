@@ -43,6 +43,11 @@
 
     > a {
       pointer-events: auto;
+      scroll-margin-top: calc(var(--header-height) + 16px);
+    }
+
+    .project-card:target {
+      border-color: var(--project-accent);
     }
 
     display: grid;
@@ -90,6 +95,7 @@
 
     img {
       width: min(100%, 148px);
+      aspect-ratio: 401 / 600;
       border-radius: 2px 6px 6px 2px;
       box-shadow:
         3px 2px #ece4d6,

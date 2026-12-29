@@ -284,15 +284,15 @@ const froggersProject: ProjectData = {
 // =====================================================================================================
 
 const projects = [
+  thisWebsiteProject,
+  froggersProject,
+  embeddedProject,
   starWarsProject,
   movietooProject,
   moviesAPIProject,
-  thisWebsiteProject,
-  embeddedProject,
   dataLayerProject,
   scrumClientProject,
   businessLayerProject,
-  froggersProject,
 ];
 
 export default projects;

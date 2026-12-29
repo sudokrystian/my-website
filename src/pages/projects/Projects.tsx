@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { FaArrowRight } from "react-icons/fa";
 import { Link, useLocation } from "react-router-dom";
 import cover from "../../assets/books/front_cover_min.jpg";
@@ -36,10 +36,18 @@ export default function Projects() {
   const gallery = useRef<HTMLDivElement>(null);
   const { hash } = useLocation();
 
-  useEffect(() => {
-    if (hash === "#books") {
-      document.getElementById("books")?.scrollIntoView({ block: "center" });
-    }
+  useLayoutEffect(() => {
+    if (!hash) return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target || target.parentElement !== gallery.current) return;
+
+    target.focus({ preventScroll: true });
+    const topMargin = parseFloat(getComputedStyle(target).scrollMarginTop);
+    const fits = target.offsetHeight + topMargin <= window.innerHeight;
+    target.scrollIntoView({
+      block: fits ? "center" : "start",
+      behavior: "instant",
+    });
   }, [hash]);
 
   const cards = projects.map((project) => (

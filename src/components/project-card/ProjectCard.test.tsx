@@ -42,8 +42,9 @@ describe("ProjectCard", () => {
         <ProjectCard project={projects[0]} />
       </MemoryRouter>,
     );
-    expect(screen.getAllByRole("listitem")).toHaveLength(2);
-    expect(screen.getByText("Java")).toBeInTheDocument();
-    expect(screen.getByText("JavaFX")).toBeInTheDocument();
+    const badges = screen.getAllByRole("listitem");
+    expect(badges.map((badge) => badge.textContent)).toEqual(
+      projects[0].projectTechnologies,
+    );
   });
 });

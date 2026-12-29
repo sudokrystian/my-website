@@ -9,6 +9,7 @@ export default function ProjectCard({ project }: { project: ProjectData }) {
   const titleId = `project-title-${project.id}`;
   return (
     <Link
+      id={`project-${project.id}`}
       to={`/project/${project.id}`}
       className="project-card"
       aria-labelledby={titleId}

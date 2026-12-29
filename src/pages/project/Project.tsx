@@ -7,9 +7,11 @@ import TechnologyBadge from "../../components/technology-badge/TechnologyBadge";
 import projects from "../../shared/data/projectData";
 import "./styles/project.scss";
 
-function BackToProjects() {
+function BackToProjects({ projectId }: { projectId?: number }) {
+  const to =
+    projectId === undefined ? "/projects" : `/projects#project-${projectId}`;
   return (
-    <Link className="project-back" to="/projects">
+    <Link className="project-back" to={to}>
       <FiArrowLeft aria-hidden="true" /> Back to projects
     </Link>
   );
@@ -55,7 +57,7 @@ export default function Project() {
       <PageMeta title={project.projectTitle} description={project.summary} />
       <div className="project-content">
         <div className="project-toolbar">
-          <BackToProjects />
+          <BackToProjects projectId={project.id} />
           <nav
             ref={navigation}
             className="project-navigation"
