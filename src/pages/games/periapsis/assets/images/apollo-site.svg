@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="150" viewBox="0 0 220 150">
+  <defs>
+    <linearGradient id="foil" x2="0.35" y2="1">
+      <stop stop-color="#fff5c8"/>
+      <stop offset=".23" stop-color="#c5924a"/>
+      <stop offset=".46" stop-color="#f2cb83"/>
+      <stop offset=".61" stop-color="#90541e"/>
+      <stop offset=".78" stop-color="#d09b4e"/>
+      <stop offset="1" stop-color="#603719"/>
+    </linearGradient>
+    <linearGradient id="alloy" x2="0.95" y2=".26">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".4" stop-color="#c2c8ce"/>
+      <stop offset=".62" stop-color="#87909e"/>
+      <stop offset="1" stop-color="#313949"/>
+    </linearGradient>
+  </defs>
+  <g fill="#101426" opacity=".69">
+    <path d="M10 90l41-6 44 2 65 22-19 4-32-3-3 4-28-7-23-9z"/>
+    <path d="M146 91l60 22 4 5-65-25z"/>
+    <ellipse cx="57" cy="90" rx="33" ry="6"/>
+  </g>
+  <path d="M50 101l5 7m6-4 6 6m1 4 7 5m5-3 7 4m3 7 8 1m5-5 8 1m5 6 8-3m3-7 6-4m6 0 5-6m-4-5 3-7" stroke="#313343" stroke-width="5" stroke-linecap="round"/>
+  <!-- Offset equipment bays behind the forward crew compartment. -->
+  <g transform="translate(6 9) scale(.9)">
+    <path fill="#161c26" d="M25 35l12-10 21-4 18 5 7 11-2 17-11 5-44-3z"/>
+    <path fill="url(#alloy)" d="M58 25l9-5 10 5 5 10-12 5zM21 33l14-6-4 21-12-5z"/>
+    <path fill="#525865" d="M71 30l6-5 5 10-12 5zM72 42l10-4-1 13-9 4z"/>
+    <path fill="#dadde1" d="M31 31l-9 3 4 11 7 1zM34 22l9-7 11 1 4 8z"/>
+    <path fill="#798391" d="M23 37l4 7 6 2-1-8zM53 16l8 4 4 7-9-3z"/>
+    <!-- Antenna dish, masts and paired attitude thrusters. -->
+    <path stroke="#d8e2eb" stroke-width="1.3" fill="none" d="M31 30L23 9m2 5 9 10m28 0 7-12 4-6m-28 9V5m33 26 9-12"/>
+    <path fill="url(#alloy)" d="M62 6q-2 14 17 10zM13 34l9 1v4l-9 1zM77 36l11-3v6l-11 1z"/>
+    <path fill="#101620" d="M14 34h3v6h-3zM85 34h3v5h-3zM18 45h7l-2-6h-4zM78 44h7l-2-5h-4z"/>
+    <!-- Sunlit facets, recessed windows and forward hatch. -->
+    <path fill="url(#alloy)" d="M29 30l10-9 17-1 11 8 1 16-10 11-20-1-9-10z"/>
+    <path fill="#f3f5ef" d="M29 30l10-9 17-1-12 5-10 9zM32 39l7 4-1 11-9-10z"/>
+    <path fill="#454b56" d="M55 21l12 7 1 16-8 7 2-16z"/>
+    <path fill="#0d131e" d="M33 30l11-4-8 12zM50 25l10 4 1 9zM38 40l6-5 10 1 6 6-2 12H38z"/>
+    <path fill="#87919a" d="M41 41l4-4h7l4 4v11H41z"/>
+    <path fill="#bec3c4" d="M42 41h12v10H42z"/>
+    <path fill="#323744" d="M45 42h6v2h-6zM26 50l12-2v6H26zM60 48l11-4-2 10h-9z"/>
+    <!-- Descent stage with folds of gold insulation in light and shadow. -->
+    <path fill="#151a23" d="M20 53h61l-2 17-13 6H35l-13-5zM45 73h12l6 9H40z"/>
+    <path fill="url(#foil)" d="M20 55l13-2 5 4-3 15-13-2zM38 57h22l-2 17H36zM62 56l10-3 8 2-3 14-18 5z"/>
+    <path fill="#362316" d="M61 56l11-3-4 13 10-9-1 12-18 5zM22 66l8 2 4-11 1 15-13-2z"/>
+    <path fill="#ffe5aa" d="M20 55l12-2-7 5 6 8-7-4zM37 58l9-2-5 7 3 7-7-5zM56 58l4-1-3 13-3-9zM70 54l8 1-4 3z"/>
+    <path fill="#0d121c" d="M33 52h4v20h-4zM48 55h6l-2 21H40zM59 54h4l-4 20h-3z"/>
+    <!-- Braced legs, shallow footpads and access ladder. -->
+    <g fill="none" stroke="#262631">
+      <path stroke-width="1.8" d="M21 60L9 89l26-17-16-1 10-13m48 2 19 29-34-16 21-2-11-12M34 73l5 22 20-21"/>
+      <path stroke-width="4" d="M24 55L9 90m65-35 22 35M46 59l-7 36"/>
+      <path stroke="url(#foil)" stroke-width="2.6" d="M23 55L8 89m65-34 22 34"/>
+      <path stroke="#d6d3c7" stroke-width="1.5" d="M23 55L14 76m60-21 10 18M41 58l-7 34m17-34-7 34"/>
+      <path stroke="#b5ac99" stroke-width="10" stroke-dasharray="1.3 3" d="M46 61l-6 31"/>
+    </g>
+    <path fill="#2c2525" d="M2 91l4-3h7l4 3-7 2zM87 91l5-3h7l5 3-8 2zM31 96l4-3h8l5 3-9 2z"/>
+  </g>
+  <!-- A crossbar holds the flag out. -->
+  <path d="M146 93V24h57" stroke="#293142" fill="none" stroke-width="5"/>
+  <path d="M145 91V23h58" stroke="#fff" fill="none" stroke-width="2"/>
+  <g transform="translate(148 25)">
+    <path fill="#ed3038" d="M0 0h55v32H0z"/>
+    <path stroke="white" stroke-width="2.45" d="M0 3.7h55M0 8.6h55M0 13.5h55M0 18.5h55M0 23.4h55M0 28.3h55"/>
+    <path fill="#143a80" d="M0 0h25v17H0z"/>
+    <path stroke="#fff" stroke-dasharray="2 3" stroke-width="2" d="M2 4h22M4 8h18M2 12h22"/>
+    <path fill="#430c2a" opacity=".25" d="M25 0l6 32h7L34 0zm21 0-3 32h5z"/>
+  </g>
+</svg>

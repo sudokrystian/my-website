@@ -22,6 +22,8 @@ Keep the React and Vite site on Firebase. Give visitors two clear paths from the
 
 **Campaign idea for review** — six Solar System levels followed by a final boss in open space beyond the Solar System.
 
+See [space Easter eggs and the Golden Record conspiracy](easter-eggs.md) for the story reveal and optional sightings by level.
+
 - [x] Introduce the alien invasion and the goal of escaping the Solar System alongside the launch instructions in the **First Flight** briefing.
 - Level 3, **Poultry in Motion** (Jupiter), introduces a chicken astronaut on alternating horizontal paths.
 - Level 4, **Lord of the Wings** (Saturn), has five gates and a repeating sequence of horizontal crossings and diagonal dives. The rings are decorative. Chickens that hit Saturn burst into feathers.

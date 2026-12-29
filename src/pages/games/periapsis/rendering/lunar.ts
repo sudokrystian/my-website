@@ -1,4 +1,5 @@
 import { createNoise } from "./noise";
+import apolloSite from "../assets/images/apollo-site.svg";
 
 let cachedMoon: HTMLCanvasElement | undefined;
 
@@ -108,6 +109,16 @@ export function moon() {
   c.globalCompositeOperation = "destination-over";
   c.fillStyle = halo;
   c.fillRect(-size, -size, size * 2, size * 2);
+  // Stamp the site into the cached Moon once the artwork is ready.
+  const site = new Image();
+  site.onload = () => {
+    c.globalCompositeOperation = "source-over";
+    c.rotate(-0.38);
+    // The lander's feet sit 90px below the top of the artwork.
+    const ground = -radius + 38;
+    c.drawImage(site, -100, ground - 90);
+  };
+  site.src = apolloSite;
   cachedMoon = canvas;
   return canvas;
 }
