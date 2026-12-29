@@ -219,15 +219,13 @@ html:has(.project-page) {
       font-size: 12px;
     }
 
-    .project-content {
-      padding-top: 0;
-
-      &::before {
-        position: static;
-        display: block;
-        width: min(75%, 290px);
-        margin: 0 auto;
-      }
+    // Let longer titles use the full line once they clear the artwork.
+    .project-content::before {
+      position: relative;
+      inset: auto;
+      float: right;
+      width: clamp(112px, 36%, 180px);
+      margin: -12px -5% -12px 0;
     }
 
     .orbit-title,
