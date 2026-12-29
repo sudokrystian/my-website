@@ -73,17 +73,30 @@ export function hitsChicken(
     : 0;
   return Math.hypot(x + t * dx, y + t * dy) <= hitRadius;
 }
-export function createChicken(sound: HTMLAudioElement) {
+export function createChicken(
+  squawk: HTMLAudioElement,
+  impact: HTMLAudioElement,
+) {
   const image = new Image();
   image.src = sprite;
   let state = crossing();
-  sound.volume = 0.65;
+  squawk.volume = impact.volume = 0.65;
   function silence() {
-    sound.pause();
-    sound.currentTime = 0;
+    for (const clip of [squawk, impact]) {
+      clip.pause();
+      clip.currentTime = 0;
+    }
+  }
+  function play(clip: HTMLAudioElement) {
+    silence();
+    if (clip.muted) return;
+    void clip.play().catch(() => {
+      // Browser audio restrictions must not interrupt the flight.
+    });
   }
   return {
     silence,
+    impact: () => play(impact),
     reset() {
       silence();
       state = crossing();
@@ -92,12 +105,7 @@ export function createChicken(sound: HTMLAudioElement) {
       return chickenPosition(state, halfWidth, ahead);
     },
     tick() {
-      if (tickChicken(state) && !sound.muted) {
-        sound.currentTime = 0;
-        void sound.play().catch(() => {
-          // Browser audio restrictions must not interrupt the flight.
-        });
-      }
+      if (tickChicken(state)) play(squawk);
     },
     draw(c: CanvasRenderingContext2D, halfWidth: number) {
       const position = chickenPosition(state, halfWidth);

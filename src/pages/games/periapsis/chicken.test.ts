@@ -1,6 +1,33 @@
-import { chickenPosition, crossing, tickChicken, hitsChicken } from "./chicken";
+import {
+  chickenPosition,
+  createChicken,
+  crossing,
+  tickChicken,
+  hitsChicken,
+} from "./chicken";
 import { advance, poultryInMotion } from "./course";
 import { dt, launch, step } from "./physics";
+
+it("replaces a flyby with the impact clip and respects retry and mute", () => {
+  const squawk = new Audio();
+  const impact = new Audio();
+  squawk.pause = vi.fn();
+  impact.pause = vi.fn();
+  impact.play = vi.fn().mockResolvedValue(undefined);
+  const bird = createChicken(squawk, impact);
+  squawk.currentTime = 0.5;
+  bird.impact();
+  expect(squawk.pause).toHaveBeenCalled();
+  expect(squawk.currentTime).toBe(0);
+  expect(impact.play).toHaveBeenCalledOnce();
+  expect(impact.playbackRate).toBe(1);
+  impact.currentTime = 0.3;
+  bird.reset();
+  expect(impact.currentTime).toBe(0);
+  impact.muted = true;
+  bird.impact();
+  expect(impact.play).toHaveBeenCalledOnce();
+});
 
 it("crosses in eight seconds, waits three seconds and alternates lanes", () => {
   const state = crossing();

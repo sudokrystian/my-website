@@ -18,7 +18,8 @@ export function fly(
 ) {
   const c = canvas.getContext("2d")!;
   const squawk = hud.querySelector<HTMLAudioElement>("[data-squawk]");
-  const chicken = squawk ? createChicken(squawk) : null;
+  const impact = hud.querySelector<HTMLAudioElement>("[data-impact]");
+  const chicken = squawk && impact ? createChicken(squawk, impact) : null;
   const globe =
     course.body === "Jupiter"
       ? jupiter()
@@ -207,23 +208,27 @@ export function fly(
       pendingTap = false;
       const before = { x: ship.x, y: ship.y };
       step(ship, thrust * Math.cos(dir), thrust * Math.sin(dir));
-      if (ship.crashed) onResult("planet");
+      if (ship.crashed) {
+        chicken?.silence();
+        onResult("planet");
+      }
       if (chicken && !ship.crashed) {
         const start = chicken.position(halfWidth);
         chicken.tick();
         if (hitsChicken(before, ship, start, chicken.position(halfWidth))) {
+          chicken.impact();
           onResult("chicken");
           ship.crashed = true;
         }
       }
       if (!ship.crashed) {
         index = advance(course, index, before, ship);
-        if (index === gates.length) onResult("victory");
+        if (index === gates.length) {
+          chicken?.silence();
+          onResult("victory");
+        }
       }
-      if (ship.crashed || index === gates.length) {
-        chicken?.silence();
-        clear();
-      }
+      if (ship.crashed || index === gates.length) clear();
       trail.push({ x: ship.x, y: ship.y });
       if (trail.length > 260) trail.shift();
       elapsed -= dt;
