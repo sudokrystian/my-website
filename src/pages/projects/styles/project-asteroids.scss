@@ -1,0 +1,67 @@
+.projects-heading {
+  position: relative;
+}
+
+.project-asteroids {
+  position: fixed;
+  inset: var(--header-height) 0 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  .asteroid-drift {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    --rock-opacity: 0.72;
+    --size: 42px;
+    --start: -0.5;
+    --texture: 0%;
+    transform: var(--position);
+    opacity: var(--visibility, 0);
+
+    &:nth-child(even) {
+      --texture: 33.333%;
+      --size: 54px;
+      --start: -0.7;
+    }
+
+    &:nth-child(3n) {
+      --texture: 66.667%;
+      --size: 34px;
+      --start: -0.2;
+    }
+
+    &:nth-child(4) {
+      --texture: 100%;
+    }
+
+    &:has(:focus-visible) {
+      left: 97%;
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 960px) {
+    position: absolute;
+    inset: 0;
+
+    .asteroid-drift:nth-child(n) {
+      --size: 30px;
+    }
+
+    .asteroid-drift:nth-child(n + 3) {
+      display: none;
+    }
+
+    .asteroid-drift:has(:focus-visible) {
+      left: 88%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}

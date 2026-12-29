@@ -1,64 +1,50 @@
-import "./experience.scss";
+import "./styles/experience.scss";
+import { useEffect } from "react";
+import ExperienceCard from "./components/ExperienceCard";
+import ExperienceNavigation from "./components/ExperienceNavigation";
+import { FiArrowUp } from "react-icons/fi";
 import PageMeta from "../../components/page-meta/PageMeta";
-import { experienceDetails } from "../../constants/experienceData";
+import { experienceDetails } from "../../shared/data/experienceData";
 
 const Experience = () => {
+  // On direct visits the browser may look for the fragment before this lazy route mounts.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id === "companies" || experienceDetails.some((job) => job.id === id)) {
+      document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    }
+  }, []);
+
   return (
-    <div className="experience-div">
+    <main className="experience-page orbit-page">
       <PageMeta
         title="Experience"
         description="Work experience at Stibo Systems, CERN, VIA University College, and Holme Gruppen — Java, DevOps, and full-stack development."
       />
-      <h3 className="experience-title">My experience</h3>
-      <hr />
-
-      {experienceDetails.map((job, jobIdx) => (
-        <div key={job.company}>
-          <div className="workexp-job-card">
-            <div className="workexp-card-header">
-              <img src={job.logo} alt={job.company} className="company-img" />
-              <div>
-                <h5>{job.company}</h5>
-                <span className="job-date">{job.date}</span>
-                <div className="job-role">{job.role}</div>
+      <div className="experience-content">
+        <h1 className="orbit-title">My experience</h1>
+        <ExperienceNavigation />
+        <ol
+          className="career-timeline"
+          aria-label="Career timeline"
+          role="list"
+        >
+          {experienceDetails.map((job) => (
+            <li key={job.id} id={job.id} tabIndex={-1}>
+              <div className="career-period">
+                <span className="career-star" aria-hidden="true" />
+                {job.date}
               </div>
-            </div>
-
-            <div className="jobskills-flex">
-              <div className="workexp-sections-col">
-                {job.sections.map((section) => (
-                  <div className="workexp-section" key={section.title}>
-                    <h6>{section.title}</h6>
-                    {section.bullets && (
-                      <div className="jobskills">
-                        <ul>
-                          {section.bullets.map((b, i) => (
-                            <li key={i}>{b}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                    {section.content &&
-                      section.content
-                        .split("\n\n")
-                        .map((paragraph, i) => <p key={i}>{paragraph}</p>)}
-                  </div>
-                ))}
-              </div>
-              <div className="job-skills-images">
-                {job.techImages.map((img) => (
-                  <img key={img.alt} src={img.src} alt={img.alt} />
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {jobIdx < experienceDetails.length - 1 && (
-            <hr className="experience-spacer" />
-          )}
-        </div>
-      ))}
-    </div>
+              <ExperienceCard job={job} />
+              <a className="experience-return" href="#companies">
+                <FiArrowUp aria-hidden="true" />
+                Back to companies
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </main>
   );
 };
 

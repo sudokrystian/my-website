@@ -1,59 +1,59 @@
-import phone from "../../assets/my_pictures/new/phone.webp";
+import { useState } from "react";
+import { FaFacebookMessenger, FaLinkedin, FaWhatsapp } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
 import PageMeta from "../../components/page-meta/PageMeta";
-import "./contact.scss";
+import { socialLinks } from "../../shared/data/socialLinks";
+import Antenna from "./components/Antenna";
+import PhoneTerminal from "./components/PhoneTerminal";
+import "./styles/contact.scss";
 
-const Contact = () => {
+const channels = [
+  { name: "LinkedIn", icon: FaLinkedin },
+  { name: "WhatsApp", icon: FaWhatsapp },
+  { name: "Messenger", icon: FaFacebookMessenger },
+] as const;
+
+type Channel = (typeof channels)[number]["name"];
+export default function Contact() {
+  const [hover, setHover] = useState<Channel>();
+  const [focus, setFocus] = useState<Channel>();
   return (
-    <div className="contact-div">
+    <main className="contact-page orbit-page">
       <PageMeta
         title="Contact"
         description="Get in touch with Krystian via LinkedIn, WhatsApp, or Messenger."
       />
-      <h3 className="contact-title">Contact me</h3>
-      <hr />
-      <p>
-        You are always welcome to contact me if you have any questions. You can
-        reach out to me on:
-        <ul>
-          <li>
-            <a
-              href="https://www.linkedin.com/in/krystian-gołuch-6996aa128"
-              className="contact-linkedin bold-600"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {" "}
-              LinkedIn
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://wa.me/4591980198"
-              className="contact-whatsapp bold-600"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {" "}
-              WhatsApp
-            </a>{" "}
-          </li>
-          <li>
-            <a
-              href="https://m.me/sudokrystian"
-              className="contact-messenger bold-600"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {" "}
-              Messenger{" "}
-            </a>
-          </li>
+      <Antenna channel={hover ?? focus} />
+      <div className="contact-content">
+        <h1 className="orbit-title">Contact me</h1>
+        <p>Have a question, an interesting project or just want to say hi?</p>
+        <ul className="contact-channels">
+          {channels.map(({ name, icon: Icon }) => (
+            <li key={name}>
+              <a
+                data-channel={name}
+                onPointerEnter={(event) => {
+                  if (event.pointerType !== "touch") setHover(name);
+                }}
+                onPointerLeave={() => setHover(undefined)}
+                onFocus={(event) => {
+                  if (event.currentTarget.matches(":focus-visible"))
+                    setFocus(name);
+                }}
+                onBlur={() => setFocus(undefined)}
+                href={socialLinks[name]}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Icon aria-hidden="true" />
+                {name} <FiArrowUpRight aria-hidden="true" />
+              </a>
+            </li>
+          ))}
         </ul>
-        I will get back to you as soon as possible.
-      </p>
-      <img src={phone} alt="Call Me" />
-    </div>
+        <p>I’ll get back to you as soon as I can.</p>
+        <PhoneTerminal />
+      </div>
+    </main>
   );
-};
-
-export default Contact;
+}

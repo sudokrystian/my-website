@@ -3,7 +3,7 @@ name: Portfolio CI/CD
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, website-modernization]
 
 permissions:
   contents: read

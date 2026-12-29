@@ -1,0 +1,238 @@
+@use "../../../variables" as *;
+
+// Keep the toolbar in place when only some projects need a scrollbar.
+html:has(.project-page) {
+  scrollbar-gutter: stable;
+  background: #070f21;
+}
+
+.project-page {
+  --toolbar-height: 60px;
+  --project-accent: #{$orbit-cyan};
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding: calc(var(--header-height) + var(--toolbar-height)) 0 calc(var(--footer-height) + 32px);
+  background:
+    radial-gradient(ellipse 52% 460px at 78% 200px, #42358755, transparent),
+    url("../../../assets/stars.svg") center top,
+    #070f21;
+  font: 400 clamp(16px, 1.4vw, 18px) / 1.7 system-ui, sans-serif;
+  color: #c0d0e7;
+
+  .project-content {
+    position: relative;
+    width: min(88%, 1260px);
+    margin-inline: auto;
+    padding-top: clamp(24px, 2.5vw, 36px);
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      right: -3%;
+      width: 40%;
+      aspect-ratio: 2;
+      background: url("../assets/black-hole.webp") center / contain no-repeat;
+      mix-blend-mode: screen;
+      mask-image: radial-gradient(ellipse closest-side, black 64%, transparent);
+      pointer-events: none;
+    }
+  }
+
+  .project-toolbar,
+  .project-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 16px;
+  }
+
+  .project-toolbar {
+    position: fixed;
+    z-index: 1;
+    inset: var(--header-height) 0 auto;
+    height: var(--toolbar-height);
+    padding-inline: max(6%, (100% - 1260px) / 2);
+    background: #09152bf5;
+    border-bottom: 1px solid #99cfff24;
+  }
+
+  .project-navigation {
+    gap: 16px;
+
+    a {
+      justify-content: center;
+      min-width: 44px;
+      padding-inline: 12px;
+      border-radius: 12px;
+      background: #142a49;
+      border: 1px solid #99cfff33;
+
+      &:hover,
+      &:focus-visible {
+        border-color: var(--project-accent);
+      }
+    }
+  }
+
+  .project-count {
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    color: $starlight;
+  }
+
+  .orbit-title,
+  .project-summary {
+    width: 63%;
+  }
+
+  .orbit-title {
+    padding-block: 0;
+    text-wrap: balance;
+    outline: none;
+  }
+
+  .project-summary {
+    color: #d7e5fc;
+    font-size: clamp(17px, 1.6vw, 22px);
+    line-height: 1.5;
+    max-width: 70ch;
+    margin: 14px 0 clamp(28px, 3.2vw, 46px);
+    text-wrap: pretty;
+  }
+
+  .project-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: start;
+  }
+
+  .project-details a {
+    scroll-margin-top: calc(var(--header-height) + var(--toolbar-height) + 12px);
+  }
+
+  .project-art {
+    width: 100%;
+    border: 1px solid color-mix(in srgb, var(--project-accent) 55%, transparent);
+    border-radius: 20px;
+    box-shadow: 0 8px 48px color-mix(in srgb, var(--project-accent) 18%, transparent);
+  }
+
+  .project-overview {
+    h2 {
+      color: $starlight;
+      font-size: clamp(20px, 1.7vw, 24px);
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+    }
+
+    .technology-list {
+      margin-bottom: 28px;
+    }
+
+    p {
+      color: inherit;
+      margin: 0 0 24px;
+      text-wrap: pretty;
+    }
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    font-weight: 600;
+    color: #c0d0e7;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--project-accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--project-accent);
+      outline-offset: 4px;
+    }
+  }
+
+  .project-source {
+    padding: 12px 18px;
+    color: $midnight;
+    background: var(--project-accent);
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+
+    svg:first-child {
+      font-size: 21px;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: $starlight;
+      color: $midnight;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .project-content::before {
+      top: 24px;
+    }
+
+    .project-details {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-overview {
+      max-width: 68ch;
+    }
+  }
+  @media (max-width: 680px) {
+    --toolbar-height: 54px;
+
+    .project-toolbar {
+      font-size: 14px;
+    }
+
+    .project-navigation {
+      gap: 6px;
+
+      a span {
+        display: none;
+      }
+
+      svg {
+        font-size: 18px;
+      }
+    }
+
+    .project-count {
+      font-size: 12px;
+    }
+
+    // Let longer titles use the full line once they clear the artwork.
+    .project-content::before {
+      position: relative;
+      inset: auto;
+      float: right;
+      width: clamp(112px, 36%, 180px);
+      margin: -12px -5% -12px 0;
+    }
+
+    .orbit-title,
+    .project-summary {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .project-count {
+      display: none;
+    }
+  }
+}

@@ -1,179 +1,185 @@
-import AboutMeBox from "../../components/about-me-boxes/AboutMeBox";
-import Banner from "../../components/banner/Banner";
-import SkillBox from "../../components/skill-box/SkillBox";
+import AboutMeBox from "./components/AboutMeBox";
+import AboutGallery from "./components/AboutGallery";
+import AboutSkills from "./components/AboutSkills";
 import PageMeta from "../../components/page-meta/PageMeta";
-import "./about.scss";
-import HobbiesSection from "../../components/hobbies-section/HobbiesSection";
-import { techIcons } from "../../constants/techIcons";
+import "./styles/about.scss";
+import HobbiesSection from "./components/HobbiesSection";
 import {
+  type SummaryGroup,
   experienceSummaries,
   educationData,
-} from "../../constants/experienceData";
+} from "../../shared/data/experienceData";
+
+type EntryProps = {
+  logo: string;
+  title: string;
+  subtitle: string;
+  date: string;
+  groups: SummaryGroup[];
+};
+
+function Entry({ logo, title, subtitle, date, groups }: EntryProps) {
+  return (
+    <article className="about-entry">
+      <img src={logo} alt="" loading="lazy" />
+      <div className="entry-heading">
+        <h3>{title}</h3>
+        <span>{subtitle}</span>
+      </div>
+      <span className="entry-date">{date}</span>
+      {groups.map(({ heading, bullets }) => (
+        <div className="entry-group" key={heading ?? title}>
+          {heading && <h4>{heading}</h4>}
+          <ul className="about-list">
+            {bullets.map((bullet) => (
+              <li key={bullet}>{bullet}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </article>
+  );
+}
 
 const About = () => {
-  const experienceSectionId = "experience-div";
-  const skillsSectionId = "skills-div";
-  const educationSectionId = "education-div";
-  const hobbiesSectionId = "hobbies-div";
-
   return (
-    <div className="about-div">
+    <main className="about-div orbit-page">
       <PageMeta
         title="About"
-        description="Backend-focused software engineer — experience at CERN and Stibo Systems, skills in Java, Elasticsearch, Gradle, and React."
+        description="Senior software engineer at Stibo Systems and former CERN developer. I work on search performance, cybersecurity, and AI-assisted engineering."
       />
-      <div id="introduction-div">
-        <h3 className="about-title">About me</h3>
-        <hr />
+      <div className="about-intro about-orbit">
+        <h1 className="orbit-title">About me</h1>
         <div className="about-me-block">
-          <h4>Who I am</h4>
+          <h2>Who I am</h2>
           <p>
-            Hi, I'm <span className="about-highlight">Krystian</span> — a
-            backend-focused software engineer who loves making things{" "}
-            <b>fast</b>, <b>reliable</b>, and <b>easy to use</b>. My core
-            playgrounds are <span className="about-highlight">Java</span>,{" "}
+            Hi, I'm <span className="about-highlight">Krystian</span> — a senior
+            software engineer who loves making things <b>fast</b>,{" "}
+            <b>reliable</b>, and <b>easy to use</b>.{" "}
+            <span className="about-highlight">Java</span>,{" "}
             <span className="about-highlight">Elasticsearch</span>,{" "}
             <span className="about-highlight">Gradle</span>, and{" "}
-            <span className="about-highlight">React</span>, but I'm always up
-            for exploring new tech that gets the job done right.
+            <span className="about-highlight">React</span> are my bread and
+            butter. Since <span className="about-highlight">AI</span> came
+            along, I've lost count of how many tools are in my stack.
+          </p>
+          <p>
+            Tell me what you need and I'll be back tomorrow with a proof of
+            concept. Right after spending most of the day figuring out how to
+            make the algorithm scale from a thousand records to a million...{" "}
+            <span aria-hidden="true">🤖</span>
           </p>
         </div>
 
         <div className="about-me-block">
-          <h4>What I Do</h4>
+          <h2>What I do</h2>
           <ul className="about-list">
+            <li>
+              <span className="about-highlight">Cybersecurity</span> — in the
+              age of AI, we've got more holes to patch than ever. To figure out
+              where they are, I put on my white hat and fire up{" "}
+              <span className="about-highlight">ARTEX</span>…
+            </li>
             <li>
               <span className="about-highlight">Search performance</span>{" "}
               specialist — data structures,{" "}
-              <span className="about-highlight">Big O Notation</span>, and
-              squeezing out every bit of efficiency
+              <span className="about-highlight">Big O notation</span>, and
+              squeezing every last bit of performance out of massive
+              multi-tenant databases
             </li>
             <li>
-              <span className="about-highlight">Mentor</span> — love helping
-              junior devs and sharing what I've learned
+              <span className="about-highlight">Mentor</span> — I love helping
+              junior devs and sharing my passion for tech
             </li>
             <li>
               <span className="about-highlight">
-                Bridge between backend, DevOps, and deployment teams
+                Bridge between backend, frontend, DevOps, and deployment teams
               </span>{" "}
-              — keeping everyone on the same page, smoothing out the process
+              — I keep everyone on the same page and smooth out the rough edges
             </li>
             <li>
               Hands-on with <span className="about-highlight">Linux</span> 🐧,
-              but platform-agnostic and tool-agnostic
+              but happy to work with whatever platform and tools get the job
+              done
             </li>
           </ul>
         </div>
       </div>
-      <Banner />
-      <div id="introduction-div" className="about-section-gap">
+      <AboutGallery />
+      <div className="about-intro about-section-gap">
         <div className="about-me-block">
-          <h4>What Makes Me Different</h4>
+          <h2>What makes me different</h2>
           <ul className="about-list">
             <li>
-              Worked at <span className="about-highlight">CERN</span> 🧑‍🔬 on
+              I worked at <span className="about-highlight">CERN</span> 🧑‍🔬 on
               custom Gradle tooling and Spring REST services
             </li>
             <li>
-              Experience in both scrappy startups and large-scale corporate MDM
-              (Master Data Management)
+              I've worked in scrappy startups and on large-scale enterprise
+              master data management (MDM) systems
             </li>
             <li>
-              Enjoy optimizing not just code, but also teams and workflows
+              I get as much of a kick out of speeding up a team's workflow as I
+              do out of speeding up a query
             </li>
           </ul>
         </div>
 
         <div className="about-me-block">
-          <h4>Beyond Code</h4>
+          <h2>Beyond code</h2>
           <ul className="about-list">
             <li>Beer and whiskey tasting with colleagues 🍻🥃</li>
             <li>Geeking out about AI, quantum computing, and new tech 🤖⚛️</li>
             <li>
-              Always up for a debate on performance, data, or whiskey vs. beer!
-              😎
+              Always up for a debate on LLMs, performance, data, whiskey, and
+              beer! 😎
             </li>
           </ul>
         </div>
       </div>
 
-      <AboutMeBox
-        experienceSectionId={experienceSectionId}
-        skillsSectionId={skillsSectionId}
-        educationSectionId={educationSectionId}
-        hobbiesSectionId={hobbiesSectionId}
-      />
+      <AboutMeBox />
 
-      <div id="experience-div" className="about-section-gap">
-        <h3>Experience</h3>
-        <hr />
-        <div className="experience-block">
-          {experienceSummaries.map((job) => (
-            <div className="experience-job" key={job.company}>
-              <div className="experience-card-header">
-                <img src={job.logo} alt={job.company} className="company-img" />
-                <div>
-                  <h5>{job.company}</h5>
-                  <span className="job-date">{job.date}</span>
-                  <div className="job-role">{job.role}</div>
-                </div>
-              </div>
-              <ul className="job-desc-list">
-                {job.bullets.map((bullet, i) => (
-                  <li key={i}>{bullet}</li>
-                ))}
-              </ul>
-            </div>
+      <section id="experience-div" className="about-section">
+        <h2>Experience</h2>
+        {experienceSummaries.map(({ company, role, logo, date, groups }) => (
+          <Entry
+            key={company}
+            title={company}
+            subtitle={role}
+            logo={logo}
+            date={date}
+            groups={groups}
+          />
+        ))}
+      </section>
+
+      <section id="skills-div" className="about-section">
+        <h2>Skills</h2>
+        <AboutSkills />
+      </section>
+
+      <section id="education-div" className="about-section">
+        <h2>Education</h2>
+        <div className="education-grid">
+          {educationData.map(({ school, title, logo, date, bullets }) => (
+            <Entry
+              key={school}
+              title={title}
+              subtitle={school}
+              logo={logo}
+              date={date}
+              groups={[{ bullets }]}
+            />
           ))}
         </div>
-      </div>
+      </section>
 
-      <div id="skills-div" className="about-section-gap">
-        <h3>Skills</h3>
-        <hr />
-        <div className="skillboxes-div">
-          <div className="skills-grid">
-            {Object.entries(techIcons).map(([key, { icon, text, color }]) => (
-              <SkillBox key={key} icon={icon} text={text} color={color} />
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div id="education-div" className="about-section-gap">
-        <h3>Education</h3>
-        <hr />
-        <div className="education-block">
-          {educationData.map((edu) => (
-            <div className="education-card" key={edu.school}>
-              <div className="education-card-header">
-                <img
-                  src={edu.logo}
-                  alt={edu.school}
-                  className="education-image"
-                />
-                <div>
-                  <div className="edu-date">{edu.date}</div>
-                  <div className="edu-title">{edu.title}</div>
-                  <div className="edu-school">{edu.school}</div>
-                </div>
-              </div>
-              <ul className="edu-desc-list">
-                {edu.bullets.map((bullet, i) => (
-                  <li key={i}>{bullet}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div id="hobbies-div">
-        <h3>Hobbies</h3>
-        <hr />
+      <section id="hobbies-div" className="about-section">
+        <h2>Hobbies</h2>
         <HobbiesSection />
-      </div>
-    </div>
+      </section>
+    </main>
   );
 };
 

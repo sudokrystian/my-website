@@ -5,27 +5,73 @@ import React, {
   useRef,
   useState,
 } from "react";
+import {
+  FiArrowLeft,
+  FiArrowRight,
+  FiArrowDown,
+  FiChevronsDown,
+  FiRotateCw,
+  FiRefreshCw,
+  FiPause,
+  FiPlay,
+} from "react-icons/fi";
+import { Link } from "react-router-dom";
+import PageMeta from "../../../components/page-meta/PageMeta";
 import "./Tetris.scss";
 import {
   ROWS,
   COLS,
+  getProgress,
   randomTetromino,
   emptyBoard,
   collide,
   rotate,
 } from "./tetrisHelpers";
 
-const INTERVAL = 500; // ms drop speed
+const PIECE_NAMES = ["I", "O", "T", "L", "J", "S", "Z"];
 
 const COLORS = [
-  "#00f0f0", // I
-  "#ffbf00", // O
-  "#8000ff", // T
-  "#ff8000", // L
-  "#0000ff", // J
-  "#00ff00", // S
-  "#ff0000", // Z
+  "#41f5ff", // I
+  "#ffdf52", // O
+  "#c081ff", // T
+  "#ff9745", // L
+  "#568aff", // J
+  "#55ff99", // S
+  "#ff527c", // Z
 ];
+
+const controls = [
+  {
+    label: "Move left",
+    shortcut: "ArrowLeft",
+    key: "←",
+    icon: FiArrowLeft,
+  },
+  {
+    label: "Move down",
+    shortcut: "ArrowDown",
+    key: "↓",
+    icon: FiArrowDown,
+  },
+  {
+    label: "Move right",
+    shortcut: "ArrowRight",
+    key: "→",
+    icon: FiArrowRight,
+  },
+  {
+    label: "Rotate",
+    shortcut: "ArrowUp",
+    key: "↑",
+    icon: FiRotateCw,
+  },
+  {
+    label: "Hard drop",
+    shortcut: " ",
+    key: "Space",
+    icon: FiChevronsDown,
+  },
+] as const;
 
 function merge(b: number[][], s: number[][], p: { x: number; y: number }) {
   const merged = b.map((row) => [...row]);
@@ -37,28 +83,36 @@ function merge(b: number[][], s: number[][], p: { x: number; y: number }) {
   return merged;
 }
 const Tetris: React.FC = () => {
-  const [board, setBoard] = useState<number[][]>(emptyBoard());
-  const [shape, setShape] = useState<number[][]>(randomTetromino());
+  const [board, setBoard] = useState(emptyBoard);
+  const [shape, setShape] = useState(randomTetromino);
+  const [nextShape, setNextShape] = useState(randomTetromino);
   const [pos, setPos] = useState({ x: 3, y: 0 });
-  const [gameOver, setGameOver] = useState(false);
-  const [score, setScore] = useState(0);
+  const [status, setStatus] = useState<"playing" | "paused" | "over">(
+    "playing",
+  );
+  const paused = status === "paused";
+  const gameOver = status === "over";
+  const [lines, setLines] = useState(0);
+  const score = lines * 100;
+  const { level, dropInterval } = getProgress(lines);
 
   // Refs to always have current state in callbacks without re-creating them
   const boardRef = useRef(board);
   const shapeRef = useRef(shape);
   const posRef = useRef(pos);
-  const scoreRef = useRef(score);
-  const gameOverRef = useRef(gameOver);
+  const nextShapeRef = useRef(nextShape);
+  const statusRef = useRef(status);
 
   useLayoutEffect(() => {
     boardRef.current = board;
     shapeRef.current = shape;
     posRef.current = pos;
-    scoreRef.current = score;
-    gameOverRef.current = gameOver;
-  }, [board, shape, pos, score, gameOver]);
+    nextShapeRef.current = nextShape;
+    statusRef.current = status;
+  }, [board, shape, pos, nextShape, status]);
 
   const move = useCallback((dx: number, dy: number) => {
+    if (statusRef.current !== "playing") return;
     const currentBoard = boardRef.current;
     const currentShape = shapeRef.current;
     const currentPos = posRef.current;
@@ -80,15 +134,16 @@ const Tetris: React.FC = () => {
       while (filtered.length < ROWS) filtered.unshift(Array(COLS).fill(0));
       setBoard(filtered);
 
-      if (linesCleared > 0) setScore(scoreRef.current + linesCleared * 100);
+      if (linesCleared > 0) setLines((total) => total + linesCleared);
 
       // Next piece
-      const nextShape = randomTetromino();
+      const queued = nextShapeRef.current;
       const startPos = { x: 3, y: 0 };
-      if (collide(filtered, nextShape, startPos)) {
-        setGameOver(true);
+      if (collide(filtered, queued, startPos)) {
+        setStatus("over");
       } else {
-        setShape(nextShape);
+        setShape(queued);
+        setNextShape(randomTetromino());
         setPos(startPos);
       }
     }
@@ -114,88 +169,183 @@ const Tetris: React.FC = () => {
     setTimeout(() => move(0, 1), 0);
   }, [move]);
 
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
+
   // Drop logic
   useEffect(() => {
-    if (gameOver) return;
+    if (status !== "playing") return;
     const interval = setInterval(() => {
       move(0, 1);
-    }, INTERVAL);
+    }, dropInterval);
     return () => clearInterval(interval);
-  }, [gameOver, move]);
+  }, [status, move, dropInterval]);
+
+  const handleControl = useCallback(
+    (shortcut: (typeof controls)[number]["shortcut"]) => {
+      if (statusRef.current !== "playing") return;
+      if (shortcut === "ArrowLeft") move(-1, 0);
+      if (shortcut === "ArrowRight") move(1, 0);
+      if (shortcut === "ArrowDown") move(0, 1);
+      if (shortcut === "ArrowUp") rotateShape();
+      if (shortcut === " ") drop();
+    },
+    [move, rotateShape, drop],
+  );
+
+  const togglePause = useCallback(() => {
+    setStatus((current) => {
+      if (current === "over") return current;
+      return current === "playing" ? "paused" : "playing";
+    });
+  }, []);
 
   // Handle keyboard input
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
-      if (gameOverRef.current) return;
-      if (e.key === "ArrowLeft") move(-1, 0);
-      if (e.key === "ArrowRight") move(1, 0);
-      if (e.key === "ArrowDown") move(0, 1);
-      if (e.key === "ArrowUp") rotateShape();
-      if (e.key === " ") drop();
+      if (e.altKey || e.ctrlKey || e.metaKey || statusRef.current === "over")
+        return;
+      if (e.key.toLowerCase() === "p") {
+        if (!e.repeat) togglePause();
+        return;
+      }
+      if (statusRef.current === "paused") return;
+      const control = controls.find(({ shortcut }) => shortcut === e.key);
+      if (!control) return;
+      e.preventDefault();
+      handleControl(control.shortcut);
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [move, rotateShape, drop]);
-
-  const handleMobileMove = useCallback(
-    (dir: "left" | "right" | "down" | "rotate") => {
-      if (dir === "left") move(-1, 0);
-      if (dir === "right") move(1, 0);
-      if (dir === "down") move(0, 1);
-      if (dir === "rotate") rotateShape();
-    },
-    [move, rotateShape],
-  );
+  }, [handleControl, togglePause]);
 
   const restart = useCallback(() => {
     setBoard(emptyBoard());
     setShape(randomTetromino());
+    setNextShape(randomTetromino());
     setPos({ x: 3, y: 0 });
-    setScore(0);
-    setGameOver(false);
+    setLines(0);
+    setStatus("playing");
   }, []);
 
   // Draw the board with current piece
-  const displayBoard = merge(board, shape, pos);
+  const displayBoard = gameOver ? board : merge(board, shape, pos);
+  const preview = nextShape.flat();
+  const nextPiece = Math.max(...preview) - 1;
 
   return (
-    <div className="tetris-root">
-      <div className="tetris-bg">
-        <div className="tetris-container">
-          <h2>Tetris</h2>
-          <div className="tetris-score">Score: {score}</div>
-
-          {gameOver && (
-            <div className="gameover">
-              <div>Game Over</div>
-              <button className="restart-btn" onClick={restart}>
-                Restart
-              </button>
+    <main className="tetris-page orbit-page">
+      <PageMeta
+        title="Tetris"
+        description="Clear the lines before the blocks reach the top!"
+      />
+      <div className="tetris-toolbar">
+        <div className="tetris-actions">
+          <Link to="/games" aria-label="Back to Games">
+            <FiArrowLeft aria-hidden="true" /> <span>Back to Games</span>
+          </Link>
+          <button
+            type="button"
+            aria-label={paused ? "Resume" : "Pause"}
+            aria-keyshortcuts="P"
+            title={paused ? "Resume (P)" : "Pause (P)"}
+            onClick={togglePause}
+            disabled={gameOver}
+          >
+            {paused ? (
+              <FiPlay aria-hidden="true" />
+            ) : (
+              <FiPause aria-hidden="true" />
+            )}
+            <span>
+              {paused ? "Resume" : "Pause"} <kbd>P</kbd>
+            </span>
+          </button>
+        </div>
+        <h1>Tetris</h1>
+        <div className="tetris-stats" role="group" aria-label="Game stats">
+          <div className="tetris-score">
+            <span>
+              Score <strong>{score}</strong>
+            </span>
+            <span>
+              Lines <strong>{lines}</strong>
+            </span>
+            <span>
+              Level <strong>{level}</strong>
+            </span>
+          </div>
+          <div className="tetris-next">
+            Next
+            <div
+              role="img"
+              aria-label={`Next piece: ${PIECE_NAMES[nextPiece]}`}
+              style={{
+                gridTemplateColumns: `repeat(${nextShape[0].length}, max-content)`,
+                color: COLORS[nextPiece],
+              }}
+            >
+              {preview.map((cell, index) => (
+                <span key={index} className={cell ? "block" : undefined} />
+              ))}
             </div>
-          )}
-
+          </div>
+        </div>
+      </div>
+      <div className="tetris-stage">
+        <div className="tetris-cabinet">
           <div className="tetris-board">
             {displayBoard.map((row, y) =>
               row.map((cell, x) => (
                 <div
-                  key={`${y}-${x}`}
-                  className={`cell cell-${cell}`}
-                  style={{
-                    background: cell ? COLORS[cell - 1] : "#191919",
-                  }}
+                  key={y * COLS + x}
+                  className={cell ? "block" : undefined}
+                  style={cell ? { color: COLORS[cell - 1] } : undefined}
                 />
               )),
             )}
+            {paused && (
+              <div className="tetris-overlay paused">
+                <strong role="status">Paused</strong>
+                <button type="button" onClick={togglePause}>
+                  <FiPlay aria-hidden="true" /> Resume
+                </button>
+              </div>
+            )}
+            {gameOver && (
+              <div className="tetris-overlay">
+                <strong role="status">Game over</strong>
+                <button type="button" onClick={restart}>
+                  <FiRefreshCw aria-hidden="true" /> Restart
+                </button>
+              </div>
+            )}
           </div>
-          <div className="controls">
-            <button onClick={() => handleMobileMove("left")}>◀️</button>
-            <button onClick={() => handleMobileMove("down")}>🔽</button>
-            <button onClick={() => handleMobileMove("right")}>▶️</button>
-            <button onClick={() => handleMobileMove("rotate")}>🔄</button>
+          <div
+            className="tetris-controls"
+            role="group"
+            aria-label="Game controls"
+          >
+            {controls.map(({ label, key, icon: Icon, shortcut }) => (
+              <button
+                type="button"
+                key={label}
+                aria-label={label}
+                title={label}
+                onClick={() => handleControl(shortcut)}
+                disabled={status !== "playing"}
+              >
+                <Icon aria-hidden="true" />
+                <span>{label}</span>
+                <kbd>{key}</kbd>
+              </button>
+            ))}
           </div>
+          <div className="coin-door" aria-hidden="true" />
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

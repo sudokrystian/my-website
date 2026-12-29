@@ -1,0 +1,137 @@
+.chicken-transmission {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chicken-transmission {
+    --panel: clamp(190px, 17vw, 268px);
+    position: absolute;
+    z-index: 1;
+    top: 20%;
+    right: min(36vw, 94vw - 460px - var(--panel));
+    width: var(--panel);
+    aspect-ratio: 1.12;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    place-items: center;
+    padding: 0.8em 0;
+    border: 1px solid #6befffaa;
+    border-radius: 6px;
+    background:
+      linear-gradient(#68dbff0d 1px, transparent 1px) 0 0 / 100% 14px,
+      linear-gradient(90deg, #68dbff0d 1px, transparent 1px) 0 0 / 14px 100%,
+      radial-gradient(ellipse, #105878e6, #04152aec 78%);
+    box-shadow: inset 0 0 22px #38d7ff44, 0 0 24px #00ceff36;
+    color: #b7f9ff;
+    font: 600 clamp(11px, 0.94vw, 15px) / 1.2 ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-shadow: 0 0 8px #42e7ff;
+    transform-origin: center;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border: 3px solid #8ceeff;
+      border-radius: 6px;
+      mask-image: linear-gradient(90deg, black 12px, transparent 12px calc(100% - 12px), black 0),
+        linear-gradient(black 12px, transparent 12px calc(100% - 12px), black 0);
+      mask-composite: intersect;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 100% 20% auto;
+      height: 12%;
+      background: radial-gradient(ellipse at top, #5deaff66, transparent 70%);
+    }
+
+    // One shared timeline, including the quiet interval between signals.
+    &, .decoding, .decoding::after, .chicken-pilot, .interrupted {
+      opacity: 0;
+      animation: transmission-panel 36s linear 3s infinite;
+      animation-play-state: var(--motion);
+    }
+
+    .decoding, .chicken-pilot, .interrupted {
+      grid-area: 2 / 1;
+    }
+
+    .decoding {
+      animation-name: transmission-decode;
+
+      &::after {
+        content: "";
+        opacity: 1;
+        animation-name: transmission-progress;
+        display: block;
+        margin-top: 0.6em;
+        height: 5px;
+        background: repeating-linear-gradient(90deg, #72edff 0 6px, transparent 6px 9px);
+      }
+    }
+
+    .chicken-pilot {
+      height: 90%;
+      aspect-ratio: 1;
+      background: repeating-linear-gradient(transparent 0 3px, #08294a42 3px 4px),
+        url("../assets/chicken-pilot.svg") center / contain no-repeat;
+      filter: drop-shadow(0 0 7px #64f9ff80);
+      animation-name: transmission-reveal;
+    }
+
+    .interrupted {
+      color: #ffc286;
+      text-shadow: 0 0 8px #ff7847;
+      animation-name: transmission-lost;
+    }
+
+    span:last-child {
+      font-size: 0.9em;
+      color: #87cde7;
+    }
+
+    @media (max-width: 740px), (max-width: 960px) and (orientation: portrait) {
+      --panel: min(48vw, 224px);
+      right: calc(94vw - var(--panel));
+      top: max(102px, 32%);
+      font-size: clamp(10px, 3vw, 13px);
+    }
+
+    @media (max-height: 520px) and (min-width: 540px) {
+      --panel: min(33vw, 190px);
+      right: 10vw;
+      top: 14%;
+      font-size: 11px;
+    }
+  }
+}
+
+@keyframes transmission-panel {
+  0%, 23%, 100% { opacity: 0; transform: scaleY(0.02); }
+  1%, 22% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes transmission-decode {
+  0%, 6%, 100% { opacity: 0; }
+  1%, 5.5% { opacity: 1; }
+}
+
+@keyframes transmission-progress {
+  0%, 1% { clip-path: inset(0 100% 0 0); }
+  5%, 100% { clip-path: inset(0); }
+}
+
+@keyframes transmission-reveal {
+  0%, 6%, 18%, 100% { opacity: 0; }
+  6.5% { opacity: 0.7; transform: translateX(-6%) skewX(10deg); }
+  7%, 17% { opacity: 1; transform: none; }
+  17.5% { opacity: 0.5; transform: translateX(8%) skewX(-15deg); }
+}
+
+@keyframes transmission-lost {
+  0%, 18%, 23%, 100% { opacity: 0; }
+  18.5%, 22% { opacity: 1; }
+}

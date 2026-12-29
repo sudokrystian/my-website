@@ -1,0 +1,153 @@
+.games-sky {
+  position: relative;
+  overflow: clip;
+  pointer-events: none;
+
+  .chicken-title,
+  .chicken-flight {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .games-sky {
+    .orbit-title {
+      display: grid;
+      align-items: start;
+    }
+
+    button.games-title {
+      pointer-events: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-shadow: inherit;
+    }
+
+    .games-title,
+    .chicken-title {
+      grid-area: 1 / 1;
+      transition: opacity 180ms ease, transform 260ms ease;
+    }
+
+    .chicken-title {
+      display: flex;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(0.35em);
+      color: #ffdf86;
+      text-shadow: 0 0.06em #93215e, 0 3px 14px #070f21;
+      font: 400 clamp(18px, 4vw, 56px) / 1.1 Audiowide, sans-serif;
+      letter-spacing: -0.05em;
+    }
+
+    .golden-chicken,
+    .chicken-flight span::before {
+      background: url("../periapsis/assets/images/astronaut.webp") center / contain no-repeat;
+      aspect-ratio: 1;
+    }
+
+    .golden-chicken {
+      position: relative;
+      width: 2em;
+      margin: -0.45em 0 -0.45em 0.25em;
+      filter: sepia(1) saturate(4) drop-shadow(0 0 8px #ffc34299);
+      transform: scale(0.5) rotate(-35deg);
+      transition: transform 350ms cubic-bezier(0.2, 0.9, 0.3, 1.4);
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 14% 21% 73% 49%;
+        background: #08091a;
+        transform: rotate(7deg);
+        clip-path: polygon(
+          0 0, 100% 0, 100% 30%, 95% 30%, 95% 75%, 90% 75%, 90% 100%,
+          65% 100%, 65% 75%, 60% 75%, 60% 30%, 50% 30%, 50% 75%, 45% 75%,
+          45% 100%, 15% 100%, 15% 75%, 10% 75%, 10% 30%, 0 30%
+        );
+      }
+    }
+
+    .chicken-flight {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 240ms ease;
+
+      span {
+        position: absolute;
+        top: 65%;
+        width: clamp(32px, 5vw, 84px);
+        animation: chicken-fly 3.5s linear infinite both paused;
+
+        &::before {
+          content: "";
+          display: block;
+        }
+      }
+
+      span:nth-child(2) {
+        top: 74%;
+        width: clamp(23px, 3vw, 54px);
+        animation-duration: 3.4s;
+        animation-delay: 0.45s;
+      }
+
+      span:nth-child(3) {
+        top: 7%;
+        width: clamp(26px, 3.6vw, 62px);
+        animation-direction: reverse;
+        animation-delay: 0.8s;
+
+        &::before {
+          scale: -1 1;
+        }
+      }
+    }
+  }
+
+  @mixin chicken-mode {
+    .games-title {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-0.35em);
+    }
+
+    .chicken-title,
+    .chicken-flight {
+      opacity: 1;
+      transform: none;
+    }
+
+    .golden-chicken {
+      transform: rotate(8deg);
+    }
+
+    .chicken-flight span {
+      animation-play-state: running;
+    }
+  }
+
+  .games-sky[data-playing="true"] {
+    @include chicken-mode;
+  }
+
+  @media (hover: hover) {
+    .games-page:has(.featured-game:hover) .games-sky {
+      @include chicken-mode;
+    }
+  }
+}
+
+@keyframes chicken-fly {
+  from { transform: translateX(-110%) rotate(-25deg); }
+  50% { transform: translate(50vw, -30%) rotate(18deg); }
+  to { transform: translateX(100vw) rotate(-25deg); }
+}

@@ -40,11 +40,16 @@ button {
 }
 
 #root {
+  --footer-height: 74px;
   min-height: 100vh;
   overflow: hidden;
   display: block;
   position: relative;
-  padding-bottom: 40px;
+
+  // Orbit pages reserve space in their own sky for the transparent footer.
+  &:has(> .site-footer):not(:has(> .orbit-page)) {
+    padding-bottom: var(--footer-height);
+  }
 }
 
 p {
@@ -75,22 +80,20 @@ h4 { font-size: 1.1rem; }
 h5 { font-size: 1rem; }
 h6 { font-size: 0.9rem; }
 
-// Particles layout — capped at 2560px, centered, with white bleed on ultra-wide screens
-.particles-wrapper {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 0;
-  display: flex;
-  justify-content: center;
-  background: $bg-white;
-}
+.orbit-page {
+  --header-height: 74px;
 
-.particles-container {
-  width: 100%;
-  max-width: 2560px;
-  height: 100%;
-  position: relative;
+  @media (max-width: 960px) {
+    --header-height: 60px;
+  }
+
+  .orbit-title {
+    margin: 0;
+    padding-block: clamp(52px, 5vw, 86px) clamp(40px, 3.2vw, 46px);
+    color: $starlight;
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+  }
 }

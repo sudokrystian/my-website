@@ -1,85 +1,113 @@
-import "./games.scss";
+import { FaPlay, FaStar } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import { FiMonitor, FiSmartphone } from "react-icons/fi";
+import { useFroggersSupport } from "./froggers-game/useFroggersSupport";
+import GamesSky from "./components/GamesSky";
 import PageMeta from "../../components/page-meta/PageMeta";
-import MyParticles from "../../components/particles/MyParticles";
-import froggersImg from "../../assets/my_projects/froggers.png";
-import tetris from "../../assets/games/tetris.webp";
+import ResponsiveBackground from "../../shared/components/ResponsiveBackground/ResponsiveBackground";
+import frontier1280 from "./assets/neon-frontier-1280.webp";
+import frontier1920 from "./assets/neon-frontier-1920.webp";
+import frontier2560 from "./assets/neon-frontier-2560.webp";
+import frontier3840 from "./assets/neon-frontier-3840.webp";
+import frontier5120 from "./assets/neon-frontier-5120.webp";
+import forest from "./assets/forest.webp";
+import blocks from "./assets/blocks.webp";
+import thrustAway from "./assets/thrust-away.webp";
+import "./styles/games.scss";
 
-import thrustAway from "../../assets/games/thrust-away.webp";
-const mobileGames = [
+const games = [
   {
     title: "Thrust Away!",
-    description: "Defy gravity and race through the gates!",
+    description: "Escape the Solar System. Avoid the chickens.",
     image: thrustAway,
     link: "/thrust-away",
+    featured: true,
   },
   {
     title: "Tetris",
-    description: "Classic falling blocks game. Challenge your reflexes!",
-    image: tetris,
+    description: "Clear the lines before the blocks reach the top!",
+    image: blocks,
+    theme: "neon-blocks",
     link: "/tetris",
   },
-];
-
-const desktopGames = [
   {
     title: "Froggers",
-    description: "Become a legendary frog warrior looking for his pond!",
-    image: froggersImg,
+    description: "Leap through the forest and fight your way back to the pond.",
+    image: forest,
+    theme: "emerald-forest",
     link: "/froggers",
+    desktopOnly: true,
   },
 ];
 
-const GameCard = (props: {
-  game: { title: string; description: string; image: string; link: string };
-}) => (
-  <Link to={props.game.link} className="game-card-link">
-    <div className="game-card">
-      <img
-        src={props.game.image}
-        alt={props.game.title}
-        className="game-card-image"
-      />
-      <div className="game-card-info">
-        <h4>{props.game.title}</h4>
-        <p>{props.game.description}</p>
-      </div>
-    </div>
-  </Link>
-);
-
-const Games = () => {
+export default function Games() {
+  const froggersSupported = useFroggersSupport();
   return (
-    <div className="games-div">
+    <main className="games-page orbit-page">
       <PageMeta
         title="Games"
         description="Play Thrust Away!, Tetris and Froggers — browser games built with React and Unity."
       />
-      <div className="games-header">
-        <h3 className="games-title">Play Games</h3>
-        <hr />
-      </div>
-      <MyParticles />
-      <div className="games-list">
-        <h4 className="games-section-title">Desktop & Mobile</h4>
-        <div className="games-section">
-          {mobileGames.map((game) => (
-            <GameCard game={game} key={game.title} />
-          ))}
+      <ResponsiveBackground
+        className="neon-frontier"
+        src={frontier1920}
+        sizes="max(100vw, 600px)"
+        variants={{
+          1280: frontier1280,
+          1920: frontier1920,
+          2560: frontier2560,
+          3840: frontier3840,
+          5120: frontier5120,
+        }}
+      />
+      <GamesSky />
+      <div className="games-content">
+        <div className="games-list">
+          {games.map((game) => {
+            const unavailable = game.desktopOnly && !froggersSupported;
+            const className = game.featured
+              ? "game-card featured-game"
+              : `game-card arcade-game ${game.theme}`;
+            const content = (
+              <>
+                <img src={game.image} alt="" />
+                <div className="game-info">
+                  {game.featured && (
+                    <span className="game-feature">
+                      <FaStar aria-hidden="true" /> Featured game
+                    </span>
+                  )}
+                  <h2>{game.title}</h2>
+                  <p>{game.description}</p>
+                  <div className="game-launch">
+                    {!unavailable && (
+                      <span className="game-play">
+                        <FaPlay aria-hidden="true" />
+                        {game.featured ? "Play now" : "Play"}
+                      </span>
+                    )}
+                    <span className="game-devices">
+                      <FiMonitor aria-hidden="true" />
+                      {!game.desktopOnly && <FiSmartphone aria-hidden="true" />}
+                      {game.desktopOnly ? "Desktop only" : "Desktop & mobile"}
+                    </span>
+                    {unavailable && "Keyboard required"}
+                  </div>
+                </div>
+              </>
+            );
+            return unavailable ? (
+              <article key={game.link} className={className}>
+                {content}
+              </article>
+            ) : (
+              <Link key={game.link} to={game.link} className={className}>
+                {content}
+              </Link>
+            );
+          })}
         </div>
-        {desktopGames.length > 0 && (
-          <>
-            <h4 className="games-section-title">Desktop Only</h4>
-            <div className="games-section">
-              {desktopGames.map((game) => (
-                <GameCard game={game} key={game.title} />
-              ))}
-            </div>
-          </>
-        )}
       </div>
-    </div>
+    </main>
   );
-};
-
-export default Games;
+}

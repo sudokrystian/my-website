@@ -1,0 +1,209 @@
+@use "../../../variables" as *;
+
+.hobby-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  font-size: clamp(14px, 1.2vw, 17px);
+  margin-bottom: 16px;
+
+  svg {
+    color: #ffd681;
+  }
+
+  span {
+    font-variant-numeric: tabular-nums;
+    color: $orbit-cyan;
+    white-space: nowrap;
+  }
+}
+
+.hobbies-grid {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.5vw, 20px);
+
+  @media (max-width: 930px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 310px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hobby-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: clamp(16px, 2vw, 28px) clamp(6px, 1vw, 14px);
+  border-radius: 18px;
+  border: 1px solid #74d7ff38;
+  background:
+    url("../../../assets/stars.svg") center,
+    linear-gradient(155deg, $midnight, #0a162b);
+  color: $starlight;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  // A small four-point star doubles as the toggle indicator.
+  &::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 14px;
+    height: 14px;
+    background: var(--star);
+    clip-path: polygon(
+      50% 0,
+      63% 37%,
+      100% 50%,
+      63% 63%,
+      50% 100%,
+      37% 63%,
+      0 50%,
+      37% 37%
+    );
+    opacity: 0;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $orbit-cyan;
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-color: var(--star);
+      .constellation {
+        filter: drop-shadow(0 0 5px var(--star));
+      }
+    }
+  }
+
+  &:focus-visible .constellation,
+  &:active .constellation {
+    filter: drop-shadow(0 0 5px var(--star));
+  }
+
+  &[aria-pressed="true"] {
+    border-color: var(--star);
+    background:
+      radial-gradient(
+        ellipse at 50% 32%,
+        color-mix(in srgb, var(--star) 24%, transparent),
+        transparent 78%
+      ),
+      url("../../../assets/stars.svg") center,
+      $midnight;
+
+    &::after {
+      opacity: 1;
+    }
+
+    .hobby-label {
+      color: var(--star);
+    }
+
+    .constellation {
+      filter: drop-shadow(0 0 5px var(--star));
+    }
+  }
+}
+
+.constellation {
+  width: clamp(80px, 9vw, 118px);
+  aspect-ratio: 4 / 3;
+  color: var(--star);
+  margin-bottom: 12px;
+  stroke-width: 1.4;
+
+  .star-trace {
+    opacity: 0;
+    stroke-dasharray: 1;
+  }
+}
+
+.hobby-label {
+  font-size: clamp(15px, 4.2vw, 20px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.hobby-caption {
+  font-size: clamp(13px, 3.6vw, 16px);
+  text-wrap: balance;
+  margin-top: 5px;
+  color: #c0d0e7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hobby-card {
+    transition: border-color 180ms ease;
+
+    .constellation {
+      transition: filter 180ms ease;
+    }
+
+    &[aria-pressed="true"] .star-trace {
+      animation: constellation-trace 800ms ease-out;
+    }
+  }
+
+  .shooting-star {
+    position: absolute;
+    top: 6%;
+    left: 0;
+    width: 18%;
+    height: 2px;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg, transparent, #80ceff, white);
+    filter: drop-shadow(0 0 5px $orbit-cyan);
+    animation: hobby-shooting-star 1.1s ease-out;
+
+    @media (max-width: 930px) {
+      top: 75%;
+    }
+  }
+}
+
+@keyframes constellation-trace {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  65% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hobby-shooting-star {
+  0% {
+    transform: rotate(12deg) translateX(0);
+    opacity: 0;
+  }
+  25%,
+  65% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(12deg) translateX(460%);
+    opacity: 0;
+  }
+}

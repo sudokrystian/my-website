@@ -30,10 +30,10 @@ describe("Header", () => {
     expect(screen.getByText("Home")).toBeInTheDocument();
     expect(screen.getByText("About")).toBeInTheDocument();
     expect(screen.getByText("Work experience")).toBeInTheDocument();
-    expect(screen.getByText("Portfolio")).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: "Other projects" }),
-    ).toHaveAttribute("href", "/other-projects");
+    expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute(
+      "href",
+      "/projects",
+    );
     expect(screen.getByRole("link", { name: "Games" })).toHaveAttribute(
       "href",
       "/games",
@@ -49,8 +49,9 @@ describe("Header", () => {
   });
 
   it.each([
-    ["/books", "Other projects"],
-    ["/project/example", "Portfolio"],
+    ["/projects", "Projects"],
+    ["/books", "Projects"],
+    ["/project/2", "Projects"],
     ["/froggers", "Games"],
     ["/experience", "Work experience"],
   ])("highlights the current section for %s", (path, title) => {

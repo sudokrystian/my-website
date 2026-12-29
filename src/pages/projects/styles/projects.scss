@@ -1,0 +1,188 @@
+@use "../../../variables" as *;
+
+.projects {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding: var(--header-height) 0 calc(var(--footer-height) + 48px);
+  background:
+    radial-gradient(ellipse at 85% 55%, #37266b40, transparent 55%),
+    url("../../../assets/stars.svg") center top,
+    #070f21;
+  color: #c0d0e7;
+  font: 400 clamp(16px, 1.4vw, 18px) / 1.7 system-ui, sans-serif;
+
+  // Keep the belt behind the heading while the star field continues down the gallery.
+  .asteroid-belt {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: clamp(400px, 54vw, 960px);
+    overflow: hidden;
+    mask-image: linear-gradient(black 52%, transparent);
+    pointer-events: none;
+
+    img {
+      position: absolute;
+      width: max(100%, 740px);
+      top: min(0px, 236px - 21vw);
+      left: 50%;
+      translate: -50% 0;
+
+      @media (max-width: 640px) {
+        top: 35px;
+        left: 76%;
+        translate: -76% 0;
+      }
+    }
+  }
+
+  .orbit-title {
+    width: min(88%, 1260px);
+    margin-inline: auto;
+    text-shadow: 0 2px 18px #070f21;
+  }
+
+  .projects-gallery {
+    position: relative;
+    pointer-events: none;
+
+    > a {
+      pointer-events: auto;
+      scroll-margin-top: calc(var(--header-height) + 16px);
+    }
+
+    .project-card:target {
+      border-color: var(--project-accent);
+    }
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 2vw, 32px);
+    width: min(88%, 1260px);
+    margin-inline: auto;
+
+    @media (max-width: 1100px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 720px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .books-banner {
+    grid-column: 1 / -1;
+    position: relative;
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    align-items: center;
+    gap: 6%;
+    width: min(100%, 820px);
+    margin: 0 auto;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 12% 100%, #522f9177, transparent 62%),
+      linear-gradient(115deg, #211d49, #101c38 80%);
+    border: 1px solid #b69aff66;
+    border-radius: 1rem;
+    box-shadow: 0 10px 36px #5723ad30;
+
+    .books-art {
+      display: grid;
+      place-items: center;
+      align-self: stretch;
+      padding: 1.5rem;
+      background:
+        radial-gradient(ellipse closest-side, #b785ffb0, #8b50ed55 60%, transparent),
+        url("../../../assets/stars.svg") center;
+      perspective: 850px;
+    }
+
+    img {
+      width: min(100%, 148px);
+      aspect-ratio: 401 / 600;
+      border-radius: 2px 6px 6px 2px;
+      box-shadow:
+        3px 2px #ece4d6,
+        5px 3px #353448,
+        8px 12px 20px #080320aa,
+        0 0 42px #ac70ff88;
+      transform: rotateY(-12deg) rotateZ(-4deg);
+    }
+
+    .books-preview {
+      padding: 1.5rem 1.8rem 1.5rem 0;
+    }
+
+    #book-label {
+      color: #d3baff;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+    }
+
+    h2 {
+      color: $starlight;
+      font: 600 clamp(28px, 3vw, 40px) / 1.2 Georgia, serif;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.5rem;
+    }
+
+    p {
+      color: inherit;
+      font-size: 0.95rem;
+      margin: 0 0 1rem;
+    }
+
+    .book-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #dbc5ff;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: #c4a4ff;
+      box-shadow: 0 10px 42px #8643f055;
+    }
+
+    &:focus-visible {
+      outline: 3px solid #d3baff;
+      outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: border-color 280ms ease, box-shadow 280ms ease;
+
+      img {
+        transition: transform 360ms ease;
+      }
+
+      &:is(:hover, :focus-visible) img {
+        transform: translateZ(38px) rotateY(-3deg) rotateZ(-1deg);
+      }
+    }
+
+    @media (max-width: 1100px) {
+      grid-column: auto;
+      grid-template-columns: 1fr;
+      gap: 0;
+
+      .books-art {
+        padding: 18px;
+      }
+
+      img {
+        width: 110px;
+      }
+
+      .books-preview {
+        padding: 18px;
+      }
+    }
+  }
+}

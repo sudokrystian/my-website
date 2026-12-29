@@ -1,0 +1,278 @@
+.asteroid-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  // Centre each flight lane between the content and the header or footer.
+  --lane: min(-34px, calc((100% - 100svh + 148px) / 4));
+  --crossing: 72s;
+
+  .voyager {
+    position: absolute;
+    left: 76%;
+    top: var(--lane);
+    width: clamp(86px, 8.5vw, 138px);
+    aspect-ratio: 10 / 7;
+    translate: -50% -50%;
+    opacity: 0.88;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    &[data-loaded="false"] img {
+      opacity: 0;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 54.67%;
+      top: 69.52%;
+      translate: -50% -50%;
+      width: 14%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(
+        white,
+        #fff5b4 20%,
+        #ffb63888 55%,
+        transparent 70%
+      );
+      box-shadow: 0 0 12px 3px #ffb53799;
+      opacity: 0;
+    }
+
+    &.simulating {
+      top: 50%;
+      left: 50%;
+      transform: var(--position);
+      opacity: calc(0.88 * var(--visibility));
+    }
+  }
+
+  .asteroid-drift {
+    position: absolute;
+    width: 0;
+    height: 0;
+    left: var(--rest);
+    --size: 42px;
+    --texture: 0%;
+    --rise: clamp(4px, 2vh, 24px);
+
+    // Let the sky tint the rock as it crosses different parts of the nebula.
+    &:not(:has(:focus-visible)) {
+      mix-blend-mode: luminosity;
+    }
+
+    &:nth-child(n + 3) {
+      --rock-opacity: 0.5;
+    }
+
+    &:nth-child(odd) {
+      top: var(--lane);
+    }
+
+    &:nth-child(even) {
+      bottom: var(--lane);
+      --crossing: 85s;
+    }
+  }
+
+  .asteroid-drift:nth-child(1) {
+    --rest: 7%;
+    --start: -0.12;
+    --size: clamp(44px, 5vw, 80px);
+  }
+  .asteroid-drift:nth-child(2) {
+    --rest: 93%;
+    --start: -0.82;
+    --size: clamp(48px, 6vw, 92px);
+    --texture: 33.333%;
+  }
+  .asteroid-drift:nth-child(3) {
+    --rest: 43%;
+    --start: -0.43;
+    top: min(-34px, calc(var(--lane) * 1.38));
+    --rise: -10px;
+    --size: 31px;
+    --texture: 66.667%;
+  }
+  .asteroid-drift:nth-child(4) {
+    --rest: 54%;
+    --start: -0.59;
+    bottom: min(-38px, calc(var(--lane) * 0.62));
+    --texture: 100%;
+  }
+  .asteroid-drift:nth-child(5) {
+    --rest: 88%;
+    --start: -0.78;
+    top: min(-38px, calc(var(--lane) * 0.56));
+    --size: 25px;
+    --texture: 100%;
+  }
+  .asteroid-drift:nth-child(6) {
+    --rest: 9%;
+    --start: -0.27;
+    bottom: calc(var(--lane) * 1.28);
+    --rise: -8px;
+    --size: 28px;
+    --texture: 66.667%;
+  }
+  .asteroid-drift:nth-child(7) {
+    --rest: 25%;
+    --start: -0.27;
+    --size: 34px;
+    --texture: 33.333%;
+    --rise: -14px;
+  }
+  .asteroid-drift:nth-child(8) {
+    --rest: 25%;
+    --start: -0.08;
+    --size: 46px;
+    --rise: -12px;
+  }
+  .asteroid-drift:nth-child(9) {
+    --rest: 59%;
+    --start: -0.15;
+    --size: 36px;
+    --texture: 100%;
+  }
+  .asteroid-drift:nth-child(10) {
+    --rest: 39%;
+    --start: -0.76;
+    --size: 24px;
+    --texture: 33.333%;
+  }
+  .asteroid-drift:nth-child(11) {
+    --rest: 74%;
+    --start: -0.64;
+    --size: 28px;
+    --rise: -16px;
+  }
+  .asteroid-drift:nth-child(12) {
+    --rest: 74%;
+    --start: -0.36;
+    --size: 35px;
+    --texture: 66.667%;
+    --rise: -14px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .voyager[data-loaded="true"]::after {
+      animation: golden-record 8s ease-in-out infinite;
+    }
+    .asteroid-drift {
+      &.simulating:not(:has(:focus-visible)) {
+        top: 50%;
+        bottom: auto;
+        left: 50%;
+        transform: var(--position);
+        opacity: var(--visibility);
+      }
+
+      &:has(:focus-visible) {
+        animation: none;
+        left: var(--rest);
+      }
+    }
+  }
+
+  @media (max-height: 740px) {
+    .asteroid-drift:nth-child(n) {
+      --rise: 3px;
+      --size: 30px;
+    }
+    .asteroid-drift:nth-child(-n + 2) {
+      --size: 42px;
+    }
+    .asteroid-drift:nth-child(3) {
+      top: var(--lane);
+    }
+    .asteroid-drift:nth-child(6) {
+      bottom: var(--lane);
+    }
+  }
+
+  @media (max-width: 760px), (max-width: 960px) and (orientation: portrait) {
+    --lane: min(-34px, calc((100% - 100svh + 138px) / 4));
+    .voyager {
+      width: 68px;
+      left: 50%;
+    }
+    .asteroid-drift:nth-child(n + 5) {
+      display: none;
+    }
+    .asteroid-drift:nth-child(-n + 4) {
+      top: var(--lane);
+      bottom: auto;
+      --size: 26px;
+      --rise: 4px;
+      --crossing: 39s;
+    }
+    .asteroid-drift:nth-child(1) {
+      --start: -0.125;
+      --size: 44px;
+    }
+    .asteroid-drift:nth-child(2) {
+      --start: -0.875;
+      --size: 32px;
+      --rise: -6px;
+    }
+    .asteroid-drift:nth-child(3) {
+      --rest: 35%;
+      --start: -0.375;
+    }
+    .asteroid-drift:nth-child(4) {
+      --rest: 65%;
+      --start: -0.625;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .asteroid-drift:nth-child(n + 5):nth-child(-n + 7) {
+        display: block;
+      }
+      // Positive vertical durations descend, negative ones rise.
+      .asteroid-drift:nth-child(4) {
+        --start: -0.19;
+        --start-y: 0.23;
+        --vertical-seconds: 29;
+        --crossing: 36s;
+      }
+      .asteroid-drift:nth-child(5) {
+        --start: -0.76;
+        --start-y: 0.34;
+        --vertical-seconds: -34;
+        --crossing: 43s;
+        --size: 34px;
+      }
+      .asteroid-drift:nth-child(6) {
+        --start: -0.14;
+        --start-y: 0.82;
+        --vertical-seconds: -27;
+        --crossing: 38s;
+      }
+      .asteroid-drift:nth-child(7) {
+        --start: -0.81;
+        --start-y: 0.68;
+        --vertical-seconds: 32;
+        --crossing: 40s;
+        --size: 24px;
+      }
+    }
+  }
+}
+
+@keyframes golden-record {
+  0%,
+  19%,
+  32%,
+  100% {
+    opacity: 0;
+    scale: 0.5;
+  }
+  24% {
+    opacity: 1;
+    scale: 1.15;
+  }
+}

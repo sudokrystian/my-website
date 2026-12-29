@@ -1,0 +1,141 @@
+@use "../../../variables" as *;
+
+.experience-page {
+  isolation: isolate;
+  padding: var(--header-height) 0 calc(var(--footer-height) + 40px);
+  background:
+    radial-gradient(ellipse min(70vw, 1000px) 540px at 72% 180px, #28246b55, transparent),
+    url("../../../assets/stars.svg") center top,
+    #060d1d;
+  color: #c0d0e7;
+  font: 400 clamp(16px, 1.4vw, 18px) / 1.7 system-ui, sans-serif;
+
+  .experience-navigation,
+  .career-timeline > li {
+    scroll-margin-top: calc(var(--header-height) + 22px);
+
+    &:focus-visible {
+      outline: 2px solid $orbit-cyan;
+      outline-offset: 6px;
+      border-radius: 16px;
+    }
+  }
+
+  .experience-content {
+    width: min(88%, 1260px);
+    margin-inline: auto;
+  }
+
+  .career-timeline {
+    --rail: clamp(44px, 4vw, 60px);
+    --marker: 28px;
+    position: relative;
+    display: grid;
+    gap: clamp(18px, 2vw, 32px);
+    list-style: none;
+    padding: 0 0 0 var(--rail);
+    margin: 0;
+
+    // One continuous line follows the full height of the entries as text wraps.
+    &::before {
+      content: "";
+      position: absolute;
+      left: calc(var(--marker) / 2 - 1px);
+      top: calc(var(--marker) / 2);
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(#74d7ff99, #9887ff88 76%, transparent);
+    }
+
+    > li {
+      margin: 0;
+      min-width: 0;
+    }
+  }
+
+  .career-period {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    color: #a7deff;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, #74d7ff55, transparent);
+    }
+  }
+
+  .career-timeline > li:target .career-star {
+    border-color: $starlight;
+    box-shadow: 0 0 20px #3fcaffaa;
+  }
+
+  .career-star {
+    position: absolute;
+    left: calc(-1 * var(--rail));
+    display: grid;
+    place-items: center;
+    width: var(--marker);
+    height: var(--marker);
+    border-radius: 50%;
+    background: radial-gradient(#74d7ff99, #10274d 64%);
+    border: 1px solid #74d7ff99;
+    box-shadow: 0 0 18px #3fcaff55;
+
+    &::before {
+      content: "";
+      width: 80%;
+      height: 80%;
+      background: $starlight;
+      clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    }
+  }
+
+  @media (max-width: 680px) {
+    .career-timeline {
+      --rail: 0px;
+      --marker: 24px;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    .career-star {
+      position: static;
+    }
+  }
+
+  .orbit-title {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      right: -5%;
+      top: 50%;
+      translate: 0 -50%;
+      width: 53%;
+      aspect-ratio: 3 / 2;
+      background: url("../assets/galaxy.webp") center / contain no-repeat;
+      mix-blend-mode: screen;
+      mask-image: radial-gradient(ellipse closest-side, black 64%, transparent);
+      pointer-events: none;
+    }
+
+    @media (max-width: 680px) {
+      &::before {
+        top: 24%;
+        width: 58%;
+      }
+    }
+  }
+}

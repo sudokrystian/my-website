@@ -1,20 +1,17 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Navigate, Routes, Route } from "react-router-dom";
 import ErrorBoundary from "./components/error-boundary/ErrorBoundary";
 
 const Home = lazy(() => import("./pages/home/Home"));
 const About = lazy(() => import("./pages/about/About"));
 const Experience = lazy(() => import("./pages/experience/Experience"));
-const Portfolio = lazy(() => import("./pages/portfolio/Portfolio"));
+const Projects = lazy(() => import("./pages/projects/Projects"));
 const Contact = lazy(() => import("./pages/contact/Contact"));
 const Books = lazy(() => import("./pages/books/Books"));
-const OtherProjects = lazy(
-  () => import("./pages/other-projects/OtherProjects"),
-);
 const Tetris = lazy(() => import("./pages/games/tetris/Tetris"));
 const Games = lazy(() => import("./pages/games/Games"));
-const FroggersGame = lazy(
-  () => import("./pages/games/froggers-game/FroggersGame"),
+const FroggersRoute = lazy(
+  () => import("./pages/games/froggers-game/FroggersRoute"),
 );
 const Gladius = import.meta.env.DEV
   ? lazy(() => import("./pages/games/gladius/Gladius"))
@@ -36,10 +33,17 @@ const RouterConfig = () => {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/experience" element={<Experience />} />
-        <Route path="/portfolio" element={<Portfolio />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route
+          path="/portfolio"
+          element={<Navigate to="/projects" replace />}
+        />
         <Route path="/contact" element={<Contact />} />
         <Route path="/books" element={<Books />} />
-        <Route path="/other-projects" element={<OtherProjects />} />
+        <Route
+          path="/other-projects"
+          element={<Navigate to="/projects#books" replace />}
+        />
         <Route
           path="/tetris"
           element={
@@ -53,7 +57,7 @@ const RouterConfig = () => {
           path="/froggers"
           element={
             <ErrorBoundary fallback={GameErrorFallback}>
-              <FroggersGame />
+              <FroggersRoute />
             </ErrorBoundary>
           }
         />

@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { useLayoutEffect } from "react";
+import { FiArrowLeft, FiArrowUpRight, FiMaximize } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import { Unity, useUnityContext } from "react-unity-webgl";
-import loadingSpinner from "../../../assets/loading-spinner.gif";
+import PageMeta from "../../../components/page-meta/PageMeta";
 import "./froggers-game.scss";
 
 const unityConfig = {
@@ -10,74 +12,53 @@ const unityConfig = {
   codeUrl: "/unityBuild/froggersBeta.wasm",
 };
 
-const FroggersGame = () => {
-  const [width, setWidth] = useState(window.innerWidth);
-  const isMobile = width <= 768;
+export default function FroggersGame() {
+  const { unityProvider, isLoaded, loadingProgression, requestFullscreen } =
+    useUnityContext(unityConfig);
 
-  const {
-    unityProvider,
-    isLoaded: unityIsLoaded,
-    requestFullscreen,
-  } = useUnityContext(unityConfig);
-
-  useEffect(() => {
-    function handleWindowSizeChange() {
-      setWidth(window.innerWidth);
-    }
-    window.addEventListener("resize", handleWindowSizeChange);
-
-    document.body.style.backgroundColor = "#205081";
-    return () => {
-      window.removeEventListener("resize", handleWindowSizeChange);
-      document.body.style.backgroundColor = "#ffffff";
-    };
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 
-  function gameFullscreen() {
-    requestFullscreen(true);
-  }
-
   return (
-    <div className="game-container">
-      {isMobile ? (
-        <h6>Unfortunately the game doesn't support mobile devices</h6>
-      ) : (
-        <>
-          <div className="game-header-row">
-            <h3 className="froggers-game-title">Froggers</h3>
-            {unityIsLoaded && (
-              <div className="game-fullscreen-button-container">
-                <button
-                  className="game-fullscreen-button"
-                  onClick={gameFullscreen}
-                >
-                  Fullscreen
-                </button>
-              </div>
-            )}
-          </div>
-          <hr className="game-header-hr" />
-          {unityIsLoaded ? null : (
-            <div className="game-loading-screen">
-              <h6>Game is loading please wait...</h6>
-              <br />
-              <img src={loadingSpinner} id="game-spinner" alt="Loading..." />
+    <main className="froggers-page orbit-page">
+      <PageMeta
+        title="Froggers"
+        description="Leap through the forest and fight your way back to the pond in this 2D platformer built with Unity."
+      />
+      <div className="froggers-toolbar">
+        <Link to="/games">
+          <FiArrowLeft aria-hidden="true" /> Back to Games
+        </Link>
+        <button
+          type="button"
+          disabled={!isLoaded}
+          onClick={() => requestFullscreen(true)}
+        >
+          <FiMaximize aria-hidden="true" /> Fullscreen
+        </button>
+      </div>
+      <div className="froggers-content">
+        <div className="froggers-heading">
+          <h1 className="orbit-title">Froggers</h1>
+          <Link to="/project/8">
+            View project <FiArrowUpRight aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="froggers-frame">
+          <Unity unityProvider={unityProvider} />
+          {!isLoaded && (
+            <div className="froggers-loading">
+              <span role="status">Loading Froggers</span>
+              <progress
+                aria-label="Game loading progress"
+                value={loadingProgression}
+                max={1}
+              />
             </div>
           )}
-          <Unity
-            style={{
-              visibility: unityIsLoaded ? "visible" : "hidden",
-              width: "100%",
-              justifySelf: "center",
-              cursor: "pointer",
-            }}
-            unityProvider={unityProvider}
-          />
-        </>
-      )}
-      <div className="game-page-filler"></div>
-    </div>
+        </div>
+      </div>
+    </main>
   );
-};
-
-export default FroggersGame;
+}

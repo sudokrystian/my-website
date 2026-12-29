@@ -1,0 +1,257 @@
+@use "../../../variables" as *;
+
+// SIL Open Font License, see public/licenses/cinzel.txt.
+@font-face {
+  font-family: Cinzel;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../assets/cinzel-latin.woff2") format("woff2");
+}
+
+.books-page {
+  --gold: #ffe1a3;
+  --lavender: #d3baff;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100vh;
+  padding: var(--header-height) 0 calc(var(--footer-height) + 52px);
+  background:
+    radial-gradient(ellipse 75% 570px at 70% 160px, #44267175, transparent),
+    radial-gradient(ellipse 44% 480px at 15% 50%, #38245a66, transparent),
+    url("../../../assets/stars.svg") center top,
+    #070f21;
+  font: 400 clamp(16px, 1.4vw, 18px) / 1.75 system-ui, sans-serif;
+  color: #cbd9ef;
+
+  .book-content {
+    width: min(88%, 1260px);
+    margin-inline: auto;
+  }
+
+  .book-hero {
+    position: relative;
+    min-height: clamp(320px, 32vw, 460px);
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      right: -9%;
+      width: 80%;
+      aspect-ratio: 2;
+      background: url("../assets/the-rift.webp") center / contain no-repeat;
+      mask-image: linear-gradient(90deg, transparent, black 36% 80%, transparent),
+        linear-gradient(black 74%, transparent);
+      mask-composite: intersect;
+      pointer-events: none;
+    }
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    gap: 8px;
+    color: var(--lavender);
+    font-size: 16px;
+    font-weight: 600;
+
+    &:hover,
+    &:focus-visible {
+      color: $starlight;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+  }
+
+  .book-back {
+    margin-top: 8px;
+    color: #c0d0e7;
+  }
+
+  .book-heading {
+    padding-block: clamp(32px, 5vw, 80px) 36px;
+    text-shadow: 0 2px 18px #070f21;
+  }
+
+  .book-series {
+    margin: 0;
+    color: var(--lavender);
+    font-size: clamp(12px, 1vw, 15px);
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 12px 0;
+    font: 600 clamp(36px, 4.65vw, 68px) / 1.15 Cinzel, Georgia, serif;
+    color: var(--gold);
+    letter-spacing: -0.035em;
+  }
+
+  .book-author {
+    margin: 0;
+    color: $starlight;
+    font: italic clamp(20px, 2vw, 26px) / 1.4 Georgia, serif;
+  }
+
+  .book-details {
+    display: grid;
+    grid-template-columns: 35% minmax(0, 1fr);
+    grid-template-areas: "cover synopsis" "cover downloads";
+    column-gap: 6%;
+    row-gap: 24px;
+    align-items: start;
+  }
+
+  .book-cover {
+    grid-area: cover;
+    width: min(100%, 336px);
+    height: auto;
+    justify-self: center;
+    border-radius: 3px 9px 9px 3px;
+    box-shadow: 0 16px 40px #020617aa, 0 0 64px #9552eb38;
+  }
+
+  .book-synopsis {
+    grid-area: synopsis;
+    max-width: 67ch;
+
+    h2 {
+      margin: 0 0 16px;
+      font: 600 clamp(25px, 2.2vw, 32px) / 1.25 Cinzel, Georgia, serif;
+      color: var(--gold);
+    }
+
+    p {
+      margin: 0;
+      color: inherit;
+      text-wrap: pretty;
+
+      + p {
+        margin-top: 1em;
+      }
+    }
+  }
+
+  .download-buttons {
+    grid-area: downloads;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .download-btn {
+    padding: 10px 18px;
+    border: 1px solid #c5a5ff88;
+    border-radius: 12px;
+    background: #251e48;
+
+    &:hover,
+    &:focus-visible {
+      background: #40336c;
+    }
+  }
+
+  .book-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 40px 0 28px;
+    color: var(--gold);
+
+    &::before,
+    &::after {
+      content: "";
+      height: 1px;
+      width: 32%;
+      background: linear-gradient(90deg, transparent, #ffdb9377);
+    }
+
+    &::after {
+      scale: -1;
+    }
+  }
+
+  .book-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    text-align: center;
+
+    p {
+      margin: 0;
+      color: $starlight;
+    }
+  }
+
+  .reviews-list,
+  .donation-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      margin: 0;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .book-hero {
+      min-height: 0;
+
+      &::before {
+        width: min(135%, 610px);
+        right: max(-20%, -95px);
+        background-image: radial-gradient(ellipse 180px 85px at 30% 10%, #070f21d9, transparent), url("../assets/the-rift.webp");
+        mask-image: linear-gradient(90deg, transparent, black 38%),
+          linear-gradient(black 55%, transparent);
+      }
+    }
+
+    .book-back {
+      text-shadow: 0 1px 5px #070f21;
+    }
+
+    .book-heading {
+      padding-top: clamp(92px, 34vw, 160px);
+    }
+
+    h1 {
+      font-size: clamp(30px, 9.5vw, 52px);
+    }
+
+    .book-details {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "cover" "downloads" "synopsis";
+    }
+
+    .book-cover {
+      width: min(55%, 220px);
+    }
+
+    .download-buttons {
+      justify-content: center;
+    }
+
+    .download-btn {
+      flex: 1 1 175px;
+      max-width: 335px;
+    }
+
+    .book-actions {
+      grid-template-columns: 1fr;
+    }
+  }
+}

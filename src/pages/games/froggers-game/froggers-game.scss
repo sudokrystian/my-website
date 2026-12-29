@@ -1,162 +1,124 @@
-$game-fullscreen-button-color: #1a1a1a;
-$game-fullscreen-button-text-color: #fff;
+@use "../../../variables" as *;
 
-#root {
-    min-height: 100vh;
-    overflow: hidden;
-    display: block;
+.froggers-page {
+  --accent: #75ffbd;
+  --toolbar-height: 60px;
+  --heading-height: clamp(80px, 11svh, 120px);
+  --top-space: calc(var(--header-height) + var(--toolbar-height));
+  // Keep the 2:1 Unity viewport above the fold on shorter laptops.
+  --frame-width: min(88%, 1260px, max(640px, 2 * (100svh - var(--top-space) - var(--heading-height) - 24px)));
+  min-height: 100svh;
+  padding: var(--top-space) 0 calc(var(--footer-height) + 32px);
+  background:
+    radial-gradient(ellipse at 70% 25%, #07574566, transparent 62%),
+    url("../../../assets/stars.svg") center top,
+    #070f21;
+  color: #c0d0e7;
+  font: 600 16px / 1.5 system-ui, sans-serif;
+
+  a,
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    color: inherit;
+
+    &:hover:not(:disabled),
+    &:focus-visible {
+      color: var(--accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+  }
+
+  .froggers-toolbar {
+    position: fixed;
+    z-index: 1;
+    inset: var(--header-height) 0 auto;
+    height: var(--toolbar-height);
+    padding-inline: calc((100% - var(--frame-width)) / 2);
+    background: #09152bf5;
+    border-bottom: 1px solid #99cfff24;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    button {
+      margin: 0;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: #142a49;
+      border: 1px solid #99cfff33;
+      font: inherit;
+
+      &:disabled {
+        opacity: 0.55;
+      }
+
+      &:enabled:hover,
+      &:focus-visible {
+        border-color: var(--accent);
+      }
+    }
+  }
+
+  .froggers-content {
+    width: var(--frame-width);
+    margin-inline: auto;
+  }
+
+  .froggers-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--heading-height);
+
+    .orbit-title {
+      padding: 0;
+      font-size: clamp(36px, 6svh, 64px);
+    }
+
+    svg {
+      color: var(--accent);
+    }
+  }
+
+  .froggers-frame {
     position: relative;
-    padding-bottom: 40px;
-    background-color: #fff;
-}
+    aspect-ratio: 2;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #061a28;
+    box-shadow: 0 0 0 1px #75ffbd99, 0 8px 48px #33e6ad26;
 
-.game-container, .game-container-padding {
-  background-color: #fff;
-  // min-height: 95vh;
-  max-height: 100vh;
-  // height: 95vh;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  padding-top: 70px;
-}
-
-.game-container-padding {
-  padding: 10px 20px;
-}
-
-.game-header-row {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  margin-bottom: 0.7em;
-  position: relative;
-}
-
-.froggers-game-title {
-  flex: 0 1 auto;
-  margin: 0 auto;
-  font-size: 2.1rem;
-  font-weight: 700;
-  color: #205081;
-  padding-top: 0;
-  text-align: center;
-}
-
-.game-fullscreen-button-container {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  margin-bottom: 0;
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  width: 100%;
-}
-
-.game-fullscreen-button {
-  width: 120px;
-  height: 40px;
-  margin-left: 5px;
-  margin-bottom: 5px;
-  border: none;
-  border-radius: 8px;
-  background-color: $game-fullscreen-button-color;
-  color: $game-fullscreen-button-text-color;
-  box-shadow: rgba(0, 0, 0, 0.45) 0px 25px 20px -20px;
-  transition: transform 0.3s, background 0.2s;
-  font-size: 1.08rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  
-  &:hover {
-    transform: scale(1.05);
-    background: #205081;
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
   }
 
-}
+  .froggers-loading {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 16px;
+    color: $starlight;
+    font-size: 22px;
+    background:
+      linear-gradient(#061a2888, #061a28dc),
+      url("../assets/forest.webp") center / cover;
 
-.game-loading-screen {
-  margin-top: 100px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  #game-spinner {
-    width: 50px;
+    progress {
+      width: clamp(220px, 30vw, 360px);
+      height: 12px;
+      accent-color: var(--accent);
+    }
   }
 }
-
-#loading {
-  width: 50px;
-  height: 50px;
-  border: 3px solid rgba(255,255,255,.3);
-  border-radius: 50%;
-  border-top-color: #fff;
-  animation: spin 1s ease-in-out infinite;
-  -webkit-animation: spin 1s ease-in-out infinite;
-}
-
-@keyframes spin {
-  to { -webkit-transform: rotate(360deg); }
-}
-@-webkit-keyframes spin {
-  to { -webkit-transform: rotate(360deg); }
-}
-
-.game-header-row {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  width: 100%;
-  margin-bottom: 0.7em;
-}
-
-.froggers-game-title {
-  grid-column: 2;
-  justify-self: center;
-  font-size: 2.1rem;
-  font-weight: 700;
-  color: #205081;
-  margin: 0;
-  padding-top: 0;
-  text-align: center;
-}
-
-.game-header-hr {
-  width: 100%;
-  border: none;
-  border-top: 2px solid #e0e6ed;
-  margin: 0 0 1.2em 0;
-}
-
-@media (max-width: 648px) {
-  .game-header-row {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.7em;
-    position: static;
-  }
-  .game-fullscreen-button-container {
-    position: static;
-    left: unset;
-    top: unset;
-    transform: none;
-    margin-bottom: 0.5em;
-  }
-  .froggers-game-title {
-    font-size: 1.4rem;
-    margin: 0 auto;
-    text-align: center;
-  }
-}
-

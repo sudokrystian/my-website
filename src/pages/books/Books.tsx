@@ -1,24 +1,45 @@
-import "./books.scss";
+import { useLayoutEffect } from "react";
+import { FiArrowLeft } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import PageMeta from "../../components/page-meta/PageMeta";
 import frontcover from "../../assets/books/front_cover_min.jpg";
 import bookPdf from "../../assets/books/IslandOfPeace.pdf";
 import bookEpub from "../../assets/books/IslandOfPeace.epub";
 
-const Books = () => {
+import "./styles/books.scss";
+
+export default function Books() {
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
+
   return (
-    <div className="books-div">
+    <main className="books-page orbit-page">
       <PageMeta
-        title="Books"
-        description="Island Of Peace — a fantasy novel by Krystian. Free to download as PDF or EPUB."
+        title="Island of Peace"
+        description="Island of Peace — a fantasy novel by Krystian Gołuch. Free to download as PDF or EPUB."
       />
-      <div id="main-div">
-        <h3 className="book-title">Island Of Peace</h3>
-        <hr />
-        <div className="book-content">
-          <div className="book-image-container">
-            <img src={frontcover} alt="Front cover of Island Of Peace" />
+      <div className="book-content">
+        <header className="book-hero">
+          <Link className="book-back" to="/projects#books">
+            <FiArrowLeft aria-hidden="true" /> Back to projects
+          </Link>
+          <div className="book-heading">
+            <p className="book-series">The Riftborn Saga</p>
+            <h1>Island of Peace</h1>
+            <p className="book-author">by Krystian Gołuch</p>
           </div>
-          <div className="book-text-container">
+        </header>
+        <div className="book-details">
+          <img
+            className="book-cover"
+            src={frontcover}
+            alt="Front cover of Island of Peace"
+            width="401"
+            height="600"
+          />
+          <section className="book-synopsis">
+            <h2>About the book</h2>
             <p>
               In a world divided between the privileged Upper World and the
               harsh, untamed Lower World, power is measured not only in titles
@@ -43,10 +64,7 @@ const Books = () => {
               with each step into the unknown, the boundary between savior and
               destroyer grows ever thinner.
             </p>
-          </div>
-        </div>
-
-        <div className="book-actions">
+          </section>
           <div className="download-buttons">
             <a
               href={bookPdf}
@@ -63,7 +81,11 @@ const Books = () => {
               📖 Download EPUB
             </a>
           </div>
-
+        </div>
+        <div className="book-ornament" aria-hidden="true">
+          ✦
+        </div>
+        <div className="book-actions">
           <div className="book-reviews">
             <p className="reviews-title">
               If you liked the book, please leave a review:
@@ -115,7 +137,6 @@ const Books = () => {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
-};
-export default Books;
+}
