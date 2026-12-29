@@ -35,6 +35,7 @@ Use midnight blue `#0D203D` for navigation, deep space `#070F21` for the backgro
 | About | Quiet stars and a distant Earth |
 | Work experience | Deep space with minimal motion |
 | Projects | The Asteroid Belt with a blue-violet nebula and distant rocks |
+| Books | The Rift, a floating castle beneath a blue rift in a violet sky |
 | Games | A livelier asteroid belt |
 | Contact | Sunrise over a distant planet |
 
@@ -58,6 +59,16 @@ Use midnight blue `#0D203D` for navigation, deep space `#070F21` for the backgro
 Keep a single collection while there is only one book alongside the software. Revisit All, Software, Books and Research filters when the collection grows. Only show populated categories.
 
 After website modernization and the next game development phase, revisit research papers on Elasticsearch nested mappings and query performance. Design research cards around a real benchmark graph, a concise question or finding, topic tags and links to the paper and reproducible benchmark code.
+
+### Books · The Rift
+
+Keep /books, the original cover, synopsis, PDF and EPUB, review links and support destinations. Review each step separately.
+
+1. **Layout and navigation.** Blend a floating island and warm castle lights into Midnight Orbit. Use the blue spire from the cover, a pale gold Cinzel title, a saga label, author credit and a subtle chapter ornament. Return to the book banner at /projects#books. Place downloads ahead of the synopsis on phones.
+2. **Cover.** Check the PDF and EPUB for a higher-resolution original before enlarging the cover. Try page edges, a spine, violet and gold lighting and gentle pointer perspective. Keep the book still on touchscreens and with reduced motion.
+3. **Downloads and reader links.** Distinguish PDF (fixed layout) from EPUB (adjustable text) with format icons and current file sizes. Fetch files only on request. Keep Goodreads and Amazon reviews secondary, along with PayPal and Patreon support and the beer invitation.
+4. **Magic.** Try faint golden wisps near the castle that follow the pointer, fade and reveal a rune on activation. Agree on the lore with Krystian before introducing runes, mana beasts or other story details. Protect reading, scrolling and reduced motion.
+5. **Later reading feature.** Offer the first chapter in a distraction-free reader with adjustable font size, accessible without downloading the full novel.
 
 ### About · Low Earth Orbit
 

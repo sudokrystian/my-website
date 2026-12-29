@@ -18,9 +18,6 @@ vi.mock("./pages/experience/Experience", () => ({
 vi.mock("./pages/contact/Contact", () => ({
   default: () => <div>Contact Page</div>,
 }));
-vi.mock("./pages/books/Books", () => ({
-  default: () => <div>Books Page</div>,
-}));
 vi.mock("./pages/games/tetris/Tetris", () => ({
   default: () => <div>Tetris Page</div>,
 }));
@@ -112,9 +109,25 @@ describe("RouterConfig", () => {
     }
   });
 
-  it("renders Books on /books", async () => {
-    renderRoute("/books");
-    expect(await screen.findByText("Books Page")).toBeInTheDocument();
+  it("links the book to both formats and back to its gallery banner", async () => {
+    const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    try {
+      renderRoute("/books");
+      expect(
+        await screen.findByRole("heading", { name: "Island of Peace" }),
+      ).toBeVisible();
+      expect(
+        screen.getByRole("link", { name: "Back to projects" }),
+      ).toHaveAttribute("href", "/projects#books");
+      expect(
+        screen.getByRole("link", { name: /Download PDF/ }),
+      ).toHaveAttribute("href", expect.stringMatching(/\.pdf$/));
+      expect(
+        screen.getByRole("link", { name: /Download EPUB/ }),
+      ).toHaveAttribute("href", expect.stringMatching(/\.epub$/));
+    } finally {
+      scroll.mockRestore();
+    }
   });
 
   it("renders Tetris on /tetris", async () => {
