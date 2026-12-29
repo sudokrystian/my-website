@@ -1,16 +1,16 @@
+import { FaFacebookMessenger, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { FiArrowUpRight } from "react-icons/fi";
 import PageMeta from "../../components/page-meta/PageMeta";
+import { socialLinks } from "../../shared/data/socialLinks";
+import Antenna from "./components/Antenna";
 import PhoneTerminal from "./components/PhoneTerminal";
 import "./styles/contact.scss";
 
 const channels = [
-  {
-    name: "LinkedIn",
-    url: "https://www.linkedin.com/in/krystian-gołuch-6996aa128",
-  },
-  { name: "WhatsApp", url: "https://wa.me/4591980198" },
-  { name: "Messenger", url: "https://m.me/sudokrystian" },
-];
+  { name: "LinkedIn", icon: FaLinkedin },
+  { name: "WhatsApp", icon: FaWhatsapp },
+  { name: "Messenger", icon: FaFacebookMessenger },
+] as const;
 
 export default function Contact() {
   return (
@@ -19,13 +19,20 @@ export default function Contact() {
         title="Contact"
         description="Get in touch with Krystian via LinkedIn, WhatsApp, or Messenger."
       />
+      <Antenna />
       <div className="contact-content">
         <h1 className="orbit-title">Contact me</h1>
         <p>Have a question, an interesting project or just want to say hi?</p>
-        <ul>
-          {channels.map(({ name, url }) => (
+        <ul className="contact-channels">
+          {channels.map(({ name, icon: Icon }) => (
             <li key={name}>
-              <a href={url} target="_blank" rel="noreferrer">
+              <a
+                data-channel={name}
+                href={socialLinks[name]}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Icon aria-hidden="true" />
                 {name} <FiArrowUpRight aria-hidden="true" />
               </a>
             </li>

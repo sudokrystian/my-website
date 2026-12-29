@@ -5,13 +5,14 @@ import {
   FaGithubSquare,
   FaGitlab,
 } from "react-icons/fa";
+import { socialLinks } from "../../shared/data/socialLinks";
 import "./footer.scss";
 
 const Footer = () => {
   return (
     <footer className="site-footer">
       <a
-        href="https://www.linkedin.com/in/krystian-gołuch-6996aa128"
+        href={socialLinks.LinkedIn}
         target="_blank"
         rel="noreferrer"
         aria-label="LinkedIn"
@@ -19,7 +20,7 @@ const Footer = () => {
         <FaLinkedin className="footer-icon" />
       </a>
       <a
-        href="https://wa.me/4591980198"
+        href={socialLinks.WhatsApp}
         target="_blank"
         rel="noreferrer"
         aria-label="WhatsApp"
@@ -27,7 +28,7 @@ const Footer = () => {
         <FaWhatsappSquare className="footer-icon" />
       </a>
       <a
-        href="https://facebook.com/sudokrystian"
+        href={socialLinks.Facebook}
         target="_blank"
         rel="noreferrer"
         aria-label="Facebook"
@@ -35,7 +36,7 @@ const Footer = () => {
         <FaFacebookSquare className="footer-icon" />
       </a>
       <a
-        href="https://github.com/sudokrystian"
+        href={socialLinks.GitHub}
         target="_blank"
         rel="noreferrer"
         aria-label="GitHub"
@@ -43,7 +44,7 @@ const Footer = () => {
         <FaGithubSquare className="footer-icon" />
       </a>
       <a
-        href="https://gitlab.com/sudokrystian/"
+        href={socialLinks.GitLab}
         target="_blank"
         rel="noreferrer"
         aria-label="GitLab"

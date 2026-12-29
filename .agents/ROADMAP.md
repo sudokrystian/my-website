@@ -41,6 +41,7 @@ Use midnight blue `#0D203D` for navigation, deep space `#070F21` for the backgro
 
 ### Readability and interaction
 
+- [ ] Optimize the remaining Midnight Orbit artwork on Home, About, Work Experience, Projects, individual project pages, Books and Games. Follow Contact’s responsive WebP approach where appropriate. Size variants for the actual rendered crop and pixel density, verify image selection on phones through 4K, and check that each landscape downloads only once.
 - Keep moving objects away from text and controls. Use opaque reading surfaces where needed. Check contrast against the brightest part of the background.
 - Explore cached nebula artwork, faint twinkling stars, rare shooting stars and slowly rotating asteroids with parallax. Let the pointer repel rocks and clicks split them into fragments without interfering with links, scrolling or text selection.
 - Respect reduced motion, limit mobile rendering costs and pause background work in hidden tabs.

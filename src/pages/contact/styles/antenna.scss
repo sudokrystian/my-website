@@ -1,0 +1,110 @@
+.contact-landscape {
+  --signal: #68baff;
+  --aim: 0deg;
+  --power: 0;
+  --motion: paused;
+  --broadcast: paused;
+
+  &[data-visible="true"] {
+    --motion: running;
+  }
+
+  .antenna-sky, .antenna-dish, .antenna-dish svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  // Restore the untouched photograph once the dish has returned home.
+  .antenna-sky {
+    opacity: var(--power);
+    transition: opacity 100ms var(--return-delay, 1.3s);
+  }
+
+  .antenna-dish {
+    // Elevation bearing at (1421, 466) in the source image.
+    transform-origin: 84.99% 49.52%;
+    transform: rotate(var(--aim));
+    color: var(--signal);
+    transition: transform 1.3s ease-in-out, color 500ms;
+
+    img {
+      clip-path: url(#dish-mask);
+    }
+  }
+
+  .beacon {
+    fill: #fff4e6;
+    stroke: #ff3623;
+    stroke-width: 3;
+    filter: drop-shadow(0 0 5px red);
+    animation: beacon-flash 4s infinite;
+    animation-play-state: var(--motion);
+  }
+
+  .radio-signal {
+    opacity: var(--power);
+    transition: opacity 400ms;
+    fill: currentColor;
+
+    path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 5;
+      stroke-linecap: round;
+      animation: radio-wave 2.7s linear infinite;
+      animation-play-state: var(--broadcast);
+
+      &:nth-of-type(2) { animation-delay: -0.9s; }
+      &:nth-of-type(3) { animation-delay: -1.8s; }
+    }
+  }
+
+  @media (hover: none) {
+    --power: 1;
+    --broadcast: var(--motion);
+    --return-delay: 0s;
+
+    .antenna-dish {
+      animation: antenna-scan 16s ease-in-out infinite;
+      animation-play-state: var(--motion);
+    }
+  }
+}
+
+@media (hover: hover) {
+  @each $name, $angle, $color in ("LinkedIn", -8deg, #68baff), ("WhatsApp", 5deg, #58e9a1), ("Messenger", -3deg, #ed86ff) {
+    .contact-page:has([data-channel="#{$name}"]:hover) .contact-landscape,
+    .contact-page:not(:has([data-channel]:hover)):has([data-channel="#{$name}"]:focus-visible) .contact-landscape {
+      --aim: #{$angle};
+      --signal: #{$color};
+      --power: 1;
+      --broadcast: var(--motion);
+      --return-delay: 0s;
+    }
+  }
+}
+
+@keyframes radio-wave {
+  from { transform: scale(0.08); opacity: 0; }
+  20%, 55% { opacity: 1; }
+  to { transform: scale(1.05); opacity: 0; }
+}
+
+@keyframes beacon-flash {
+  0%, 80%, 100% { opacity: 0; }
+  88% { opacity: 1; }
+}
+
+@keyframes antenna-scan {
+  0%, 18%, 100% { transform: rotate(-6deg); color: #68baff; }
+  33%, 51% { transform: rotate(5deg); color: #58e9a1; }
+  66%, 84% { transform: rotate(-2deg); color: #ed86ff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-landscape .antenna-sky, .contact-landscape .antenna-dish {
+    display: none;
+  }
+}
