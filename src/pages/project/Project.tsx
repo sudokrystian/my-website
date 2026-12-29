@@ -9,45 +9,44 @@ import "./project.scss";
 const Project = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const index = Number(id);
+  const index = projects.findIndex((project) => String(project.id) === id);
+  const project = projects[index];
 
-  if (isNaN(index) || index < 0 || index >= projects.length) {
+  if (!project) {
     return <div>Project not found.</div>;
   }
 
   function getNextProject() {
     const next = index !== projects.length - 1 ? index + 1 : 0;
-    navigate(`/project/${next}`);
+    navigate(`/project/${projects[next].id}`);
   }
 
   function getPreviousProject() {
     const prev = index !== 0 ? index - 1 : projects.length - 1;
-    navigate(`/project/${prev}`);
+    navigate(`/project/${projects[prev].id}`);
   }
 
   return (
     <div className="project-div">
-      <h3 className="project-title">{projects[index].projectTitle}</h3>
+      <h3 className="project-title">{project.projectTitle}</h3>
       <hr />
       <div className="project-description-buttons">
         <button onClick={getPreviousProject}>Previous</button>
         <button onClick={getNextProject}>Next</button>
       </div>
       <div className="project-content-container">
-        <a href={projects[index].projectUrl} target="_blank" rel="noreferrer">
+        <a href={project.projectUrl} target="_blank" rel="noreferrer">
           <img
-            src={projects[index].projectImage}
-            alt={projects[index].projectTitle}
+            src={project.projectImage}
+            alt={project.projectTitle}
             onMouseOver={(e) => (e.currentTarget.src = git)}
-            onMouseLeave={(e) =>
-              (e.currentTarget.src = projects[index].projectImage)
-            }
+            onMouseLeave={(e) => (e.currentTarget.src = project.projectImage)}
           />
         </a>
 
         <div className="project-content-text">
           <div className="project-technologies skills-grid">
-            {projects[index].projectTechnologies.map((tech, idx) => {
+            {project.projectTechnologies.map((tech, idx) => {
               const techData = techIcons[tech];
               const icon =
                 techData && techData.icon ? techData.icon : FaQuestion;
@@ -63,11 +62,9 @@ const Project = () => {
               );
             })}
           </div>
-          <p className="project-description">
-            {projects[index].projectDescription}
-          </p>
+          <p className="project-description">{project.projectDescription}</p>
           <a
-            href={projects[index].projectUrl}
+            href={project.projectUrl}
             target="_blank"
             rel="noreferrer"
             className="project-repository-button"

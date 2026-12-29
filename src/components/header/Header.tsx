@@ -9,8 +9,7 @@ const navLinks = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/experience", label: "Work experience" },
-  { to: "/portfolio", label: "Portfolio" },
-  { to: "/other-projects", label: "Other projects" },
+  { to: "/projects", label: "Projects" },
   { to: "/games", label: "Games" },
   { to: "/contact", label: "Contact" },
 ];
@@ -84,8 +83,7 @@ export default function Header() {
               onClick={() => setOpen(false)}
               className={({ isActive }) =>
                 isActive ||
-                (viewingBooks && to === "/other-projects") ||
-                (viewingProject && to === "/portfolio") ||
+                ((viewingBooks || viewingProject) && to === "/projects") ||
                 (viewingGame && to === "/games")
                   ? "active-link"
                   : undefined

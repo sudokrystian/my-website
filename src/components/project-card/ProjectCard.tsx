@@ -1,26 +1,22 @@
 import { Link } from "react-router-dom";
-import projects from "../../shared/data/projectData";
+import type { ProjectData } from "../../shared/data/projectData";
 import { techIcons } from "../../shared/technologies/techIcons";
 import { FaQuestion } from "react-icons/fa";
 import SkillBox from "../skill-box/SkillBox";
 import "./project-card.scss";
 
-const ProjectCard = (props: { projectIndex: number }) => {
-  const project = projects[props.projectIndex];
-
+const ProjectCard = ({ project }: { project: ProjectData }) => {
   return (
     <div className="project">
-      <Link to={`/project/${props.projectIndex}`} className="project-link">
+      <Link to={`/project/${project.id}`} className="project-link">
         <div className="project-image-container">
           <img
-            src={projects[props.projectIndex].projectImage}
-            alt={projects[props.projectIndex].projectTitle}
+            src={project.projectImage}
+            alt={project.projectTitle}
             className="project-card-image"
           />
           <div className="project-card-overlay">
-            <p className="project-card-text">
-              {projects[props.projectIndex].projectTitle}
-            </p>
+            <p className="project-card-text">{project.projectTitle}</p>
             <div className="project-card-technologies skills-grid">
               {project.projectTechnologies.map((tech, idx) => {
                 const techData = techIcons[tech];

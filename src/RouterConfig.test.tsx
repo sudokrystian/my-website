@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, useLocation } from "react-router-dom";
 import RouterConfig from "./RouterConfig";
 
 vi.mock("./components/particles/MyParticles", () => ({ default: () => null }));
@@ -12,9 +12,6 @@ vi.mock("./pages/about/About", () => ({
 }));
 vi.mock("./pages/experience/Experience", () => ({
   default: () => <div>Experience Page</div>,
-}));
-vi.mock("./pages/portfolio/Portfolio", () => ({
-  default: () => <div>Portfolio Page</div>,
 }));
 vi.mock("./pages/contact/Contact", () => ({
   default: () => <div>Contact Page</div>,
@@ -38,10 +35,21 @@ vi.mock("./pages/error/Error", () => ({
   default: () => <div>Error Page</div>,
 }));
 
+function CurrentRoute() {
+  const { pathname, hash } = useLocation();
+  return (
+    <output>
+      {pathname}
+      {hash}
+    </output>
+  );
+}
+
 const renderRoute = (path: string) =>
   render(
     <MemoryRouter initialEntries={[path]}>
       <RouterConfig />
+      <CurrentRoute />
     </MemoryRouter>,
   );
 
@@ -61,22 +69,42 @@ describe("RouterConfig", () => {
     expect(await screen.findByText("Experience Page")).toBeInTheDocument();
   });
 
-  it("renders Portfolio on /portfolio", async () => {
-    renderRoute("/portfolio");
-    expect(await screen.findByText("Portfolio Page")).toBeInTheDocument();
-  });
+  it.each(["/projects", "/portfolio"])(
+    "shows software and books from %s",
+    async (path) => {
+      renderRoute(path);
+      expect(
+        await screen.findByRole("heading", { name: "Projects" }),
+      ).toBeInTheDocument();
+      expect(screen.getByRole("status")).toHaveTextContent("/projects");
+      expect(screen.getByRole("link", { name: "Books" })).toHaveAttribute(
+        "href",
+        "/books",
+      );
+      expect(screen.getByAltText("MovieToo").closest("a")).toHaveAttribute(
+        "href",
+        "/project/1",
+      );
+    },
+  );
 
   it("renders Contact on /contact", async () => {
     renderRoute("/contact");
     expect(await screen.findByText("Contact Page")).toBeInTheDocument();
   });
 
-  it("links to Books from Other projects", async () => {
-    renderRoute("/other-projects");
-    expect(await screen.findByRole("link", { name: "Books" })).toHaveAttribute(
-      "href",
-      "/books",
-    );
+  it("takes old Other projects links to the book banner", async () => {
+    const scroll = vi.fn();
+    const original = HTMLElement.prototype.scrollIntoView;
+    HTMLElement.prototype.scrollIntoView = scroll;
+    try {
+      renderRoute("/other-projects");
+      const banner = await screen.findByRole("link", { name: "Books" });
+      expect(screen.getByRole("status")).toHaveTextContent("/projects#books");
+      expect(scroll.mock.contexts).toContain(banner);
+    } finally {
+      HTMLElement.prototype.scrollIntoView = original;
+    }
   });
 
   it("renders Books on /books", async () => {

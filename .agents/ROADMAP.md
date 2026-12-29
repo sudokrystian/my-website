@@ -34,8 +34,7 @@ Use midnight blue `#0D203D` for navigation, deep space `#070F21` for the backgro
 | Home | Blue and violet nebula with an occasional Voyager flyby |
 | About | Quiet stars and a distant Earth |
 | Work experience | Deep space with minimal motion |
-| Portfolio | Blue nebula and sparse asteroids outside the cards |
-| Other projects | Violet clouds |
+| Projects | The Asteroid Belt with a blue-violet nebula and distant rocks |
 | Games | A livelier asteroid belt |
 | Contact | Sunrise over a distant planet |
 
@@ -45,6 +44,20 @@ Use midnight blue `#0D203D` for navigation, deep space `#070F21` for the backgro
 - Explore cached nebula artwork, faint twinkling stars, rare shooting stars and slowly rotating asteroids with parallax. Let the pointer repel rocks and clicks split them into fragments without interfering with links, scrolling or text selection.
 - Respect reduced motion, limit mobile rendering costs and pause background work in hidden tabs.
 - Foreshadow the [game sightings](easter-eggs.md) on the homepage. Try Voyager with a glint of its Golden Record, a distant blue Earth or a rare chicken astronaut. Keep the invasion reveal for the game.
+
+### Projects · The Asteroid Belt
+
+1. Merge Portfolio and Other projects at `/projects`. Redirect the old URLs to the collection and its book banner respectively. Preserve `/books` and assign permanent numeric IDs to existing `/project/:id` links. Keep Games separate.
+2. Build a diagonal belt of distant rocks against a blue-violet nebula. Concentrate detail around the heading and keep the reading area quiet.
+3. Give software cards large previews, visible titles and short descriptions, shared TechnologyBadge components and subtle project-specific accents. Support keyboard focus and single-tap navigation. Aim for three columns on desktop, two on tablets and one on phones.
+4. Feature Island Of Peace near the top in a wide banner with the portrait cover, violet glow, teaser and a link to Books.
+5. Share the homepage asteroid physics and artwork. Try six foreground rocks on desktop, cursor momentum, collisions and click-to-split fragments. Experiment with gentle deflection around cards and a faint border ripple on impact. Keep rocks clear of text and links. Limit mobile motion to the heading.
+6. Modernize individual project pages, then Books, in separate reviews.
+7. Hide crystals inside rare asteroids and a **golden chicken fossil** inside an exceptionally rare one.
+
+Keep a single collection while there is only one book alongside the software. Revisit All, Software, Books and Research filters when the collection grows. Only show populated categories.
+
+After website modernization and the next game development phase, revisit research papers on Elasticsearch nested mappings and query performance. Design research cards around a real benchmark graph, a concise question or finding, topic tags and links to the paper and reproducible benchmark code.
 
 ### About · Low Earth Orbit
 

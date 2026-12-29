@@ -1,6 +1,6 @@
-@use "../../variables" as *;
+@use "../../../variables" as *;
 
-.other-projects {
+.projects {
   min-height: calc(100vh - var(--footer-height));
   padding: 50px 0 2rem;
 
@@ -16,6 +16,20 @@
     font-size: 1.25rem;
   }
 
+  .projects-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+
+    .project {
+      max-width: 100%;
+    }
+  }
+
   .books-banner {
     position: relative;
     display: grid;
@@ -23,7 +37,7 @@
     align-items: center;
     gap: 6%;
     width: min(90%, 820px);
-    margin: 2rem auto 0;
+    margin: 0 auto;
     overflow: hidden;
     background: $bg-card;
     border: 1px solid $border-light;
@@ -37,7 +51,7 @@
       padding: 1.5rem;
       background:
         linear-gradient(120deg, #10264155, #102641dc),
-        url("../../assets/books/front_cover_min.jpg") center / cover;
+        url("../../../assets/books/front_cover_min.jpg") center / cover;
     }
 
     img {
@@ -90,7 +104,6 @@
     @media (max-width: 620px) {
       grid-template-columns: 1fr;
       gap: 0;
-      margin-top: 1.2rem;
 
       img {
         width: 110px;

@@ -9,6 +9,8 @@ import spring from "../../assets/my_projects/spring.png";
 import froggers from "../../assets/my_projects/froggers.png";
 
 export interface ProjectData {
+  // Public /project/:id links must survive reordering. Never reuse an ID.
+  readonly id: number;
   projectTitle: string;
   projectImage: string;
   projectDescription: string;
@@ -34,6 +36,7 @@ const starWarsProjectUrl =
   "https://github.com/sudokrystian/StarWars-game-client";
 
 const starWarsProject: ProjectData = {
+  id: 0,
   projectTitle: starWarsProjectTitle,
   projectImage: StarWars,
   projectDescription: starWarsProjectDescription,
@@ -63,6 +66,7 @@ The project was deployed to the cloud using and supports full CI/CD (including A
 const movietooProjectUrl = "https://github.com/sudokrystian/SEP6-frontend";
 
 const movietooProject: ProjectData = {
+  id: 1,
   projectTitle: movietooProjectTitle,
   projectImage: movietoo,
   projectDescription: movietooProjectDescription,
@@ -89,6 +93,7 @@ python tests).`;
 const moviesAPIProjectUrl = "https://github.com/sudokrystian/SEP6-backend";
 
 const moviesAPIProject: ProjectData = {
+  id: 2,
   projectTitle: moviesAPIProjectTitle,
   projectImage: api,
   projectDescription: moviesAPIProjectDescription,
@@ -113,6 +118,7 @@ functionalities like states. I hope you played with  the particles on the home p
 const thisWebsiteProjectUrl = "https://github.com/sudokrystian/my-website";
 
 const thisWebsiteProject: ProjectData = {
+  id: 3,
   projectTitle: thisWebsiteProjectTitle,
   projectImage: myWebiste,
   projectDescription: thisWebsiteProjectDescription,
@@ -134,6 +140,7 @@ const embeddedProjectUrl =
   "https://github.com/sudokrystian/Multi-threaded-embedded-sensors-and-transmitter";
 
 const embeddedProject: ProjectData = {
+  id: 4,
   projectTitle: embeddedProjectTitle,
   projectImage: embedded,
   projectDescription: embeddedProjectDescription,
@@ -157,6 +164,7 @@ const dataLayerProjetUrl =
   "https://github.com/sudokrystian/Scrum-management-tool-Data-Layer";
 
 const dataLayerProject: ProjectData = {
+  id: 5,
   projectTitle: dataLayerProjectTitle,
   projectImage: jpa,
   projectDescription: dataLayerProjectDescription,
@@ -180,6 +188,7 @@ const scrumClientProjectUrl =
   "https://github.com/sudokrystian/Scrum-management-tool-Client";
 
 const scrumClientProject: ProjectData = {
+  id: 6,
   projectTitle: scrumClientProjectTitle,
   projectImage: scrum,
   projectDescription: scrumClientProjectDescription,
@@ -203,6 +212,7 @@ const businessLayerProjectUrl =
   "https://github.com/sudokrystian/Scrum-management-tool-Business-layer";
 
 const businessLayerProject: ProjectData = {
+  id: 7,
   projectTitle: businessLayerProjectTitle,
   projectImage: spring,
   projectDescription: businessLayerProjectDescription,
@@ -222,6 +232,7 @@ come up with more fun part of coding than creating games of course! In my free t
 const froggersProjectUrl = "https://github.com/sudokrystian/Game-2D";
 
 const froggersProject: ProjectData = {
+  id: 8,
   projectTitle: froggersProjectTitle,
   projectImage: froggers,
   projectDescription: froggersProjectDescription,
