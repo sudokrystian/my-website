@@ -5,33 +5,7 @@ import cern from "../assets/experience/cern.png";
 import holme from "../assets/experience/holmegroup.png";
 import maskinmesterskole from "../assets/about/maskinmesterskole.png";
 
-// Technology images
-import java from "../assets/experience/technologies/java.png";
-import swing from "../assets/experience/technologies/swing.png";
-import kotlin from "../assets/experience/technologies/kotlin.png";
-import groovy from "../assets/experience/technologies/groovy.png";
-import gradle from "../assets/experience/technologies/gradle.png";
-import jenkins from "../assets/experience/technologies/jenkins.png";
-import maven from "../assets/experience/technologies/maven.png";
-import spring from "../assets/experience/technologies/spring.png";
-import jpa from "../assets/experience/technologies/jpa.png";
-import jwt from "../assets/experience/technologies/jwt.png";
-import net from "../assets/experience/technologies/.NET.png";
-import python from "../assets/experience/technologies/python.png";
-import reactImg from "../assets/experience/technologies/react.png";
-import angular from "../assets/experience/technologies/angular.png";
-import scssImg from "../assets/experience/technologies/scss.png";
-import html from "../assets/experience/technologies/html.png";
-import jquery from "../assets/experience/technologies/jquery.png";
-import typescript from "../assets/experience/technologies/typescript.png";
-import js from "../assets/experience/technologies/js.png";
-import php from "../assets/experience/technologies/php.png";
-import gwt from "../assets/experience/technologies/gwt.png";
-import osgi from "../assets/experience/technologies/osgi.png";
-import svn from "../assets/experience/technologies/svn.png";
-import elasticsearch from "../assets/experience/technologies/elasticsearch2.png";
-import git from "../assets/experience/technologies/git.png";
-import neuralNetwork from "../assets/experience/technologies/neural-network.webp";
+import type { Technology } from "./technologyBadges";
 
 export interface ExperienceSummary {
   company: string;
@@ -41,18 +15,13 @@ export interface ExperienceSummary {
   bullets: string[];
 }
 
-export interface TechImage {
-  src: string;
-  alt: string;
-}
-
 export interface ExperienceDetail {
   company: string;
   logo: string;
   date: string;
   role: string;
   sections: { title: string; content: string; bullets?: string[] }[];
-  techImages: TechImage[];
+  technologies: { technology: Technology; label?: string }[];
 }
 
 export interface Education {
@@ -128,26 +97,26 @@ export const experienceDetails: ExperienceDetail[] = [
         ],
       },
     ],
-    techImages: [
-      { src: java, alt: "Java" },
-      { src: elasticsearch, alt: "Elasticsearch" },
-      { src: gradle, alt: "Gradle" },
-      { src: reactImg, alt: "React" },
-      { src: typescript, alt: "TypeScript" },
-      { src: python, alt: "Python" },
-      { src: jenkins, alt: "Jenkins" },
-      { src: git, alt: "git" },
-      { src: spring, alt: "Spring" },
-      { src: gwt, alt: "GWT" },
-      { src: swing, alt: "Java Swing" },
-      { src: osgi, alt: "OSGI" },
-      { src: svn, alt: "SVN" },
+    technologies: [
+      { technology: "Java" },
+      { technology: "Elasticsearch" },
+      { technology: "Gradle" },
+      { technology: "React" },
+      { technology: "TypeScript" },
+      { technology: "Python" },
+      { technology: "Jenkins" },
+      { technology: "GIT", label: "git" },
+      { technology: "Spring" },
+      { technology: "GWT" },
+      { technology: "Java Swing" },
+      { technology: "OSGI" },
+      { technology: "SVN" },
     ],
   },
   {
     company: "VIA University College",
     logo: via,
-    date: "09/2021 – now",
+    date: "09/2021 – 09/2022",
     role: "Student Instructor & Student Guard",
     sections: [
       {
@@ -161,13 +130,13 @@ export const experienceDetails: ExperienceDetail[] = [
           "As a student guard, I help both students and visitors at VIA University College. This role has helped me further develop my people skills and taught me a lot about patience and cultural awareness. Interacting with people from many backgrounds, I've learned how different perspectives can either cause conflict or lead to unique insights, depending on how you approach them. Finding common ground and appreciating individual differences has made me a better communicator and teammate.",
       },
     ],
-    techImages: [
-      { src: java, alt: "Java" },
-      { src: python, alt: "Python" },
-      { src: reactImg, alt: "React" },
-      { src: spring, alt: "Spring" },
-      { src: neuralNetwork, alt: "Neural Network" },
-      { src: git, alt: "git" },
+    technologies: [
+      { technology: "Java" },
+      { technology: "Python" },
+      { technology: "React" },
+      { technology: "Spring" },
+      { technology: "Neural network", label: "Neural Network" },
+      { technology: "GIT", label: "git" },
     ],
   },
   {
@@ -207,20 +176,20 @@ export const experienceDetails: ExperienceDetail[] = [
         ],
       },
     ],
-    techImages: [
-      { src: java, alt: "Java" },
-      { src: kotlin, alt: "Kotlin" },
-      { src: groovy, alt: "Groovy" },
-      { src: gradle, alt: "Gradle" },
-      { src: jenkins, alt: "Jenkins" },
-      { src: maven, alt: "Maven" },
-      { src: spring, alt: "Spring" },
-      { src: jpa, alt: "JPA" },
-      { src: jwt, alt: "JWT" },
-      { src: angular, alt: "Angular" },
-      { src: typescript, alt: "Typescript" },
-      { src: scssImg, alt: "Scss" },
-      { src: reactImg, alt: "React" },
+    technologies: [
+      { technology: "Java" },
+      { technology: "Kotlin" },
+      { technology: "Groovy" },
+      { technology: "Gradle" },
+      { technology: "Jenkins" },
+      { technology: "Maven" },
+      { technology: "Spring" },
+      { technology: "JPA" },
+      { technology: "JWT" },
+      { technology: "Angular" },
+      { technology: "TypeScript", label: "Typescript" },
+      { technology: "SCSS", label: "Scss" },
+      { technology: "React" },
     ],
   },
   {
@@ -252,18 +221,18 @@ export const experienceDetails: ExperienceDetail[] = [
           "Holme Gruppen delivers a huge variety of services, from e-commerce shops to financial broker sites and product comparison platforms. The work required a high level of adaptability—sometimes I had to learn a new framework or language in hours to resolve urgent issues.\n\nAll sites were live revenue generators, so any downtime meant lost profits. This created a high-pressure environment where I learned to stay cool and solve problems in a calm, organized way.",
       },
     ],
-    techImages: [
-      { src: php, alt: "PHP" },
-      { src: js, alt: "JavaScript" },
-      { src: typescript, alt: "TypeScript" },
-      { src: jquery, alt: "jQuery" },
-      { src: html, alt: "HTML" },
-      { src: scssImg, alt: "SCSS" },
-      { src: reactImg, alt: "React" },
-      { src: angular, alt: "Angular" },
-      { src: python, alt: "Python" },
-      { src: java, alt: "Java" },
-      { src: net, alt: ".NET" },
+    technologies: [
+      { technology: "PHP" },
+      { technology: "JavaScript" },
+      { technology: "TypeScript" },
+      { technology: "JQuery", label: "jQuery" },
+      { technology: "HTML" },
+      { technology: "SCSS" },
+      { technology: "React" },
+      { technology: "Angular" },
+      { technology: "Python" },
+      { technology: "Java" },
+      { technology: ".NET" },
     ],
   },
 ];

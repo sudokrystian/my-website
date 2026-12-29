@@ -1,0 +1,35 @@
+.technology-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.technology-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #99cfff29;
+  border-radius: 20px;
+  padding: 7px 10px;
+  margin: 0;
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.4;
+  color: #deebff;
+  background: #162e4e;
+
+  svg {
+    font-size: 1.25em;
+    flex-shrink: 0;
+  }
+
+  img {
+    width: 1.4em;
+    height: 1.4em;
+    object-fit: contain;
+    border-radius: 4px;
+    background: #f1f6ff;
+  }
+}
