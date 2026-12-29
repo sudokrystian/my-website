@@ -1,0 +1,255 @@
+@use "../../../variables" as *;
+
+// SIL Open Font License, see public/licenses/audiowide.txt.
+@font-face {
+  font-family: Audiowide;
+  src: url("../assets/audiowide-latin.woff2") format("woff2");
+  font-display: swap;
+}
+
+.games-page {
+  --sky-width: clamp(600px, 100vw, 2050px);
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding: var(--header-height) 0 calc(var(--footer-height) + 52px);
+  background:
+    radial-gradient(ellipse at 75% 30%, #59205b66, transparent 60%),
+    url("../../../assets/stars.svg") center top,
+    #070f21;
+  color: #c0d0e7;
+  font: 400 clamp(16px, 1.4vw, 18px) / 1.55 system-ui, sans-serif;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: var(--header-height) 0 auto;
+    height: calc(var(--sky-width) / 3);
+    background: url("../assets/neon-frontier.webp") 60% top / var(--sky-width) auto no-repeat;
+    mask-image: linear-gradient(black 58%, transparent);
+    pointer-events: none;
+  }
+
+  @media (max-width: 600px) {
+    &::before {
+      background-position: 54% top;
+    }
+  }
+
+  @media (min-width: 2050px) {
+    &::before {
+      background-position: center top;
+      mask-image: linear-gradient(black 58%, transparent),
+        linear-gradient(90deg, transparent, black 16% 84%, transparent);
+      mask-size: var(--sky-width) 100%;
+      mask-position: center;
+      mask-repeat: no-repeat;
+      mask-composite: intersect;
+    }
+  }
+
+  .games-content {
+    width: min(88%, 1260px);
+    margin-inline: auto;
+  }
+
+  .orbit-title {
+    min-height: calc(var(--sky-width) * 0.215);
+    text-shadow: 0 3px 14px #070f21;
+  }
+
+  .games-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(18px, 2vw, 30px);
+  }
+
+  .game-card {
+    --arcade-accent: #{$orbit-cyan};
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(130deg, #162e4e, #0b1930);
+    border: 1px solid #97caff55;
+    box-shadow: 0 14px 36px #02061b66;
+
+    img {
+      grid-area: 1 / 2;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mask-image: linear-gradient(90deg, transparent, black 25%);
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--arcade-accent);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--arcade-accent);
+      outline-offset: 4px;
+    }
+  }
+
+  .game-info {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(22px, 2.4vw, 36px);
+    padding-right: 0;
+  }
+
+  h2 {
+    color: $starlight;
+    font: 400 clamp(26px, 2.4vw, 36px) / 1.15 Audiowide, system-ui, sans-serif;
+    margin: 0;
+  }
+
+  p {
+    color: #c0d0e7;
+    margin: 12px 0 24px;
+    text-wrap: pretty;
+  }
+
+  .game-launch {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: auto;
+    font-size: 14px;
+    font-weight: 500;
+    color: #d3e2fa;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      gap: 9px;
+      padding: 8px 18px;
+      border-radius: 12px;
+      color: #07142b;
+      background: var(--arcade-accent);
+      font-size: 16px;
+      font-weight: 750;
+    }
+
+    svg {
+      font-size: 0.75em;
+    }
+  }
+
+  .featured-game {
+    --arcade-accent: #ffda80;
+    grid-column: 1 / -1;
+    grid-template-columns: 55% 45%;
+    background: #080f24;
+    border-color: #e89cff88;
+
+    img {
+      grid-column: 1 / -1;
+      right: 0;
+      width: 67%;
+      object-position: right center;
+      z-index: -1;
+      mask-image: linear-gradient(90deg, transparent, black 48%);
+    }
+
+    .game-info {
+      padding: clamp(30px, 3.6vw, 52px);
+      padding-right: 0;
+    }
+
+    .game-feature {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--arcade-accent);
+      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 58px);
+      color: #ffdf97;
+
+      @media (forced-colors: none) {
+        background: linear-gradient(#fff5cb 10%, #ffbd65 45%, #ff75be 85%);
+        background-clip: text;
+        color: transparent;
+      }
+    }
+
+    .game-launch span {
+      padding-inline: 24px;
+      min-height: 48px;
+    }
+  }
+
+  @media (max-width: 1080px) {
+    .featured-game img {
+      mask-image: linear-gradient(90deg, transparent 6%, black 55%);
+    }
+
+    .game-card:not(.featured-game) {
+      grid-template-columns: 1fr;
+
+      img {
+        grid-area: 1 / 1;
+        position: static;
+        height: 180px;
+        mask-image: linear-gradient(black 75%, transparent);
+      }
+
+      .game-info {
+        grid-area: 2 / 1;
+        padding: 24px;
+      }
+    }
+  }
+
+  @media (max-width: 740px) {
+    .games-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .featured-game {
+      grid-template-columns: 1fr;
+
+      img {
+        grid-area: 1 / 1;
+        position: static;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 7;
+        mask-image: linear-gradient(black 72%, transparent);
+      }
+
+      .game-info {
+        grid-area: 2 / 1;
+        padding: 20px;
+      }
+    }
+  }
+  @media (max-width: 360px) {
+    .featured-game .game-launch span {
+      padding-inline: 12px;
+    }
+
+    .game-launch {
+      gap: 8px;
+      font-size: 13px;
+    }
+  }
+}

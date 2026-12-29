@@ -36,7 +36,7 @@ Use midnight blue `#0D203D` for navigation, deep space `#070F21` for the backgro
 | Work experience | Deep space with minimal motion |
 | Projects | The Asteroid Belt with a blue-violet nebula and distant rocks |
 | Books | The Rift, a floating castle beneath a blue rift in a violet sky |
-| Games | A livelier asteroid belt |
+| Games | The Neon Frontier, a synthwave sunset beyond violet mountains |
 | Contact | Sunrise over a distant planet |
 
 ### Readability and interaction
@@ -59,6 +59,18 @@ Use midnight blue `#0D203D` for navigation, deep space `#070F21` for the backgro
 Keep a single collection while there is only one book alongside the software. Revisit All, Software, Books and Research filters when the collection grows. Only show populated categories.
 
 After website modernization and the next game development phase, revisit research papers on Elasticsearch nested mappings and query performance. Design research cards around a real benchmark graph, a concise question or finding, topic tags and links to the paper and reproducible benchmark code.
+
+### Games · The Neon Frontier
+
+Keep the three playable routes and the shared Midnight Orbit heading and footer. Load game engines, Unity builds and soundtracks only when someone launches a game. Keep Gladius development-only until release.
+
+1. **Arcade layout.** Frame Games with a striped sunset, a ringed planet, violet mountains and a neon perspective grid. Use Audiowide for game titles. Feature Thrust Away! above Tetris and Froggers, stacking on phones.
+2. **Thrust Away!** Design a cinematic banner with Saturn, distant Moon and Mars, the ship approaching a glowing gate and a sneaky chicken astronaut. Keep the warm arcade lettering from Home and compose a smaller version for phones.
+3. **Arcade cards.** Give Tetris cyan and violet blocks and Froggers an emerald forest. Later explore pink and orange tire trails for Neon Drifter and sparks and embers for Gladius.
+4. **Platform support.** Add device icons and explain the desktop requirement for Froggers before loading Unity on a phone. Keep every action accessible without hover.
+5. **Personal best.** Use the existing local scores for Thrust Away! to show levels completed and elapsed time only when a run exists.
+6. **Motion.** Try thrusters, a pulsing gate, speeding stars, a rotating chicken, falling blocks and a hopping frog. Keep sky effects occasional and lightweight. Respect reduced motion and avoid autoplay audio.
+7. **Chicken Mode.** Start automatically one second after entering /games, once per visit. No secret code required. Send chicken astronauts across the sunset, briefly change the heading to Chicken Arcade and reveal a golden chicken in pixel sunglasses. Restore the normal heading after a few seconds. Keep links usable throughout, respect reduced motion and cancel timers on departure.
 
 ### Books · The Rift
 

@@ -1,85 +1,75 @@
-import "./games.scss";
+import { FaPlay, FaStar } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import PageMeta from "../../components/page-meta/PageMeta";
-import MyParticles from "../../components/particles/MyParticles";
-import froggersImg from "../../assets/my_projects/froggers.png";
+import froggers from "../../assets/my_projects/froggers.png";
 import tetris from "../../assets/games/tetris.webp";
-
 import thrustAway from "../../assets/games/thrust-away.webp";
-const mobileGames = [
+import "./styles/games.scss";
+
+const games = [
   {
     title: "Thrust Away!",
     description: "Defy gravity and race through the gates!",
     image: thrustAway,
     link: "/thrust-away",
+    platforms: "Desktop & mobile",
+    featured: true,
   },
   {
     title: "Tetris",
     description: "Classic falling blocks game. Challenge your reflexes!",
     image: tetris,
     link: "/tetris",
+    platforms: "Desktop & mobile",
   },
-];
-
-const desktopGames = [
   {
     title: "Froggers",
     description: "Become a legendary frog warrior looking for his pond!",
-    image: froggersImg,
+    image: froggers,
     link: "/froggers",
+    platforms: "Desktop only",
   },
 ];
 
-const GameCard = (props: {
-  game: { title: string; description: string; image: string; link: string };
-}) => (
-  <Link to={props.game.link} className="game-card-link">
-    <div className="game-card">
-      <img
-        src={props.game.image}
-        alt={props.game.title}
-        className="game-card-image"
-      />
-      <div className="game-card-info">
-        <h4>{props.game.title}</h4>
-        <p>{props.game.description}</p>
-      </div>
-    </div>
-  </Link>
-);
-
-const Games = () => {
+export default function Games() {
   return (
-    <div className="games-div">
+    <main className="games-page orbit-page">
       <PageMeta
         title="Games"
         description="Play Thrust Away!, Tetris and Froggers — browser games built with React and Unity."
       />
-      <div className="games-header">
-        <h3 className="games-title">Play Games</h3>
-        <hr />
-      </div>
-      <MyParticles />
-      <div className="games-list">
-        <h4 className="games-section-title">Desktop & Mobile</h4>
-        <div className="games-section">
-          {mobileGames.map((game) => (
-            <GameCard game={game} key={game.title} />
+      <div className="games-content">
+        <h1 className="orbit-title">Games</h1>
+        <div className="games-list">
+          {games.map((game) => (
+            <Link
+              key={game.link}
+              to={game.link}
+              className={
+                game.featured ? "game-card featured-game" : "game-card"
+              }
+            >
+              <img src={game.image} alt="" />
+              <div className="game-info">
+                {game.featured && (
+                  <span className="game-feature">
+                    <FaStar aria-hidden="true" /> Featured game
+                  </span>
+                )}
+                <h2>{game.title}</h2>
+                <p>{game.description}</p>
+                <div className="game-launch">
+                  <span>
+                    <FaPlay aria-hidden="true" />
+                    {game.featured ? "Play now" : "Play"}
+                  </span>
+                  {game.platforms}
+                </div>
+              </div>
+            </Link>
           ))}
         </div>
-        {desktopGames.length > 0 && (
-          <>
-            <h4 className="games-section-title">Desktop Only</h4>
-            <div className="games-section">
-              {desktopGames.map((game) => (
-                <GameCard game={game} key={game.title} />
-              ))}
-            </div>
-          </>
-        )}
       </div>
-    </div>
+    </main>
   );
-};
-
-export default Games;
+}

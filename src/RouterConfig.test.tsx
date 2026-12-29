@@ -21,9 +21,6 @@ vi.mock("./pages/contact/Contact", () => ({
 vi.mock("./pages/games/tetris/Tetris", () => ({
   default: () => <div>Tetris Page</div>,
 }));
-vi.mock("./pages/games/Games", () => ({
-  default: () => <div>Games Page</div>,
-}));
 vi.mock("./pages/games/froggers-game/FroggersGame", () => ({
   default: () => <div>Froggers Page</div>,
 }));
@@ -137,7 +134,19 @@ describe("RouterConfig", () => {
 
   it("renders Games on /games", async () => {
     renderRoute("/games");
-    expect(await screen.findByText("Games Page")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Games" })).toBeVisible();
+    expect(screen.getByRole("link", { name: /Thrust Away!/ })).toHaveAttribute(
+      "href",
+      "/thrust-away",
+    );
+    expect(screen.getByRole("link", { name: /Tetris/ })).toHaveAttribute(
+      "href",
+      "/tetris",
+    );
+    expect(
+      screen.getByRole("link", { name: /Froggers.*Desktop only/ }),
+    ).toHaveAttribute("href", "/froggers");
+    expect(screen.getAllByRole("link")).toHaveLength(3);
   });
 
   it("renders Froggers on /froggers", async () => {
