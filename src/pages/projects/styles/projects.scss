@@ -38,30 +38,29 @@
   }
 
   .projects-gallery {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 3rem;
-    max-width: 1220px;
-    margin: 0 auto;
-    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 2vw, 32px);
+    width: min(88%, 1260px);
+    margin-inline: auto;
 
-    .project-card-text {
-      color: $starlight;
+    @media (max-width: 1100px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .project {
-      max-width: 100%;
+    @media (max-width: 720px) {
+      grid-template-columns: 1fr;
     }
   }
 
   .books-banner {
+    grid-column: 1 / -1;
     position: relative;
     display: grid;
     grid-template-columns: 35% 1fr;
     align-items: center;
     gap: 6%;
-    width: min(90%, 820px);
+    width: min(100%, 820px);
     margin: 0 auto;
     overflow: hidden;
     background: rgba($midnight, 0.94);
@@ -127,16 +126,21 @@
       }
     }
 
-    @media (max-width: 620px) {
+    @media (max-width: 1100px) {
+      grid-column: auto;
       grid-template-columns: 1fr;
       gap: 0;
+
+      .books-art {
+        padding: 18px;
+      }
 
       img {
         width: 110px;
       }
 
       .books-preview {
-        padding: 1.2rem;
+        padding: 18px;
       }
     }
   }

@@ -1,3 +1,4 @@
+import type { Technology } from "../technologies/technologyBadges";
 import StarWars from "../../assets/my_projects/star_wars_login.jpg";
 import movietoo from "../../assets/my_projects/movietoo-min.png";
 import api from "../../assets/my_projects/api.jpg";
@@ -13,8 +14,10 @@ export interface ProjectData {
   readonly id: number;
   projectTitle: string;
   projectImage: string;
+  summary: string;
+  accent: string;
   projectDescription: string;
-  projectTechnologies: string[];
+  projectTechnologies: Technology[];
   projectUrl: string;
 }
 
@@ -23,7 +26,7 @@ export interface ProjectData {
 // StarWars
 const starWarsProjectTitle = "Star Wars game";
 
-const starWarsProjectTechnologies = ["Java", "JavaFX"];
+const starWarsProjectTechnologies: Technology[] = ["Java", "JavaFX"];
 
 const starWarsProjectDescription = `This online shooter was developed in Java 8. It 
 was an experiment to check how efficient can be a game written in JavaFX (which is
@@ -37,6 +40,9 @@ const starWarsProjectUrl =
 
 const starWarsProject: ProjectData = {
   id: 0,
+  accent: "#b9a2ff",
+  summary:
+    "A multiplayer space shooter built from scratch with JavaFX, sockets and RMI.",
   projectTitle: starWarsProjectTitle,
   projectImage: StarWars,
   projectDescription: starWarsProjectDescription,
@@ -47,7 +53,7 @@ const starWarsProject: ProjectData = {
 // MovieToo
 const movietooProjectTitle = "MovieToo";
 
-const movietooProjectTechnologies = [
+const movietooProjectTechnologies: Technology[] = [
   "Angular",
   "TypeScript",
   "JWT",
@@ -67,6 +73,9 @@ const movietooProjectUrl = "https://github.com/sudokrystian/SEP6-frontend";
 
 const movietooProject: ProjectData = {
   id: 1,
+  accent: "#ffac80",
+  summary:
+    "Rate films, leave a review and see how a movie’s rating changes over time.",
   projectTitle: movietooProjectTitle,
   projectImage: movietoo,
   projectDescription: movietooProjectDescription,
@@ -77,7 +86,12 @@ const movietooProject: ProjectData = {
 // MoviesAPI
 const moviesAPIProjectTitle = "Movies API server and database";
 
-const moviesAPITechnologies = ["Python", "Django", "JWT", "Azure Cloud"];
+const moviesAPITechnologies: Technology[] = [
+  "Python",
+  "Django",
+  "JWT",
+  "Azure Cloud",
+];
 
 const moviesAPIProjectDescription = `Django python REST service and database responsible 
 for getting information about movies from the external server and saving personal data 
@@ -94,6 +108,9 @@ const moviesAPIProjectUrl = "https://github.com/sudokrystian/SEP6-backend";
 
 const moviesAPIProject: ProjectData = {
   id: 2,
+  accent: "#71d8ff",
+  summary:
+    "A REST API that pairs movie data with private accounts, ratings and reviews.",
   projectTitle: moviesAPIProjectTitle,
   projectImage: api,
   projectDescription: moviesAPIProjectDescription,
@@ -104,7 +121,11 @@ const moviesAPIProject: ProjectData = {
 // This website
 const thisWebsiteProjectTitle = "This website";
 
-const thisWebsiteProjectTechnologies = ["React", "TypeScript", "Google Cloud"];
+const thisWebsiteProjectTechnologies: Technology[] = [
+  "React",
+  "TypeScript",
+  "Google Cloud",
+];
 
 const thisWebsiteProjectDescription = `If you are here you are already checking out one of my 
 personal projects. It is a React typescript application currently deployed on Firebase with the use
@@ -119,6 +140,9 @@ const thisWebsiteProjectUrl = "https://github.com/sudokrystian/my-website";
 
 const thisWebsiteProject: ProjectData = {
   id: 3,
+  accent: "#87c6ff",
+  summary:
+    "My playground for interactive space scenes, browser games and experiments with React.",
   projectTitle: thisWebsiteProjectTitle,
   projectImage: myWebiste,
   projectDescription: thisWebsiteProjectDescription,
@@ -129,7 +153,7 @@ const thisWebsiteProject: ProjectData = {
 // Embedded
 const embeddedProjectTitle = "Embedded solution for sensors";
 
-const embeddedProjectTechnologies = ["C", "FreeRTOS"];
+const embeddedProjectTechnologies: Technology[] = ["C", "FreeRTOS"];
 
 const embeddedProjectDescription = `C software written with use of the FreeRTOS operating system 
 kernel. By connecting the specified sensors to Arduino and using the provided codebase, one can 
@@ -141,6 +165,9 @@ const embeddedProjectUrl =
 
 const embeddedProject: ProjectData = {
   id: 4,
+  accent: "#52dfcf",
+  summary:
+    "An Arduino station that sends live temperature, humidity and CO₂ readings over LoRa.",
   projectTitle: embeddedProjectTitle,
   projectImage: embedded,
   projectDescription: embeddedProjectDescription,
@@ -151,7 +178,7 @@ const embeddedProject: ProjectData = {
 // Data layer
 const dataLayerProjectTitle = "Data Layer for Scrum Management Tool";
 
-const dataLayerProjectTechnologies = ["Java", "Spring", "JPA"];
+const dataLayerProjectTechnologies: Technology[] = ["Java", "Spring", "JPA"];
 
 const dataLayerProjectDescription = `Old (3 years in programming years is old) solution for the data 
 layer implemented with Java Spring and JPA. No doubt Spring is my favorite REST service. Easy to use, 
@@ -165,6 +192,9 @@ const dataLayerProjetUrl =
 
 const dataLayerProject: ProjectData = {
   id: 5,
+  accent: "#abc1ff",
+  summary:
+    "The persistence service behind a distributed Scrum tool, built with Spring and JPA.",
   projectTitle: dataLayerProjectTitle,
   projectImage: jpa,
   projectDescription: dataLayerProjectDescription,
@@ -175,7 +205,11 @@ const dataLayerProject: ProjectData = {
 // Scrum client
 const scrumClientProjectTitle = "Client for Scrum Management Tool";
 
-const scrumClientProjectTechnologies = [".NET", "Razor", "JavaScript"];
+const scrumClientProjectTechnologies: Technology[] = [
+  ".NET",
+  "Razor",
+  "JavaScript",
+];
 
 const scrumClientProjectDescription = `A long time ago in a galaxy far, far away we were using .NET 3 
 and Razor to create interactive websites with Microsoft frameworks. This was one of my first bigger 
@@ -189,6 +223,8 @@ const scrumClientProjectUrl =
 
 const scrumClientProject: ProjectData = {
   id: 6,
+  accent: "#d2a4ff",
+  summary: "A web app where teams can create tasks and assign roles.",
   projectTitle: scrumClientProjectTitle,
   projectImage: scrum,
   projectDescription: scrumClientProjectDescription,
@@ -199,7 +235,7 @@ const scrumClientProject: ProjectData = {
 // Business layer
 const businessLayerProjectTitle = "Business layer for Scrum Management Tool";
 
-const businessLayerProjectTechnologies = ["Java", "Spring"];
+const businessLayerProjectTechnologies: Technology[] = ["Java", "Spring"];
 
 const businessLayerProjectDescription = `Could you create a REST service that will.." YES, THE ANSWER 
 IS SPRING. In all honesty that part of the distributed system is completely artificial in this case, 
@@ -213,6 +249,9 @@ const businessLayerProjectUrl =
 
 const businessLayerProject: ProjectData = {
   id: 7,
+  accent: "#a4e77b",
+  summary:
+    "A Spring service that applies business rules and checks data before it reaches storage.",
   projectTitle: businessLayerProjectTitle,
   projectImage: spring,
   projectDescription: businessLayerProjectDescription,
@@ -223,7 +262,7 @@ const businessLayerProject: ProjectData = {
 // Froggers
 const froggersProjectTitle = "Unity 2D game";
 
-const froggersProjectTechnologies = ["Unity", ".NET"];
+const froggersProjectTechnologies: Technology[] = ["Unity", ".NET"];
 
 const froggersProjectDescription = `Coding is not only my job, but also my hobby. It is difficult to
 come up with more fun part of coding than creating games of course! In my free time I developed a fun
@@ -233,6 +272,9 @@ const froggersProjectUrl = "https://github.com/sudokrystian/Game-2D";
 
 const froggersProject: ProjectData = {
   id: 8,
+  accent: "#ffce70",
+  summary:
+    "A 2D platformer where a little frog faces enemies driven by custom AI.",
   projectTitle: froggersProjectTitle,
   projectImage: froggers,
   projectDescription: froggersProjectDescription,

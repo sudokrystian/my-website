@@ -4,13 +4,16 @@ import ProjectCard from "./ProjectCard";
 import projects from "../../shared/data/projectData";
 
 describe("ProjectCard", () => {
-  it("renders the project title", () => {
+  it("shows the heading and summary without interaction", () => {
     render(
       <MemoryRouter>
         <ProjectCard project={projects[0]} />
       </MemoryRouter>,
     );
-    expect(screen.getByText(projects[0].projectTitle)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: projects[0].projectTitle }),
+    ).toBeVisible();
+    expect(screen.getByText(projects[0].summary)).toBeVisible();
   });
 
   it("renders the project image", () => {
@@ -29,17 +32,17 @@ describe("ProjectCard", () => {
         <ProjectCard project={{ ...projects[0], id: 42 }} />
       </MemoryRouter>,
     );
-    const link = screen.getByRole("link");
+    const link = screen.getByRole("link", { name: projects[0].projectTitle });
     expect(link).toHaveAttribute("href", "/project/42");
   });
 
-  it("renders SkillBox components for project technologies", () => {
+  it("lists each project technology", () => {
     render(
       <MemoryRouter>
         <ProjectCard project={projects[0]} />
       </MemoryRouter>,
     );
-    // Project 0 is "Star Wars game" with technologies ["Java", "JavaFX"]
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
     expect(screen.getByText("Java")).toBeInTheDocument();
     expect(screen.getByText("JavaFX")).toBeInTheDocument();
   });
