@@ -66,6 +66,7 @@ export default function Periapsis() {
         description="Pilot a spacecraft through orbital gates around the Moon, Mars and Jupiter."
       />
       <canvas ref={canvas} aria-label={`Spacecraft orbiting ${course.body}`} />
+      <div className="flight-frame" aria-hidden="true" />
       <header>
         <div>
           <h1>Thrust Away!</h1>
@@ -106,7 +107,11 @@ export default function Periapsis() {
             <span>Coast through gate 1, then steer toward gate 2.</span>
             <span>Avoid {course.body}. A red path means impact.</span>
             <b>
-              <FiPlay /> Press any key or tap to launch
+              <FiPlay />
+              <span className="launch-default">
+                Press any key or tap to launch
+              </span>
+              <span className="launch-touch">Tap to launch</span>
             </b>
           </span>
         </button>

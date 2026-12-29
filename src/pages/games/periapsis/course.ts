@@ -7,6 +7,7 @@ export const firstFlight = {
     { x: -187, y: 0 },
   ],
   hint: "Tap S or briefly thrust toward the moon to bend your path.",
+  touchHint: "Tap Brake to bend your path toward the Moon.",
 };
 export const martianOrbit = {
   name: "Martian Orbit",
@@ -30,7 +31,10 @@ export const poultryInMotion = {
   ],
 };
 export const courses: Course[] = [firstFlight, martianOrbit, poultryInMotion];
-export type Course = typeof martianOrbit & { hint?: string };
+export type Course = typeof martianOrbit & {
+  hint?: string;
+  touchHint?: string;
+};
 export function advance(
   { gates, gateRadius }: Course,
   index: number,

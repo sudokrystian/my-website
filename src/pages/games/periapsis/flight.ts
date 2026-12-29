@@ -46,9 +46,17 @@ export function fly(
   const keys = new Set<string>();
   let pointer: { x: number; y: number } | null = null;
   let canvasPointer: number | null = null;
+  let pendingTap = false;
   const events = new AbortController();
   const opts = { signal: events.signal };
   const touch = bindTouchControls(hud, events.signal, clear);
+  // CSS reserves room for the HUD. Measure only when the flight area changes.
+  const flightFrame = hud.querySelector<HTMLElement>(".flight-frame")!;
+  let bounds = flightFrame.getBoundingClientRect();
+  const observer = new ResizeObserver(() => {
+    bounds = flightFrame.getBoundingClientRect();
+  });
+  observer.observe(flightFrame);
   const pressed = (code: string) => keys.has(code) || touch.has(code);
   const distance = () => Math.hypot(ship.x, ship.y);
   function resize() {
@@ -71,6 +79,7 @@ export function fly(
     keys.clear();
     touch.clear();
     canvasPointer = null;
+    pendingTap = false;
     pointer = null;
   }
   function reset() {
@@ -133,6 +142,7 @@ export function fly(
         return;
       canvas.setPointerCapture(e.pointerId);
       canvasPointer = e.pointerId;
+      pendingTap = e.pointerType === "touch";
       aim(e);
     },
     opts,
@@ -140,7 +150,10 @@ export function fly(
   function releaseAim(e: PointerEvent) {
     if (canvasPointer !== e.pointerId) return;
     canvasPointer = null;
-    if (e.type === "pointercancel") pointer = null;
+    if (e.type !== "pointerup") {
+      pendingTap = false;
+      pointer = null;
+    }
   }
   canvas.addEventListener("pointerup", releaseAim, opts);
   canvas.addEventListener("pointercancel", releaseAim, opts);
@@ -160,13 +173,16 @@ export function fly(
   function draw(now: number) {
     const running = started && !paused && !ship.crashed && index < gates.length;
     const brake = pressed("KeyS");
-    const mouseBurn = canvasPointer !== null && !touch.active();
-    const burning = running && (mouseBurn || pressed("KeyW") || brake);
+    const burning =
+      running && (canvasPointer !== null || pressed("KeyW") || brake);
     const left = pressed("KeyA");
     const right = pressed("KeyD");
     if (running) elapsed += Math.min(0.1, (now - previous) / 1000);
     previous = now;
-    const span = Math.min(width * 0.43, height * (width <= 1100 ? 0.27 : 0.32));
+    const mobile = touch.active();
+    const span = mobile
+      ? Math.max(1, Math.min(bounds.width, bounds.height) / 2)
+      : Math.min(width * 0.43, height * (width <= 1100 ? 0.27 : 0.32));
     // Frame the whole course so changing the active gate never changes zoom.
     scale = Math.min(
       (span * zoom) / courseRadius,
@@ -174,7 +190,8 @@ export function fly(
     );
     const pan = Math.max(0, scale - span / distance());
     const offsetX = -ship.x * pan;
-    const offsetY = -ship.y * pan;
+    const centerY = mobile ? bounds.top + (bounds.height - height) / 2 : 0;
+    const offsetY = centerY - ship.y * pan;
     const halfWidth = (width / 2 + Math.abs(offsetX)) / scale;
     while (running && elapsed >= dt && !ship.crashed && index < gates.length) {
       if (pointer && !left && !right)
@@ -183,10 +200,11 @@ export function fly(
           pointer.x - offsetX - ship.x * scale,
         );
       else angle += (Number(right) - Number(left)) * dt * 3.6;
-      // Even a tap between frames gets one aim update, then keeps that heading.
-      if (canvasPointer === null && touch.active()) pointer = null;
+      // A quick tap between frames still gets one physics step of thrust.
+      if (canvasPointer === null && mobile) pointer = null;
       const dir = brake ? Math.atan2(-ship.vy, -ship.vx) : angle;
-      const thrust = burning ? 95 : 0;
+      const thrust = burning || pendingTap ? 95 : 0;
+      pendingTap = false;
       const before = { x: ship.x, y: ship.y };
       step(ship, thrust * Math.cos(dir), thrust * Math.sin(dir));
       if (ship.crashed) onResult("planet");
@@ -269,12 +287,18 @@ export function fly(
     const progress = index + " / " + gates.length;
     if (mission.textContent !== progress) mission.textContent = progress;
     hint.hidden = !course.hint || index !== 1 || ship.crashed;
+    if (!hint.hidden && course.hint) {
+      const text = mobile ? (course.touchHint ?? course.hint) : course.hint;
+      if (hint.textContent !== text) hint.textContent = text;
+    }
     const state = !started
       ? "Ready"
       : won
         ? "All gates cleared"
         : ship.crashed
-          ? "Impact · R to retry"
+          ? mobile
+            ? "Impact"
+            : "Impact · R to retry"
           : paused
             ? "Paused"
             : burning
@@ -296,6 +320,7 @@ export function fly(
   resize();
   frame = requestAnimationFrame(draw);
   return () => {
+    observer.disconnect();
     clear();
     chicken?.silence();
     events.abort();
