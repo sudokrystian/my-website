@@ -63,10 +63,12 @@
     width: min(100%, 820px);
     margin: 0 auto;
     overflow: hidden;
-    background: rgba($midnight, 0.94);
-    border: 1px solid #81cdff42;
+    background:
+      radial-gradient(ellipse at 12% 100%, #522f9177, transparent 62%),
+      linear-gradient(115deg, #211d49, #101c38 80%);
+    border: 1px solid #b69aff66;
     border-radius: 1rem;
-    box-shadow: 0 10px 32px rgba($primary, 0.13);
+    box-shadow: 0 10px 36px #5723ad30;
 
     .books-art {
       display: grid;
@@ -74,23 +76,37 @@
       align-self: stretch;
       padding: 1.5rem;
       background:
-        linear-gradient(120deg, #10264155, #102641dc),
-        url("../../../assets/books/front_cover_min.jpg") center / cover;
+        radial-gradient(ellipse closest-side, #b785ffb0, #8b50ed55 60%, transparent),
+        url("../../../assets/stars.svg") center;
+      perspective: 850px;
     }
 
     img {
       width: min(100%, 148px);
       border-radius: 2px 6px 6px 2px;
-      box-shadow: 3px 2px #ece4d6, 5px 3px #353448, 8px 12px 20px #0008;
-      transform: rotate(-5deg);
+      box-shadow:
+        3px 2px #ece4d6,
+        5px 3px #353448,
+        8px 12px 20px #080320aa,
+        0 0 42px #ac70ff88;
+      transform: rotateY(-12deg) rotateZ(-4deg);
     }
 
     .books-preview {
       padding: 1.5rem 1.8rem 1.5rem 0;
     }
 
+    #book-label {
+      color: #d3baff;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+    }
+
     h2 {
       color: $starlight;
+      font: 600 clamp(28px, 3vw, 40px) / 1.2 Georgia, serif;
+      letter-spacing: -0.025em;
       margin: 0 0 0.5rem;
     }
 
@@ -100,29 +116,35 @@
       margin: 0 0 1rem;
     }
 
-    span {
+    .book-action {
       display: inline-flex;
       align-items: center;
       gap: 0.65rem;
       font-size: 0.85rem;
       font-weight: 700;
-      color: $orbit-cyan;
+      color: #dbc5ff;
     }
 
     &:hover,
     &:focus-visible {
-      border-color: $accent;
-      box-shadow: 0 12px 36px rgba($primary, 0.22);
+      border-color: #c4a4ff;
+      box-shadow: 0 10px 42px #8643f055;
+    }
+
+    &:focus-visible {
+      outline: 3px solid #d3baff;
+      outline-offset: 4px;
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      &,
+      transition: border-color 280ms ease, box-shadow 280ms ease;
+
       img {
-        transition: 0.25s ease;
+        transition: transform 360ms ease;
       }
 
       &:is(:hover, :focus-visible) img {
-        transform: rotate(0) scale(1.04);
+        transform: translateZ(38px) rotateY(-3deg) rotateZ(-1deg);
       }
     }
 

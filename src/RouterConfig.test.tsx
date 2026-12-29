@@ -77,10 +77,9 @@ describe("RouterConfig", () => {
         await screen.findByRole("heading", { name: "Projects" }),
       ).toBeInTheDocument();
       expect(screen.getByRole("status")).toHaveTextContent("/projects");
-      expect(screen.getByRole("link", { name: "Books" })).toHaveAttribute(
-        "href",
-        "/books",
-      );
+      expect(
+        screen.getByRole("link", { name: "My book Island of Peace" }),
+      ).toHaveAttribute("href", "/books");
       expect(screen.getByAltText("MovieToo").closest("a")).toHaveAttribute(
         "href",
         "/project/1",
@@ -99,7 +98,9 @@ describe("RouterConfig", () => {
     HTMLElement.prototype.scrollIntoView = scroll;
     try {
       renderRoute("/other-projects");
-      const banner = await screen.findByRole("link", { name: "Books" });
+      const banner = await screen.findByRole("link", {
+        name: "My book Island of Peace",
+      });
       expect(screen.getByRole("status")).toHaveTextContent("/projects#books");
       expect(scroll.mock.contexts).toContain(banner);
     } finally {

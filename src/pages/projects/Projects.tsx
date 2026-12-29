@@ -12,19 +12,20 @@ const BooksBanner = () => (
     id="books"
     className="books-banner"
     to="/books"
-    aria-labelledby="books-title"
+    aria-labelledby="book-label books-title"
   >
     <div className="books-art">
-      <img src={cover} alt="Island Of Peace book cover" />
+      <img src={cover} alt="Island of Peace book cover" />
     </div>
     <div className="books-preview">
-      <h2 id="books-title">Books</h2>
+      <span id="book-label">My book</span>
+      <h2 id="books-title">Island of Peace</h2>
       <p>
-        In <em>Island Of Peace</em>, a noble girl and her servant uncover the
-        secrets of a world divided by magic.
+        A noble girl and her servant uncover the secrets of a world divided by
+        magic.
       </p>
-      <span>
-        Explore books <FaArrowRight aria-hidden="true" />
+      <span className="book-action">
+        Discover the book <FaArrowRight aria-hidden="true" />
       </span>
     </div>
   </Link>
@@ -47,7 +48,7 @@ export default function Projects() {
     <main className="projects orbit-page">
       <PageMeta
         title="Projects"
-        description="Explore Krystian’s software projects, from games and web apps to REST APIs and embedded systems, and his fantasy novel Island Of Peace."
+        description="Explore Krystian’s software projects, from games and web apps to REST APIs and embedded systems, and his fantasy novel Island of Peace."
       />
       <h1 className="orbit-title">Projects</h1>
       <div className="projects-gallery">
