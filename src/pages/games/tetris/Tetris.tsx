@@ -221,44 +221,47 @@ const Tetris: React.FC = () => {
         </div>
       </div>
       <div className="tetris-stage">
-        <div className="tetris-board">
-          {displayBoard.map((row, y) =>
-            row.map((cell, x) => (
-              <div
-                key={y * COLS + x}
-                className={cell ? "block" : undefined}
-                style={cell ? { color: COLORS[cell - 1] } : undefined}
-              />
-            )),
-          )}
-          {gameOver && (
-            <div className="tetris-over">
-              <strong role="status">Game over</strong>
-              <button type="button" onClick={restart}>
-                <FiRefreshCw aria-hidden="true" /> Restart
+        <div className="tetris-cabinet">
+          <div className="tetris-board">
+            {displayBoard.map((row, y) =>
+              row.map((cell, x) => (
+                <div
+                  key={y * COLS + x}
+                  className={cell ? "block" : undefined}
+                  style={cell ? { color: COLORS[cell - 1] } : undefined}
+                />
+              )),
+            )}
+            {gameOver && (
+              <div className="tetris-over">
+                <strong role="status">Game over</strong>
+                <button type="button" onClick={restart}>
+                  <FiRefreshCw aria-hidden="true" /> Restart
+                </button>
+              </div>
+            )}
+          </div>
+          <div
+            className="tetris-controls"
+            role="group"
+            aria-label="Game controls"
+          >
+            {controls.map(({ label, key, icon: Icon, shortcut }) => (
+              <button
+                type="button"
+                key={label}
+                aria-label={label}
+                title={label}
+                onClick={() => handleControl(shortcut)}
+                disabled={gameOver}
+              >
+                <Icon aria-hidden="true" />
+                <span>{label}</span>
+                <kbd>{key}</kbd>
               </button>
-            </div>
-          )}
-        </div>
-        <div
-          className="tetris-controls"
-          role="group"
-          aria-label="Game controls"
-        >
-          {controls.map(({ label, key, icon: Icon, shortcut }) => (
-            <button
-              type="button"
-              key={label}
-              aria-label={label}
-              title={label}
-              onClick={() => handleControl(shortcut)}
-              disabled={gameOver}
-            >
-              <Icon aria-hidden="true" />
-              <span>{label}</span>
-              <kbd>{key}</kbd>
-            </button>
-          ))}
+            ))}
+          </div>
+          <div className="coin-door" aria-hidden="true" />
         </div>
       </div>
     </main>

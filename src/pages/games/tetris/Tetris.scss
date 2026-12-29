@@ -3,6 +3,9 @@
 .tetris-page {
   --toolbar: 60px;
   --top: calc(var(--header-height) + var(--toolbar));
+  --available: calc(100svh - var(--top));
+  --screen: min(80vw, 400px, max(140px, (var(--available) - 104px) / 2));
+  --cabinet: min(93vw, max(448px, var(--screen) + 154px));
   --neon: #65eeff;
   min-height: 100svh;
   padding: var(--top) 0 calc(var(--footer-height) + 16px);
@@ -49,14 +52,42 @@
     }
 
     h1 {
-      font-size: 30px;
-      letter-spacing: -0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6%;
+      width: min(var(--cabinet), 88vw - 300px);
+      height: 100%;
       margin: 0;
-      color: var(--neon);
-      text-shadow: 0 0 16px #41f5ff66;
+      border: 5px solid #171733;
+      border-radius: 12px 12px 3px 3px;
+      background:
+        repeating-linear-gradient(#0000 0 2px, #0002 2px 3px),
+        radial-gradient(ellipse at bottom, #972578, transparent 70%),
+        linear-gradient(110deg, #193e72, #261443 50%, #54184d);
+      box-shadow: inset 0 0 0 1px #ffc0ff88, inset 0 0 15px #e142ed55, 0 3px 6px #0009;
+      font: italic 1000 30px / 1 system-ui, sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff3bd;
+      text-shadow: 0 2px #f38952, 0 4px #b61473, 0 0 14px #ff5ec8;
+
+      &::before, &::after {
+        content: "";
+        width: 23%;
+        height: 18px;
+        transform: skew(-25deg);
+        background:
+          repeating-linear-gradient(90deg, transparent 0 9px, #231c46 9px 13px) right / 39px 100% no-repeat,
+          linear-gradient(#63f5ff 22%, transparent 22% 39%, #ad89ff 39% 61%, transparent 61% 78%, #ff71cb 78%);
+        mask-image: linear-gradient(90deg, transparent, black 44%);
+      }
+
+      &::after {
+        transform: skew(-25deg) scaleX(-1);
+      }
     }
   }
-
   .tetris-score {
     justify-self: end;
     display: flex;
@@ -71,17 +102,9 @@
   }
 
   .tetris-stage {
-    --available: calc(100svh - var(--top));
     position: relative;
     isolation: isolate;
     min-height: calc(var(--available) - var(--footer-height) - 16px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 18px 0;
-    gap: 16px;
-
     &::before, &::after {
       content: "";
       position: absolute;
@@ -103,9 +126,41 @@
     }
   }
 
+  .tetris-cabinet {
+    --rail: calc((100% - var(--screen)) / 2);
+    position: relative;
+    margin-inline: auto;
+    width: var(--cabinet);
+    padding-block: 18px 0;
+    border-radius: 0 0 14px 14px;
+    background:
+      linear-gradient(90deg, #050817, #272647 4%, #0c1026 14% 86%, #272647 96%, #050817);
+    box-shadow: inset 0 0 0 2px #626287, 0 15px 44px #000a;
+
+    // Mirrored side rails with speaker grilles, painted stripes and lit trim.
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      height: calc(var(--screen) * 2 + 24px);
+      width: var(--rail);
+      background:
+        repeating-linear-gradient(#030618 0 3px, #444261 3px 4px, transparent 4px 7px) center 9% / 44% 42px no-repeat,
+        linear-gradient(53deg, transparent 25%, #f450b1 25% 28%, transparent 28% 30%, #a377ff 30% 33%, transparent 33% 35%, #44ebff 35% 38%, transparent 38%) center bottom / 84% 100% no-repeat,
+        linear-gradient(90deg, #10152d 3%, #5789af 5%, #9cfcff 7%, #3873aa 9%, transparent 14% 82%, #030612 92%);
+    }
+
+    &::after {
+      left: auto;
+      right: 0;
+      transform: scaleX(-1);
+      filter: hue-rotate(45deg);
+    }
+  }
   .tetris-board {
     position: relative;
-    width: min(80vw, 400px, max(140px, (var(--available) - 104px) / 2));
+    width: var(--screen);
+    margin-inline: auto;
     aspect-ratio: 1 / 2;
     display: grid;
     grid-template: repeat(20, 1fr) / repeat(10, 1fr);
@@ -158,32 +213,89 @@
   }
 
   .tetris-controls {
+    position: relative;
+    z-index: 1;
     display: flex;
-    gap: 8px;
-    font-size: 14px;
+    justify-content: center;
+    gap: 6px;
+    margin: 6px -2% 0;
+    padding: 9px 0 11px;
+    border: 1px solid #77769a;
+    border-radius: 9px 9px 14px 14px;
+    background: linear-gradient(#3d4062, #20223d 78%, #101427);
+    box-shadow: inset 0 -4px #0f1026, 0 6px #080919, 0 7px #684080;
+
+    button {
+      --key: var(--neon);
+      min-width: 48px;
+      min-height: 48px;
+      flex-direction: column-reverse;
+      gap: 0;
+      padding: 0 2px;
+      width: 18%;
+      border: 1px solid var(--key);
+      border-radius: 10px;
+      color: var(--key);
+      background: linear-gradient(#ffffff22, transparent 48%), #101731;
+      box-shadow: 0 3px color-mix(in srgb, var(--key) 40%, black), 0 5px 0 2px #080b1b;
+      font-size: 12px;
+
+      &:nth-last-child(-n + 2) {
+        --key: #ffa1ec;
+      }
+
+      &:enabled:active {
+        transform: translateY(3px);
+        box-shadow: 0 2px 0 2px #080b1b;
+      }
+    }
 
     svg {
       display: none;
-    }
-
-    button {
-      min-width: 48px;
-      min-height: 48px;
-    }
-
-    button:nth-last-child(-n + 2) :is(svg, kbd) {
-      color: #e6a2ff;
+      color: inherit;
     }
 
     kbd {
-      color: var(--neon);
-      font: 600 14px system-ui, sans-serif;
-      background: #060f24;
-      padding: 2px 6px;
-      border: 1px solid #99cfff33;
+      font: 700 16px system-ui, sans-serif;
+      color: $starlight;
+      background: none;
+      padding: 0;
     }
   }
 
+  .coin-door {
+    display: none;
+  }
+
+  @media (min-height: 1280px) and (min-width: 780px) {
+    .coin-door {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      width: 96%;
+      height: clamp(140px, 100svh - 1140px, 360px);
+      margin-inline: auto;
+      padding-top: 40px;
+      border-radius: 0 0 12px 12px;
+      background: linear-gradient(#050818, #171b35 25%, #090e20);
+      box-shadow: inset 0 0 0 4px #34304e, inset 0 -12px #070914;
+
+      &::before, &::after {
+        content: "";
+        width: 44px;
+        height: 72px;
+        border-radius: 6px;
+        border: 5px solid #131528;
+        background:
+          linear-gradient(#230d2a 0 0) center 12px / 18px 4px no-repeat,
+          linear-gradient(#ff9968, #ff3753) center 4px / 28px 21px no-repeat,
+          linear-gradient(#000 0 0) center 38px / 22px 18px no-repeat,
+          #292c40;
+        box-shadow: 0 0 0 2px #030613, 0 1px 0 3px #353750;
+      }
+    }
+  }
   .tetris-over {
     position: absolute;
     inset: 0;
@@ -217,9 +329,25 @@
   @media (max-width: 600px) {
     --toolbar: 50px;
 
+    .tetris-toolbar h1 {
+      width: auto;
+      padding-inline: 8px;
+      font-size: 18px;
+      letter-spacing: 0;
+
+      &::before, &::after {
+        display: none;
+      }
+    }
+
     .tetris-toolbar {
       padding-inline: 12px;
       font-size: 13px;
+
+      a {
+        gap: 4px;
+        font-size: 12px;
+      }
 
       h1, strong {
         font-size: 19px;
@@ -233,15 +361,24 @@
 
   @media (max-height: 520px) and (orientation: landscape) {
     --toolbar: 48px;
+    --screen: max(90px, (var(--available) - 20px) / 2);
+    --cabinet: min(96vw, var(--screen) + 260px);
 
-    .tetris-stage {
-      flex-direction: row;
-      padding-block: 10px;
-      gap: 28px;
+    .tetris-cabinet {
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      padding: 10px 0;
+      --rail: 20px;
+
+      &::before, &::after {
+        height: 100%;
+      }
     }
 
     .tetris-board {
-      width: max(90px, (var(--available) - 20px) / 2);
+      flex: none;
+      margin-inline: 0;
     }
 
     .tetris-over {
@@ -255,7 +392,13 @@
 
     .tetris-controls {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, 48px);
+      margin: 0;
+      padding: 8px;
+
+      button {
+        width: 100%;
+      }
 
       button:last-child {
         grid-column: span 2;
