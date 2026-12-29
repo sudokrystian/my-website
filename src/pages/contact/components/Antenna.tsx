@@ -4,6 +4,7 @@ import landscape1920 from "../assets/last-transmission-1920.webp";
 import landscape2560 from "../assets/last-transmission-2560.webp";
 import landscape3840 from "../assets/last-transmission-3840.webp";
 import "../styles/antenna.scss";
+import "../styles/transmission.scss";
 
 function Landscape() {
   return (
@@ -140,6 +141,13 @@ export default function Antenna() {
             ))}
           </g>
         </svg>
+      </div>
+      <div className="chicken-transmission">
+        <span>Incoming transmission</span>
+        <span className="decoding">Decoding…</span>
+        <span className="chicken-pilot" />
+        <span className="interrupted">Signal lost</span>
+        <span>Origin unknown</span>
       </div>
     </div>
   );
