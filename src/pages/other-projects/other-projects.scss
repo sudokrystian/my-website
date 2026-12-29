@@ -1,0 +1,104 @@
+@use "../../variables" as *;
+
+.other-projects {
+  min-height: calc(100vh - 40px);
+  padding: 50px 0 2rem;
+
+  header {
+    position: relative;
+    background: $bg-white;
+    padding: 35px 9% 1rem;
+    box-shadow: 0 4px 24px $shadow-primary;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 1.25rem;
+  }
+
+  .books-banner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    align-items: center;
+    gap: 6%;
+    width: min(90%, 820px);
+    margin: 2rem auto 0;
+    overflow: hidden;
+    background: $bg-card;
+    border: 1px solid $border-light;
+    border-radius: 1rem;
+    box-shadow: 0 10px 32px rgba($primary, 0.13);
+
+    .books-art {
+      display: grid;
+      place-items: center;
+      align-self: stretch;
+      padding: 1.5rem;
+      background:
+        linear-gradient(120deg, #10264155, #102641dc),
+        url("../../assets/books/front_cover_min.jpg") center / cover;
+    }
+
+    img {
+      width: min(100%, 148px);
+      border-radius: 2px 6px 6px 2px;
+      box-shadow: 3px 2px #ece4d6, 5px 3px #353448, 8px 12px 20px #0008;
+      transform: rotate(-5deg);
+    }
+
+    .books-preview {
+      padding: 1.5rem 1.8rem 1.5rem 0;
+    }
+
+    h2 {
+      margin: 0 0 0.5rem;
+    }
+
+    p {
+      color: $text-body;
+      font-size: 0.95rem;
+      margin: 0 0 1rem;
+    }
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: $primary;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: $accent;
+      box-shadow: 0 12px 36px rgba($primary, 0.22);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &,
+      img {
+        transition: 0.25s ease;
+      }
+
+      &:is(:hover, :focus-visible) img {
+        transform: rotate(0) scale(1.04);
+      }
+    }
+
+    @media (max-width: 620px) {
+      grid-template-columns: 1fr;
+      gap: 0;
+      margin-top: 1.2rem;
+
+      img {
+        width: 110px;
+      }
+
+      .books-preview {
+        padding: 1.2rem;
+      }
+    }
+  }
+}

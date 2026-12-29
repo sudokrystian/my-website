@@ -1,7 +1,7 @@
 import { useState } from "react";
 import CloseMenu from "../../assets/x.svg?react";
 import MenuIcon from "../../assets/menu.svg?react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useMatch } from "react-router-dom";
 import logo from "../../assets/logo/SK_LOGO-02.svg";
 import "./header.scss";
 
@@ -10,12 +10,13 @@ const navLinks = [
   { to: "/about", label: "About" },
   { to: "/experience", label: "Work experience" },
   { to: "/portfolio", label: "Portfolio" },
-  { to: "/books", label: "My book" },
-  { to: "/games", label: "My game" },
+  { to: "/other-projects", label: "Other projects" },
+  { to: "/games", label: "Games" },
   { to: "/contact", label: "Contact" },
 ];
 
 const Header = () => {
+  const viewingBooks = useMatch("/books");
   const [click, setClick] = useState(false);
   const handleClick = () => setClick(!click);
   const closeMobileMenu = () => setClick(false);
@@ -36,7 +37,9 @@ const Header = () => {
                   to={to}
                   end={to === "/"}
                   className={({ isActive }) =>
-                    isActive ? "active-link" : undefined
+                    isActive || (viewingBooks && to === "/other-projects")
+                      ? "active-link"
+                      : undefined
                   }
                 >
                   {label}

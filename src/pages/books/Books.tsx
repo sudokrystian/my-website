@@ -8,7 +8,7 @@ const Books = () => {
   return (
     <div className="books-div">
       <PageMeta
-        title="My Book"
+        title="Books"
         description="Island Of Peace — a fantasy novel by Krystian. Free to download as PDF or EPUB."
       />
       <div id="main-div">

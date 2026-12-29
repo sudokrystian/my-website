@@ -8,6 +8,9 @@ const Experience = lazy(() => import("./pages/experience/Experience"));
 const Portfolio = lazy(() => import("./pages/portfolio/Portfolio"));
 const Contact = lazy(() => import("./pages/contact/Contact"));
 const Books = lazy(() => import("./pages/books/Books"));
+const OtherProjects = lazy(
+  () => import("./pages/other-projects/OtherProjects"),
+);
 const Tetris = lazy(() => import("./pages/games/tetris/Tetris"));
 const Games = lazy(() => import("./pages/games/Games"));
 const FroggersGame = lazy(
@@ -36,6 +39,7 @@ const RouterConfig = () => {
         <Route path="/portfolio" element={<Portfolio />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/books" element={<Books />} />
+        <Route path="/other-projects" element={<OtherProjects />} />
         <Route
           path="/tetris"
           element={

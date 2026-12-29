@@ -2,7 +2,8 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import RouterConfig from "./RouterConfig";
 
-// Mock all page components to isolate routing logic
+vi.mock("./components/particles/MyParticles", () => ({ default: () => null }));
+vi.mock("./components/page-meta/PageMeta", () => ({ default: () => null }));
 vi.mock("./pages/home/Home", () => ({
   default: () => <div>Home Page</div>,
 }));
@@ -68,6 +69,14 @@ describe("RouterConfig", () => {
   it("renders Contact on /contact", async () => {
     renderRoute("/contact");
     expect(await screen.findByText("Contact Page")).toBeInTheDocument();
+  });
+
+  it("links to Books from Other projects", async () => {
+    renderRoute("/other-projects");
+    expect(await screen.findByRole("link", { name: "Books" })).toHaveAttribute(
+      "href",
+      "/books",
+    );
   });
 
   it("renders Books on /books", async () => {

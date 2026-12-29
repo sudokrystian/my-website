@@ -31,8 +31,13 @@ describe("Header", () => {
     expect(screen.getByText("About")).toBeInTheDocument();
     expect(screen.getByText("Work experience")).toBeInTheDocument();
     expect(screen.getByText("Portfolio")).toBeInTheDocument();
-    expect(screen.getByText("My book")).toBeInTheDocument();
-    expect(screen.getByText("My game")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Other projects" }),
+    ).toHaveAttribute("href", "/other-projects");
+    expect(screen.getByRole("link", { name: "Games" })).toHaveAttribute(
+      "href",
+      "/games",
+    );
     expect(screen.getByText("Contact")).toBeInTheDocument();
   });
 
