@@ -20,6 +20,12 @@ Keep the React and Vite site on Firebase. Give visitors two clear paths from the
 
 **Thrust Away!** (internal name Periapsis) starts with First Flight around the Moon and Martian Orbit around Mars. Both use the same flight physics.
 
+**Next game task after the website refresh** — give each planet and the Moon its own gravitational strength. Playtesters liked the current difficulty curve. Preserve it as the baseline.
+
+- [ ] Before tuning, record representative flights, clear times and close calls with chickens for each existing level.
+- [ ] Tune one level at a time. Adjust gate positions and chicken trajectories and timing to suit the new gravity. Check that the predicted path still matches the flight.
+- [ ] Compare against the baseline on keyboard and touch, then playtest with people familiar with the current levels before moving on.
+
 **Campaign idea for review** — six Solar System levels followed by a final boss in open space beyond the Solar System.
 
 See [space Easter eggs and the Golden Record conspiracy](easter-eggs.md) for the story reveal and optional sightings by level.
