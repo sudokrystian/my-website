@@ -100,26 +100,22 @@ export const experienceDetails: ExperienceDetail[] = [
     company: "Stibo Systems",
     logo: stibo,
     date: "08/2022 – now",
-    role: "Full Stack Senior Software Engineer",
+    role: "Senior Full-Stack Software Engineer · System Design",
     sections: [
       {
-        title: "Role & Impact",
+        title: "AI-Assisted Engineering",
         content:
-          "I design and build new features for our industry-leading Master Data Management platform, while also diving into legacy code to keep critical systems running smoothly. Java, React, Elasticsearch, Gradle, and more are my daily toolkit, allowing me to work across both modern and classic technologies.",
+          "I've been working with large language models since 2019. I thought the first versions of ChatGPT were impressive. Seeing what I could do with Claude Mythos and the newer Fable and Opus models blew my mind.\n\nIn 2025, I started noticing a shift in my day-to-day work. Writing code was rarely the bottleneck anymore. I was spending more time on architecture, design, and testing. An agent can write a search query in seconds. How well will it perform when a customer has millions of records?\n\nI set up my projects so my teammates can use either Codex or Claude Code. The tricky part is keeping project instructions, reusable skills, and rules useful across thousands of components. What belongs in a CLAUDE.md file? Who will maintain it? What should be obvious from reading the code?\n\n2026 was hectic. Thanks to my awesome teammates, we managed to modernize our software and automate a lot of our day-to-day work.",
       },
       {
-        title: "My Work at Stibo",
+        title: "Cybersecurity — Putting on My White Hat",
         content:
-          "I mentor junior developers, shape solution architectures, and bridge communication between backend, DevOps, and deployment teams. The work is complex and rewarding—we handle massive datasets and push performance to the limit, ensuring our data solutions deliver speed and reliability at scale.\n\nWith deep dives into JVM internals, memory optimization, and the challenges of supporting AI-driven data quality, Stibo Systems is a place where learning never stops and every project sharpens your technical edge.",
+          "By the end of 2026, I was spending most of my time securing the components I own. Before I could put on my white hat, I had a security problem of my own. The original ARTEX repository had been taken down, and I couldn't tell which of the unofficial forks I could trust.\n\nSo I ran ARTEX in an isolated sandbox against a test instance of our application. I also experimented with tools like Hermes to see what I'd missed. I wanted to find and fix vulnerabilities before anyone could exploit them.\n\nSome problems are a lot easier to prevent on a whiteboard than to fix in a running system. That's why I like to ask “What could go wrong here?” while we're still sketching out the design.",
       },
       {
-        title: "Key Responsibilities",
-        content: "",
-        bullets: [
-          "Bridging backend, DevOps, and deployment teams",
-          "Handling massive datasets, JVM internals, memory optimization, and supporting AI-driven data quality",
-          "Mentoring junior developers and shaping solution architectures",
-        ],
+        title: "Engineering Foundations",
+        content:
+          "I work with Java, Elasticsearch, Gradle, and React to build new features for our master data management platform. I also spend plenty of time digging through legacy code to keep critical systems running.\n\nSearch performance is where I really get to geek out. Working with massive datasets has taken me deep into JVM internals and memory management, and I've also worked on the challenges of supporting AI-driven data quality features.\n\nI also mentor junior developers, design solutions, and get the backend, DevOps, and deployment teams on the same page.",
       },
     ],
     technologies: [

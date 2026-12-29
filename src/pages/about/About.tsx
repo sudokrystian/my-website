@@ -65,8 +65,8 @@ const About = () => {
           </p>
           <p>
             Tell me what you need and I'll be back tomorrow with a proof of
-            concept. Right after spending most of the day figuring out how to make
-            the algorithm scale from a thousand records to a million...{" "}
+            concept. Right after spending most of the day figuring out how to
+            make the algorithm scale from a thousand records to a million...{" "}
             <span aria-hidden="true">🤖</span>
           </p>
         </div>
