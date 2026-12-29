@@ -2,7 +2,7 @@ import "./home.scss";
 import Asteroids from "./Asteroids";
 import PageMeta from "../../components/page-meta/PageMeta";
 import cv from "../../assets/documents/CV.pdf";
-import ghibli from "../../assets/my_pictures/new/ghibli.webp";
+import portrait from "../../assets/my_pictures/new/midnight-orbit.webp";
 import { Link } from "react-router-dom";
 import { FaCloudDownloadAlt, FaPlay } from "react-icons/fa";
 
@@ -22,7 +22,11 @@ const Home = () => {
         <span />
       </div>
       <div className="welcome-row">
-        <img src={ghibli} alt="Krystian meditating" className="welcome-img" />
+        <img
+          src={portrait}
+          alt="Krystian coding with a floating robot companion"
+          className="welcome-img"
+        />
         <div className="welcome-text">
           <h1>
             Hi, I'm Krystian <span>— software engineer.</span>

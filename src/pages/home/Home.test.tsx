@@ -72,6 +72,8 @@ describe("Home", () => {
         <Home />
       </MemoryRouter>,
     );
-    expect(screen.getByAltText("Krystian meditating")).toBeInTheDocument();
+    expect(
+      screen.getByAltText("Krystian coding with a floating robot companion"),
+    ).toBeInTheDocument();
   });
 });
