@@ -1,59 +1,39 @@
-import phone from "../../assets/my_pictures/new/phone.webp";
+import { FiArrowUpRight } from "react-icons/fi";
 import PageMeta from "../../components/page-meta/PageMeta";
-import "./contact.scss";
+import PhoneTerminal from "./components/PhoneTerminal";
+import "./styles/contact.scss";
 
-const Contact = () => {
+const channels = [
+  {
+    name: "LinkedIn",
+    url: "https://www.linkedin.com/in/krystian-gołuch-6996aa128",
+  },
+  { name: "WhatsApp", url: "https://wa.me/4591980198" },
+  { name: "Messenger", url: "https://m.me/sudokrystian" },
+];
+
+export default function Contact() {
   return (
-    <div className="contact-div">
+    <main className="contact-page orbit-page">
       <PageMeta
         title="Contact"
         description="Get in touch with Krystian via LinkedIn, WhatsApp, or Messenger."
       />
-      <h3 className="contact-title">Contact me</h3>
-      <hr />
-      <p>
-        You are always welcome to contact me if you have any questions. You can
-        reach out to me on:
+      <div className="contact-content">
+        <h1 className="orbit-title">Contact me</h1>
+        <p>Have a question, an interesting project or just want to say hi?</p>
         <ul>
-          <li>
-            <a
-              href="https://www.linkedin.com/in/krystian-gołuch-6996aa128"
-              className="contact-linkedin bold-600"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {" "}
-              LinkedIn
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://wa.me/4591980198"
-              className="contact-whatsapp bold-600"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {" "}
-              WhatsApp
-            </a>{" "}
-          </li>
-          <li>
-            <a
-              href="https://m.me/sudokrystian"
-              className="contact-messenger bold-600"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {" "}
-              Messenger{" "}
-            </a>
-          </li>
+          {channels.map(({ name, url }) => (
+            <li key={name}>
+              <a href={url} target="_blank" rel="noreferrer">
+                {name} <FiArrowUpRight aria-hidden="true" />
+              </a>
+            </li>
+          ))}
         </ul>
-        I will get back to you as soon as possible.
-      </p>
-      <img src={phone} alt="Call Me" />
-    </div>
+        <p>I’ll get back to you as soon as I can.</p>
+        <PhoneTerminal />
+      </div>
+    </main>
   );
-};
-
-export default Contact;
+}

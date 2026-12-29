@@ -37,7 +37,7 @@ Use midnight blue `#0D203D` for navigation, deep space `#070F21` for the backgro
 | Projects | The Asteroid Belt with a blue-violet nebula and distant rocks |
 | Books | The Rift, a floating castle beneath a blue rift in a violet sky |
 | Games | The Neon Frontier, a synthwave sunset beyond violet mountains |
-| Contact | Sunrise over a distant planet |
+| Contact | The Last Transmission, a deep-space radio telescope at sunrise |
 
 ### Readability and interaction
 
@@ -71,6 +71,15 @@ Keep the three playable routes and the shared Midnight Orbit heading and footer.
 5. **Personal best.** Use the existing local scores for Thrust Away! to show levels completed and elapsed time only when a run exists.
 6. **Motion.** Try thrusters, a pulsing gate, speeding stars, a rotating chicken, falling blocks and a hopping frog. Keep sky effects occasional and lightweight. Respect reduced motion and avoid autoplay audio.
 7. **Chicken Mode.** While hovering over Thrust Away!, send chicken astronauts across the sunset, change the heading to Chicken Arcade and reveal a golden chicken in pixel sunglasses. Fade back to Games on pointer exit. On devices without hover, play once per visit after 1.2 seconds with at least 60% of the sunset visible. Fade back after five seconds and allow unlimited replays by tapping Games. Keep links usable throughout and respect reduced motion.
+
+### Contact · The Last Transmission
+
+1. **Landscape and typography.** Frame a radio telescope inspired by NASA's Deep Space Network against a blue planet, a mountain sunrise and a quiet starfield. Keep the shared heading alignment and footer. On phones, place the landscape above the contact links.
+2. **Communication channels.** Give LinkedIn, WhatsApp and Messenger glass panels, recognizable icons and subtle brand accents. Share common URLs with the footer while keeping Facebook and Messenger distinct.
+3. **Antenna.** Turn the dish toward a different part of the sky on hover or keyboard focus. Emit soft blue waves for LinkedIn, green for WhatsApp and violet-pink for Messenger. Add occasional red beacon lights. On touchscreens, let the antenna scan automatically and keep each link a single tap away.
+4. **Transmissions.** Track a passing Voyager and let the Golden Record flash in reply. Occasionally show a small hologram decoding an incoming transmission from an unknown origin. Reveal a pixelated chicken astronaut in golden sunglasses before the signal cuts out.
+
+Keep the links usable throughout. Respect reduced motion, pause background activity in hidden tabs and avoid autoplay audio.
 
 ### Books · The Rift
 
