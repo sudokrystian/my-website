@@ -1,6 +1,5 @@
 @use "../../variables" as *;
 
-$padding-about: 15px;
 $padding-sides: 100px;
 $padding-sides-mobile: 20px;
 
@@ -9,12 +8,100 @@ $padding-sides-mobile: 20px;
 }
 
 .about-div {
-  text-align: justify;
-  text-justify: inter-word;
-  padding: 70px 0;
+  isolation: isolate;
+  padding: 74px 0 70px;
+  background:
+    radial-gradient(ellipse 42% 430px at 78% 370px, #10356888, transparent),
+    url("./stars.svg") center top,
+    #070f21;
+  font: 400 clamp(16px, 1.4vw, 18px) / 1.7 system-ui, sans-serif;
+  color: #c0d0e7;
+
+  h1,
+  h2 {
+    color: $starlight;
+    letter-spacing: -0.035em;
+  }
+
+  > [id] {
+    scroll-margin-top: 96px;
+  }
+
+  .about-intro {
+    width: min(88%, 1260px);
+    margin-inline: auto;
+    padding-block: 1em 2.5em;
+  }
+
+  @media (min-width: 1000px) {
+    .about-intro.about-section-gap {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 6%;
+
+      .about-me-block {
+        margin-top: 0;
+      }
+    }
+  }
+
+  .about-orbit {
+    position: relative;
+    padding-block: clamp(42px, 5vw, 86px);
+
+    &::before {
+      content: "";
+      position: absolute;
+      width: 43%;
+      aspect-ratio: 1;
+      top: 48%;
+      right: -2%;
+      translate: 0 -50%;
+      background: url("./earth.webp") center / contain no-repeat;
+      mix-blend-mode: lighten;
+      mask-image: radial-gradient(closest-side, black 90%, transparent);
+      opacity: 0.88;
+      pointer-events: none;
+    }
+
+    .about-me-block {
+      width: 56%;
+    }
+  }
 
   .about-title {
-    text-align: center;
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 750;
+    line-height: 1.1;
+    margin-bottom: 0.72em;
+    letter-spacing: -0.05em;
+  }
+
+  @media (max-width: 960px) {
+    padding-top: 60px;
+  }
+
+  @media (max-width: 900px) {
+    .about-orbit {
+      padding-top: 26px;
+
+      &::before {
+        width: min(37vw, 190px);
+        top: 26px;
+        translate: none;
+      }
+
+      .about-title {
+        display: flex;
+        align-items: center;
+        min-height: min(37vw, 190px);
+        margin-bottom: 0.25em;
+      }
+
+      .about-me-block {
+        width: 100%;
+      }
+    }
   }
 
   li {
@@ -28,8 +115,7 @@ $padding-sides-mobile: 20px;
       color: $primary;
       position: absolute;
       left: 0;
-      top: 50%;
-      transform: translateY(-50%);
+      top: 0.21em;
       font-size: 1.17em;
       font-weight: 700;
       line-height: 1;
@@ -42,44 +128,47 @@ $padding-sides-mobile: 20px;
   }
 
   .about-me-block {
-    margin-bottom: 2.2em;
-    h4 {
-      font-size: 1.18em;
-      font-weight: 600;
-      color: $primary;
-      margin-bottom: 0.5em;
-      letter-spacing: -0.01em;
+    max-width: 68ch;
+
+    & + .about-me-block {
+      margin-top: 1.8em;
     }
-    p,
-    ul {
-      color: $text-dark;
+
+    h2 {
+      font-size: 1.35em;
+      font-weight: 650;
       margin-bottom: 0.5em;
-      line-height: 1.62;
-      max-width: 48em;
+    }
+
+    p,
+    li {
+      color: inherit;
+      text-wrap: pretty;
+    }
+
+    li::before {
+      color: $orbit-cyan;
+    }
+
+    p,
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    b {
+      color: $starlight;
     }
   }
 
   .about-highlight {
-    background: $bg-highlight;
-    border-radius: 0.6em;
-    padding: 0 0.3em;
     font-weight: 600;
-    color: $primary;
+    color: #81cdff;
   }
 
   .about-list {
     list-style: none;
     padding: 0;
     margin: 0;
-  }
-
-  #introduction-div {
-    @media (max-width: 648px) {
-      padding: $padding-about $padding-sides-mobile;
-    }
-    @media (min-width: 649px) {
-      padding: $padding-about $padding-sides;
-    }
   }
 
   #experience-div {
@@ -112,7 +201,7 @@ $padding-sides-mobile: 20px;
       gap: 1.5rem;
       margin-bottom: 0.6rem;
 
-      h5 {
+      h3 {
         font-size: 1.3rem;
         font-weight: 700;
         margin: 0;

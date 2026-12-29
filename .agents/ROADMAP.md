@@ -46,7 +46,26 @@ Use midnight blue `#0D203D` for navigation, deep space `#070F21` for the backgro
 - Respect reduced motion, limit mobile rendering costs and pause background work in hidden tabs.
 - Foreshadow the [game sightings](easter-eggs.md) on the homepage. Try Voyager with a glint of its Golden Record, a distant blue Earth or a rare chicken astronaut. Keep the invasion reveal for the game.
 
+### About · Low Earth Orbit
+
+Keep the current words, section order, photographs and captions during the visual work. Review each step separately.
+
+1. **Atmosphere and typography.** Frame the introduction with a sunlit Earth, faint city lights and sparse static stars. Keep the sky dark behind left-aligned text, with pale blue emphasis that wraps naturally. Check the first screen on iPhone SE and wide desktops.
+2. **Photo gallery.** Replace Banner with AboutGallery using React and native CSS scroll snap. Keep all five uncropped photos, their order and the manual controls. Pair each photo with its caption and descriptive alt text. Add swipe, keyboard navigation, pagination, visible focus and reduced motion. Reserve space to avoid layout shifts. Request only the first image initially. After it loads and decodes, fetch neighbors one at a time as needed, prioritizing explicit navigation. Handle a failed first image without blocking navigation. Verify request order and first-photo timing with an empty cache and a throttled connection.
+3. **Professional sections.** Refine section links, experience, skills and education together. Use navy surfaces and consistent spacing. Keep company logos legible and technology colors recognizable.
+4. **Personal touches.** Polish hobbies for touch and keyboard use. Review the whole page on small screens. Consider a rare satellite pass near Earth only if it leaves the text undisturbed.
+
 ## 4. Show engineering judgment
+
+### Engineering foundations and AI-assisted engineering
+
+This is a priority for the later copy review. Use both pages, with different levels of detail.
+
+- **About** should connect the foundations built before widespread AI adoption (backend design, search performance, deployment and mentoring) to how Krystian works today. Explain where he delegates work and where he applies engineering judgment, review and testing.
+- **Work experience** should show specific examples in the relevant roles. Cover Claude and Codex, agent orchestration, MCP integrations, reusable skills and project rules through decisions and outcomes. Confirm the role and contribution before attributing any tool to a job.
+- Consider a security case study on working with Artex as a white hat, from authorized findings through remediation and verification. Confirm the name, scope, outcomes and what can be shared before publishing. Omit sensitive details.
+
+### Other copy and portfolio work
 
 - [ ] Introduce Krystian as a Senior Software Engineer. Feature one engineering story and a Play action. Keep CV and contact accessible. Review CV, dates and titles together.
 - [ ] Start with a real Elasticsearch or JVM performance decision from the Stibo experience. Describe the constraint, alternatives, personal contribution, validation and outcome. Use only confirmed, publishable details. Add a second story about architecture or mentoring.

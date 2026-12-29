@@ -17,16 +17,15 @@ const About = () => {
   const hobbiesSectionId = "hobbies-div";
 
   return (
-    <div className="about-div">
+    <main className="about-div">
       <PageMeta
         title="About"
         description="Backend-focused software engineer — experience at CERN and Stibo Systems, skills in Java, Elasticsearch, Gradle, and React."
       />
-      <div id="introduction-div">
-        <h3 className="about-title">About me</h3>
-        <hr />
+      <div className="about-intro about-orbit">
+        <h1 className="about-title">About me</h1>
         <div className="about-me-block">
-          <h4>Who I am</h4>
+          <h2>Who I am</h2>
           <p>
             Hi, I'm <span className="about-highlight">Krystian</span> — a
             backend-focused software engineer who loves making things{" "}
@@ -40,7 +39,7 @@ const About = () => {
         </div>
 
         <div className="about-me-block">
-          <h4>What I Do</h4>
+          <h2>What I Do</h2>
           <ul className="about-list">
             <li>
               <span className="about-highlight">Search performance</span>{" "}
@@ -66,9 +65,9 @@ const About = () => {
         </div>
       </div>
       <Banner />
-      <div id="introduction-div" className="about-section-gap">
+      <div className="about-intro about-section-gap">
         <div className="about-me-block">
-          <h4>What Makes Me Different</h4>
+          <h2>What Makes Me Different</h2>
           <ul className="about-list">
             <li>
               Worked at <span className="about-highlight">CERN</span> 🧑‍🔬 on
@@ -85,7 +84,7 @@ const About = () => {
         </div>
 
         <div className="about-me-block">
-          <h4>Beyond Code</h4>
+          <h2>Beyond Code</h2>
           <ul className="about-list">
             <li>Beer and whiskey tasting with colleagues 🍻🥃</li>
             <li>Geeking out about AI, quantum computing, and new tech 🤖⚛️</li>
@@ -105,7 +104,7 @@ const About = () => {
       />
 
       <div id="experience-div" className="about-section-gap">
-        <h3>Experience</h3>
+        <h2>Experience</h2>
         <hr />
         <div className="experience-block">
           {experienceSummaries.map((job) => (
@@ -113,7 +112,7 @@ const About = () => {
               <div className="experience-card-header">
                 <img src={job.logo} alt={job.company} className="company-img" />
                 <div>
-                  <h5>{job.company}</h5>
+                  <h3>{job.company}</h3>
                   <span className="job-date">{job.date}</span>
                   <div className="job-role">{job.role}</div>
                 </div>
@@ -129,7 +128,7 @@ const About = () => {
       </div>
 
       <div id="skills-div" className="about-section-gap">
-        <h3>Skills</h3>
+        <h2>Skills</h2>
         <hr />
         <div className="skillboxes-div">
           <div className="skills-grid">
@@ -141,7 +140,7 @@ const About = () => {
       </div>
 
       <div id="education-div" className="about-section-gap">
-        <h3>Education</h3>
+        <h2>Education</h2>
         <hr />
         <div className="education-block">
           {educationData.map((edu) => (
@@ -169,11 +168,11 @@ const About = () => {
       </div>
 
       <div id="hobbies-div">
-        <h3>Hobbies</h3>
+        <h2>Hobbies</h2>
         <hr />
         <HobbiesSection />
       </div>
-    </div>
+    </main>
   );
 };
 
