@@ -1,5 +1,12 @@
 import "./styles/home.scss";
 import Asteroids from "./components/Asteroids";
+import ResponsiveBackground from "../../shared/components/ResponsiveBackground/ResponsiveBackground";
+import nebulaPortrait from "./assets/nebula-portrait.webp";
+import nebula1280 from "./assets/nebula-1280.webp";
+import nebula1920 from "./assets/nebula-1920.webp";
+import nebula2560 from "./assets/nebula-2560.webp";
+import nebula3840 from "./assets/nebula-3840.webp";
+import nebula5120 from "./assets/nebula-5120.webp";
 import PageMeta from "../../components/page-meta/PageMeta";
 import cv from "../../assets/documents/CV.pdf";
 import portrait from "../../assets/my_pictures/new/midnight-orbit.webp";
@@ -13,6 +20,22 @@ const Home = () => {
         title="Home"
         description="Krystian's portfolio — software engineer specializing in Java, Elasticsearch, React, and system design."
       />
+      <ResponsiveBackground
+        className="home-nebula"
+        src={nebula1920}
+        variants={{
+          1280: nebula1280,
+          1920: nebula1920,
+          2560: nebula2560,
+          3840: nebula3840,
+          5120: nebula5120,
+        }}
+      >
+        <source
+          media="(orientation: portrait), (max-width: 760px)"
+          srcSet={nebulaPortrait}
+        />
+      </ResponsiveBackground>
       <div className="starlight" aria-hidden="true">
         <span />
         <span />
