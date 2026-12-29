@@ -61,7 +61,7 @@ describe("Home", () => {
     );
     const heading = screen.getByRole("heading", { level: 1 });
     expect(heading).toHaveTextContent("Krystian");
-    expect(heading).toHaveTextContent("software engineer");
+    expect(heading).toHaveTextContent("senior software engineer");
   });
 
   it("links the featured game to Thrust Away!", () => {

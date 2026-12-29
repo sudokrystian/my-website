@@ -18,7 +18,7 @@ const Home = () => {
     <main className="home-root orbit-page">
       <PageMeta
         title="Home"
-        description="Krystian's portfolio — software engineer specializing in Java, Elasticsearch, React, and system design."
+        description="Krystian's portfolio — senior software engineer working on scalable systems, search performance, cybersecurity, and AI-assisted engineering."
       />
       <ResponsiveBackground
         className="home-nebula"
@@ -52,11 +52,14 @@ const Home = () => {
         />
         <div className="welcome-text">
           <h1>
-            Hi, I'm Krystian <span>— software engineer.</span>
+            Hi, I'm Krystian <span>— senior software engineer.</span>
           </h1>
           <p>
-            Building everything from backend beasts to algorithm speedruns,
-            interactive web, quirky games, and mind-bending AI.
+            I build <strong>scalable systems</strong>, squeeze{" "}
+            <strong>performance</strong> out of algorithms, poke holes in my own
+            software, and orchestrate <strong>AI agents</strong> to help me do
+            it all.
+            <em>Occasionally, I send chickens into space.</em>
           </p>
           <div className="home-buttons">
             <Link to="/thrust-away" className="thrust-away-button">
