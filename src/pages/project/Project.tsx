@@ -1,8 +1,8 @@
 import { useNavigate, useParams } from "react-router-dom";
-import projects from "../../constants/projectData";
+import projects from "../../shared/data/projectData";
 import SkillBox from "../../components/skill-box/SkillBox";
 import git from "../../assets/my_projects/git.png";
-import { techIcons } from "../../constants/techIcons";
+import { techIcons } from "../../shared/technologies/techIcons";
 import { FaQuestion } from "react-icons/fa";
 import "./project.scss";
 

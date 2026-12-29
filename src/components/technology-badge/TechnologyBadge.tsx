@@ -1,7 +1,7 @@
 import {
   getTechnologyBadge,
   type Technology,
-} from "../../constants/technologyBadges";
+} from "../../shared/technologies/technologyBadges";
 import "./technology-badge.scss";
 
 type TechnologyBadgeProps = {

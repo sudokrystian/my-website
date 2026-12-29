@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import projects from "../../constants/projectData";
-import { techIcons } from "../../constants/techIcons";
+import projects from "../../shared/data/projectData";
+import { techIcons } from "../../shared/technologies/techIcons";
 import { FaQuestion } from "react-icons/fa";
 import SkillBox from "../skill-box/SkillBox";
 import "./project-card.scss";

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import ProjectCard from "./ProjectCard";
-import projects from "../../constants/projectData";
+import projects from "../../shared/data/projectData";
 
 describe("ProjectCard", () => {
   it("renders the project title", () => {

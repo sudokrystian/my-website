@@ -7,7 +7,7 @@ import HobbiesSection from "./components/HobbiesSection";
 import {
   experienceSummaries,
   educationData,
-} from "../../constants/experienceData";
+} from "../../shared/data/experienceData";
 
 type EntryProps = {
   logo: string;

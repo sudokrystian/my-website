@@ -1,7 +1,7 @@
 import { SiApachemaven, SiSubversion } from "react-icons/si";
-import gwt from "../assets/experience/technologies/gwt.png";
-import swing from "../assets/experience/technologies/swing.png";
-import osgi from "../assets/experience/technologies/osgi.png";
+import gwt from "../../assets/experience/technologies/gwt.png";
+import swing from "../../assets/experience/technologies/swing.png";
+import osgi from "../../assets/experience/technologies/osgi.png";
 import { techIcons } from "./techIcons";
 
 const iconColors = {

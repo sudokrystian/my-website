@@ -1,11 +1,11 @@
-import stibo from "../assets/experience/stibo.png";
-import stiboAbout from "../assets/about/stibo.png";
-import via from "../assets/experience/via.png";
-import cern from "../assets/experience/cern.png";
-import holme from "../assets/experience/holmegroup.png";
-import maskinmesterskole from "../assets/about/maskinmesterskole.png";
+import stibo from "../../assets/experience/stibo.png";
+import stiboAbout from "../../assets/about/stibo.png";
+import via from "../../assets/experience/via.png";
+import cern from "../../assets/experience/cern.png";
+import holme from "../../assets/experience/holmegroup.png";
+import maskinmesterskole from "../../assets/about/maskinmesterskole.png";
 
-import type { Technology } from "./technologyBadges";
+import type { Technology } from "../technologies/technologyBadges";
 
 export interface ExperienceSummary {
   company: string;

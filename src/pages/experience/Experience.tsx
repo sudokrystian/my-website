@@ -4,7 +4,7 @@ import ExperienceCard from "./components/ExperienceCard";
 import ExperienceNavigation from "./components/ExperienceNavigation";
 import { FiArrowUp } from "react-icons/fi";
 import PageMeta from "../../components/page-meta/PageMeta";
-import { experienceDetails } from "../../constants/experienceData";
+import { experienceDetails } from "../../shared/data/experienceData";
 
 const Experience = () => {
   // On direct visits the browser may look for the fragment before this lazy route mounts.

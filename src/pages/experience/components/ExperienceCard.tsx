@@ -1,6 +1,6 @@
 import { useId } from "react";
 import TechnologyBadge from "../../../components/technology-badge/TechnologyBadge";
-import type { ExperienceDetail } from "../../../constants/experienceData";
+import type { ExperienceDetail } from "../../../shared/data/experienceData";
 import "../styles/experience-card.scss";
 
 export default function ExperienceCard({ job }: { job: ExperienceDetail }) {

@@ -1,7 +1,7 @@
 import "./portfolio.scss";
 import PageMeta from "../../components/page-meta/PageMeta";
 import ProjectCard from "../../components/project-card/ProjectCard";
-import projects from "../../constants/projectData";
+import projects from "../../shared/data/projectData";
 import MyParticles from "../../components/particles/MyParticles";
 
 const Portfolio = () => {

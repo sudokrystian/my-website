@@ -1,6 +1,6 @@
 import TechnologyBadge from "../../../components/technology-badge/TechnologyBadge";
-import type { Skill } from "../../../constants/technologyBadges";
-import { techIcons } from "../../../constants/techIcons";
+import type { Skill } from "../../../shared/technologies/technologyBadges";
+import { techIcons } from "../../../shared/technologies/techIcons";
 
 const groups: Record<string, Skill[]> = {
   Languages: [

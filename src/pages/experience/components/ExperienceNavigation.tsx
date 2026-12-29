@@ -1,5 +1,5 @@
 import { FiArrowDown } from "react-icons/fi";
-import { experienceDetails } from "../../../constants/experienceData";
+import { experienceDetails } from "../../../shared/data/experienceData";
 import "../styles/experience-navigation.scss";
 
 export default function ExperienceNavigation() {

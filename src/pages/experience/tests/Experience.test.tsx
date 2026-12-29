@@ -1,5 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
-import { experienceDetails } from "../../../constants/experienceData";
+import { experienceDetails } from "../../../shared/data/experienceData";
 import Experience from "../Experience";
 
 it("links each company to its own timeline entry and back to the shortcuts", () => {

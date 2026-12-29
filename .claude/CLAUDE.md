@@ -30,7 +30,7 @@ All of `lint`, `test:run`, and `build` must pass before deploying. The CI pipeli
 - **Component files**: PascalCase (`Home.tsx`, `SkillBox.tsx`)
 - **SCSS files**: lowercase/kebab-case matching the page or component (`home.scss`, `skill-box.scss`)
 - **Page layout**: Keep the route entry at the page root. As a page grows, group its local files in `components/`, `assets/`, `styles/` and `tests/` as needed. Give substantial page-specific logic its own descriptive folder.
-- **Data constants**: Separate from UI components in `src/constants/`. Experience/education data is shared between About and Experience pages via `experienceData.ts`.
+- **Shared modules**: Keep portfolio and career data in `src/shared/data/` and technology icons and badge definitions in `src/shared/technologies/`. Reusable React components live in `src/components/`.
 - **No `<br />` for layout**: Use CSS margins/padding. Multi-paragraph text uses `\n\n` split into separate `<p>` tags.
 - **No buttons inside links**: Style `<Link>` or `<a>` directly with button classes.
 - **Accessibility**: Interactive elements must be `<button>` or `<a>`, not `<div onClick>`. All icon-only links need `aria-label`. Images need descriptive `alt` text.
@@ -51,10 +51,13 @@ src/
   App.tsx               # Header + RouterConfig + Footer
   RouterConfig.tsx      # Lazy-loaded routes with Suspense
   main.scss             # Global styles and variables
-  constants/
-    techIcons.ts        # 39 technology icons with colors
-    projectData.ts      # Portfolio project data
-    experienceData.ts   # Shared experience/education data
+  shared/
+    data/
+      experienceData.ts   # Work experience and education
+      projectData.ts      # Portfolio project data
+    technologies/
+      techIcons.ts        # Technology icons and labels
+      technologyBadges.ts # Badge colors and image fallbacks
   components/
     header/             # Fixed navbar with mobile hamburger menu
     footer/             # Social media links
