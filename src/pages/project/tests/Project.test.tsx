@@ -9,6 +9,9 @@ vi.mock("../../../shared/data/projectData", async (importOriginal) => {
   return { default: [...projects].reverse() };
 });
 
+beforeEach(() => vi.stubGlobal("scrollTo", vi.fn()));
+afterEach(() => vi.unstubAllGlobals());
+
 function renderProject(id: string) {
   render(
     <MemoryRouter initialEntries={["/project/" + id]}>
@@ -19,18 +22,44 @@ function renderProject(id: string) {
   );
 }
 
+it("links directly to the gallery and shows the project stack and repository", () => {
+  renderProject("1");
+  expect(
+    screen.getByRole("link", { name: "Back to projects" }),
+  ).toHaveAttribute("href", "/projects");
+  expect(
+    screen.getByRole("link", { name: "View MovieToo on GitHub" }),
+  ).toHaveAttribute("href", "https://github.com/sudokrystian/SEP6-frontend");
+  expect(screen.getByText("Angular")).toBeVisible();
+  expect(screen.getByText("Azure Cloud")).toBeVisible();
+  expect(
+    screen.getByRole("link", { name: "View source on GitHub" }),
+  ).toHaveAttribute("href", "https://github.com/sudokrystian/SEP6-frontend");
+});
+
 it("preserves bookmarked projects and cycles in display order after reordering", async () => {
   const user = userEvent.setup();
   renderProject("0");
-  expect(screen.getByRole("heading")).toHaveTextContent("Star Wars game");
-  await user.click(screen.getByRole("button", { name: "Previous" }));
-  expect(screen.getByRole("heading")).toHaveTextContent("MovieToo");
-  await user.click(screen.getByRole("button", { name: "Next" }));
-  await user.click(screen.getByRole("button", { name: "Next" }));
-  expect(screen.getByRole("heading")).toHaveTextContent("Unity 2D game");
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+    "Star Wars game",
+  );
+  await user.click(screen.getByRole("link", { name: "Previous" }));
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+    "MovieToo",
+  );
+  const next = screen.getByRole("link", { name: "Next" });
+  await user.click(next);
+  expect(next).toHaveFocus();
+  await user.keyboard("{Enter}");
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+    "Unity 2D game",
+  );
 });
 
 it("handles an unknown project ID", () => {
   renderProject("1.5");
+  expect(
+    screen.getByRole("link", { name: "Back to projects" }),
+  ).toHaveAttribute("href", "/projects");
   expect(screen.getByText("Project not found.")).toBeInTheDocument();
 });

@@ -78,6 +78,17 @@ This is a priority for the later copy review. Use both pages, with different lev
 - **Work experience** should show specific examples in the relevant roles. Cover Claude and Codex, agent orchestration, MCP integrations, reusable skills and project rules through decisions and outcomes. Confirm the role and contribution before attributing any tool to a job.
 - Consider a security case study on working with Artex as a white hat, from authorized findings through remediation and verification. Confirm the name, scope, outcomes and what can be shared before publishing. Omit sensitive details.
 
+### Technical case studies
+
+During the later content review, expand selected project pages into case studies. Keep the existing descriptions during the visual redesign. Try the Movies API first.
+
+- **Challenge.** Describe the user need, constraints and Krystian’s own contribution.
+- **Architecture.** Show how the client, Django API, external movie data and private database fit together. Use a diagram or annotated screenshots where useful.
+- **Engineering decisions.** Explain why Django, JWT and Azure were chosen, what alternatives were considered and which trade-offs mattered. Include validation and outcomes where evidence is available.
+- **Lessons learned.** Revisit the original choices from a senior engineer’s perspective. Explain what still holds up, what would change today and why.
+
+Keep source links visible. Add live demos, playable games or documentation only where available. Consider multiple previews for diagrams, screenshots and short demonstrations.
+
 ### Other copy and portfolio work
 
 - [ ] Introduce Krystian as a Senior Software Engineer. Feature one engineering story and a Play action. Keep CV and contact accessible. Review CV, dates and titles together.

@@ -1,80 +1,123 @@
-import { useNavigate, useParams } from "react-router-dom";
+import { useLayoutEffect, useRef, type CSSProperties } from "react";
+import { FaGithub } from "react-icons/fa";
+import { FiArrowLeft, FiArrowRight, FiExternalLink } from "react-icons/fi";
+import { Link, useParams } from "react-router-dom";
+import PageMeta from "../../components/page-meta/PageMeta";
+import TechnologyBadge from "../../components/technology-badge/TechnologyBadge";
 import projects from "../../shared/data/projectData";
-import SkillBox from "../../components/skill-box/SkillBox";
-import git from "../../assets/my_projects/git.png";
-import { techIcons } from "../../shared/technologies/techIcons";
-import { FaQuestion } from "react-icons/fa";
-import "./project.scss";
+import "./styles/project.scss";
 
-const Project = () => {
-  const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
-  const index = projects.findIndex((project) => String(project.id) === id);
+function BackToProjects() {
+  return (
+    <Link className="project-back" to="/projects">
+      <FiArrowLeft aria-hidden="true" /> Back to projects
+    </Link>
+  );
+}
+
+export default function Project() {
+  const { id } = useParams();
+  const index = projects.findIndex((entry) => String(entry.id) === id);
   const project = projects[index];
+  const navigation = useRef<HTMLElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  useLayoutEffect(() => {
+    if (!navigation.current?.contains(document.activeElement)) {
+      heading.current?.focus({ preventScroll: true });
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [id]);
 
   if (!project) {
-    return <div>Project not found.</div>;
+    return (
+      <main className="project-page orbit-page">
+        <div className="project-content">
+          <div className="project-toolbar">
+            <BackToProjects />
+          </div>
+          <h1 className="orbit-title" tabIndex={-1} ref={heading}>
+            Project not found.
+          </h1>
+        </div>
+      </main>
+    );
   }
 
-  function getNextProject() {
-    const next = index !== projects.length - 1 ? index + 1 : 0;
-    navigate(`/project/${projects[next].id}`);
-  }
-
-  function getPreviousProject() {
-    const prev = index !== 0 ? index - 1 : projects.length - 1;
-    navigate(`/project/${projects[prev].id}`);
-  }
+  const previous = projects.at(index - 1)!;
+  const next = projects[(index + 1) % projects.length];
 
   return (
-    <div className="project-div">
-      <h3 className="project-title">{project.projectTitle}</h3>
-      <hr />
-      <div className="project-description-buttons">
-        <button onClick={getPreviousProject}>Previous</button>
-        <button onClick={getNextProject}>Next</button>
-      </div>
-      <div className="project-content-container">
-        <a href={project.projectUrl} target="_blank" rel="noreferrer">
-          <img
-            src={project.projectImage}
-            alt={project.projectTitle}
-            onMouseOver={(e) => (e.currentTarget.src = git)}
-            onMouseLeave={(e) => (e.currentTarget.src = project.projectImage)}
-          />
-        </a>
-
-        <div className="project-content-text">
-          <div className="project-technologies skills-grid">
-            {project.projectTechnologies.map((tech, idx) => {
-              const techData = techIcons[tech];
-              const icon =
-                techData && techData.icon ? techData.icon : FaQuestion;
-              const text = techData ? techData.text : tech;
-              const color = techData ? techData.color : undefined;
-              return (
-                <SkillBox
-                  key={tech + "-" + idx}
-                  icon={icon}
-                  text={text}
-                  color={color}
-                />
-              );
-            })}
-          </div>
-          <p className="project-description">{project.projectDescription}</p>
+    <main
+      className="project-page orbit-page"
+      style={{ "--project-accent": project.accent } as CSSProperties}
+    >
+      <PageMeta title={project.projectTitle} description={project.summary} />
+      <div className="project-content">
+        <div className="project-toolbar">
+          <BackToProjects />
+          <nav
+            ref={navigation}
+            className="project-navigation"
+            aria-label="Browse projects"
+          >
+            <Link to={`/project/${previous.id}`} aria-label="Previous">
+              <FiArrowLeft aria-hidden="true" /> <span>Previous</span>
+            </Link>
+            <span className="project-count">
+              {String(index + 1).padStart(2, "0")} /{" "}
+              {String(projects.length).padStart(2, "0")}
+            </span>
+            <Link to={`/project/${next.id}`} aria-label="Next">
+              <span>Next</span> <FiArrowRight aria-hidden="true" />
+            </Link>
+          </nav>
+        </div>
+        <h1
+          className="orbit-title"
+          tabIndex={-1}
+          ref={heading}
+          aria-live="polite"
+        >
+          {project.projectTitle}
+        </h1>
+        <p className="project-summary">{project.summary}</p>
+        <div className="project-details">
           <a
+            className="project-preview-link"
             href={project.projectUrl}
             target="_blank"
             rel="noreferrer"
-            className="project-repository-button"
+            aria-label={`View ${project.projectTitle} on GitHub`}
           >
-            Source code
+            <img
+              className="project-art"
+              src={project.projectImage}
+              alt={project.projectTitle}
+            />
           </a>
+          <div className="project-overview">
+            <h2>Technology stack</h2>
+            <ul className="technology-list">
+              {project.projectTechnologies.map((technology) => (
+                <TechnologyBadge key={technology} technology={technology} />
+              ))}
+            </ul>
+            <h2>About the project</h2>
+            <p>{project.projectDescription}</p>
+            <a
+              className="project-source"
+              href={project.projectUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <FaGithub aria-hidden="true" />
+              View source on GitHub
+              <FiExternalLink aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
-    </div>
+    </main>
   );
-};
-
-export default Project;
+}
