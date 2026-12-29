@@ -84,9 +84,14 @@ export function collide(a: Body, b: Body) {
   return true;
 }
 
-export function visibility(body: Body, content: Area, fadeDistance = 54) {
+export function visibility(
+  body: Body,
+  content: Area,
+  fadeDistance = 54,
+  centerY = 0,
+) {
   const dx = Math.max(0, Math.abs(body.x) - content.width / 2);
-  const dy = Math.max(0, Math.abs(body.y) - content.height / 2);
+  const dy = Math.max(0, Math.abs(body.y - centerY) - content.height / 2);
   const gap = Math.hypot(dx, dy) - body.radius;
   return 0.06 + 0.94 * Math.max(0, Math.min(1, gap / fadeDistance));
 }

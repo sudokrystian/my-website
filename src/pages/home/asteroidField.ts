@@ -25,14 +25,14 @@ export function startField(
     body: { x: 0, y: 0, vx: 0, vy: 0, radius: 0 } as Body,
     active: false,
     touchingProbe: false,
-    rise: compact
-      ? parseFloat(getComputedStyle(element).getPropertyValue("--rise"))
-      : 0,
+    rise: 0,
   })).filter(({ element }) => !compact || element.getClientRects().length);
   const row = voyager.parentElement!;
+  const text = row.parentElement!.querySelector<HTMLElement>(".welcome-text")!;
   const page = row.closest("main")!;
   let area: Area;
   let content: Area;
+  let readingArea: Area;
   let cursor: Cursor | undefined;
   let previous = performance.now();
   let frame: number;
@@ -44,6 +44,10 @@ export function startField(
     // Allow the largest rock to clear the edge before wrapping.
     area = { width: page.clientWidth + 108, height: page.clientHeight };
     content = { width: row.clientWidth, height: row.clientHeight };
+    // Let the fade extend into the outer 24px of the mobile text column.
+    readingArea = compact
+      ? { width: text.offsetWidth - 48, height: text.offsetHeight }
+      : content;
     probe.radius = voyager.offsetWidth * 0.21;
     lane =
       Math.min(-34, (content.height - area.height + 138) / 4) -
@@ -56,15 +60,31 @@ export function startField(
       probe.y = compact ? lane : lane + 12;
       probe.vx = -area.width / (compact ? 54 : 118);
     }
-    rocks.forEach(({ element, button, body }, i) => {
+    rocks.forEach((rock, i) => {
+      const { element, button, body } = rock;
       body.radius = button.firstElementChild!.clientWidth * 0.4;
       if (old) {
+        if (compact) {
+          body.vx *= area.width / old.width;
+          body.vy *= area.height / old.height;
+        }
         body.x *= area.width / old.width;
         body.y *= area.height / old.height;
         return;
       }
       const style = getComputedStyle(element);
       const progress = -Number(style.getPropertyValue("--start"));
+      const verticalSeconds =
+        compact && Number(style.getPropertyValue("--vertical-seconds"));
+      if (verticalSeconds) {
+        body.x = (progress - 0.5) * area.width;
+        body.y =
+          (Number(style.getPropertyValue("--start-y")) - 0.5) * area.height;
+        body.vx = area.width / parseFloat(style.getPropertyValue("--crossing"));
+        body.vy = area.height / verticalSeconds;
+        return;
+      }
+      if (compact) rock.rise = parseFloat(style.getPropertyValue("--rise"));
       const diagonal = i >= 8;
       const duration = diagonal
         ? i % 2
@@ -117,7 +137,8 @@ export function startField(
           button === document.activeElement && button.matches(":focus-visible")
         );
       advance(body, area, dt, rock.active && !compact ? cursor : undefined);
-      if (compact) body.y = lane - (2 * rock.rise * body.x) / area.width;
+      if (compact && body.vy === 0)
+        body.y = lane - (2 * rock.rise * body.x) / area.width;
       // Count sustained contact once, even if a rock respawns alongside Voyager.
       const touching = hitsVoyager(body, probe);
       if (rock.active && touching && !rock.touchingProbe) {
@@ -151,9 +172,21 @@ export function startField(
       (area.height / 2 - Math.abs(body.y) - (compact ? 60 : 74)) /
         (compact ? 18 : 34),
     );
+    // On phones the portrait leaves open sky on both sides above the text.
     const opacity =
       compact && body !== probe
-        ? 1
+        ? Math.min(
+            edge,
+            Math.max(
+              0.2,
+              visibility(
+                body,
+                readingArea,
+                24,
+                (content.height - readingArea.height) / 2,
+              ),
+            ),
+          )
         : Math.min(edge, visibility(body, content, body === probe ? 18 : 54));
     element.style.setProperty(
       "--position",

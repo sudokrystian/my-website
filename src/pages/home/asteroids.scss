@@ -291,6 +291,38 @@
       --rest: 65%;
       --start: -0.625;
     }
+    @media (prefers-reduced-motion: no-preference) {
+      .asteroid-drift:nth-child(n + 5):nth-child(-n + 7) {
+        display: block;
+      }
+      // Positive vertical durations descend, negative ones rise.
+      .asteroid-drift:nth-child(4) {
+        --start: -0.19;
+        --start-y: 0.23;
+        --vertical-seconds: 29;
+        --crossing: 36s;
+      }
+      .asteroid-drift:nth-child(5) {
+        --start: -0.76;
+        --start-y: 0.34;
+        --vertical-seconds: -34;
+        --crossing: 43s;
+        --size: 34px;
+      }
+      .asteroid-drift:nth-child(6) {
+        --start: -0.14;
+        --start-y: 0.82;
+        --vertical-seconds: -27;
+        --crossing: 38s;
+      }
+      .asteroid-drift:nth-child(7) {
+        --start: -0.81;
+        --start-y: 0.68;
+        --vertical-seconds: 32;
+        --crossing: 40s;
+        --size: 24px;
+      }
+    }
   }
 }
 

@@ -61,6 +61,12 @@ it("transfers more momentum from fast swipes and moves smaller rocks more", () =
   expect(Math.hypot(small.vx, small.vy)).toBeLessThanOrEqual(240);
 });
 
+it("keeps the sky beside the portrait visible while fading over mobile text", () => {
+  const text = { width: 320, height: 360 };
+  expect(visibility(rock({ x: 120, y: -160 }), text, 20, 90)).toBe(1);
+  expect(visibility(rock({ x: 120, y: 240 }), text, 20, 90)).toBeCloseTo(0.06);
+});
+
 it("fades every trajectory against the reading area", () => {
   expect(visibility(rock(), area)).toBeCloseTo(0.06);
   expect(visibility(rock({ x: 540 }), area)).toBeGreaterThan(0.06);
