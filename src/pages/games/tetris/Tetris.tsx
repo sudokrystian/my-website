@@ -5,6 +5,16 @@ import React, {
   useRef,
   useState,
 } from "react";
+import {
+  FiArrowLeft,
+  FiArrowRight,
+  FiArrowDown,
+  FiChevronsDown,
+  FiRotateCw,
+  FiRefreshCw,
+} from "react-icons/fi";
+import { Link } from "react-router-dom";
+import PageMeta from "../../../components/page-meta/PageMeta";
 import "./Tetris.scss";
 import {
   ROWS,
@@ -18,14 +28,47 @@ import {
 const INTERVAL = 500; // ms drop speed
 
 const COLORS = [
-  "#00f0f0", // I
-  "#ffbf00", // O
-  "#8000ff", // T
-  "#ff8000", // L
-  "#0000ff", // J
-  "#00ff00", // S
-  "#ff0000", // Z
+  "#41f5ff", // I
+  "#ffdf52", // O
+  "#c081ff", // T
+  "#ff9745", // L
+  "#568aff", // J
+  "#55ff99", // S
+  "#ff527c", // Z
 ];
+
+const controls = [
+  {
+    label: "Move left",
+    shortcut: "ArrowLeft",
+    key: "←",
+    icon: FiArrowLeft,
+  },
+  {
+    label: "Move down",
+    shortcut: "ArrowDown",
+    key: "↓",
+    icon: FiArrowDown,
+  },
+  {
+    label: "Move right",
+    shortcut: "ArrowRight",
+    key: "→",
+    icon: FiArrowRight,
+  },
+  {
+    label: "Rotate",
+    shortcut: "ArrowUp",
+    key: "↑",
+    icon: FiRotateCw,
+  },
+  {
+    label: "Hard drop",
+    shortcut: " ",
+    key: "Space",
+    icon: FiChevronsDown,
+  },
+] as const;
 
 function merge(b: number[][], s: number[][], p: { x: number; y: number }) {
   const merged = b.map((row) => [...row]);
@@ -114,6 +157,10 @@ const Tetris: React.FC = () => {
     setTimeout(() => move(0, 1), 0);
   }, [move]);
 
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
+
   // Drop logic
   useEffect(() => {
     if (gameOver) return;
@@ -123,29 +170,29 @@ const Tetris: React.FC = () => {
     return () => clearInterval(interval);
   }, [gameOver, move]);
 
+  const handleControl = useCallback(
+    (shortcut: (typeof controls)[number]["shortcut"]) => {
+      if (gameOverRef.current) return;
+      if (shortcut === "ArrowLeft") move(-1, 0);
+      if (shortcut === "ArrowRight") move(1, 0);
+      if (shortcut === "ArrowDown") move(0, 1);
+      if (shortcut === "ArrowUp") rotateShape();
+      if (shortcut === " ") drop();
+    },
+    [move, rotateShape, drop],
+  );
   // Handle keyboard input
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
-      if (gameOverRef.current) return;
-      if (e.key === "ArrowLeft") move(-1, 0);
-      if (e.key === "ArrowRight") move(1, 0);
-      if (e.key === "ArrowDown") move(0, 1);
-      if (e.key === "ArrowUp") rotateShape();
-      if (e.key === " ") drop();
+      if (gameOverRef.current || e.altKey || e.ctrlKey || e.metaKey) return;
+      const control = controls.find(({ shortcut }) => shortcut === e.key);
+      if (!control) return;
+      e.preventDefault();
+      handleControl(control.shortcut);
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [move, rotateShape, drop]);
-
-  const handleMobileMove = useCallback(
-    (dir: "left" | "right" | "down" | "rotate") => {
-      if (dir === "left") move(-1, 0);
-      if (dir === "right") move(1, 0);
-      if (dir === "down") move(0, 1);
-      if (dir === "rotate") rotateShape();
-    },
-    [move, rotateShape],
-  );
+  }, [handleControl]);
 
   const restart = useCallback(() => {
     setBoard(emptyBoard());
@@ -159,43 +206,62 @@ const Tetris: React.FC = () => {
   const displayBoard = merge(board, shape, pos);
 
   return (
-    <div className="tetris-root">
-      <div className="tetris-bg">
-        <div className="tetris-container">
-          <h2>Tetris</h2>
-          <div className="tetris-score">Score: {score}</div>
-
+    <main className="tetris-page orbit-page">
+      <PageMeta
+        title="Tetris"
+        description="Clear the lines before the blocks reach the top!"
+      />
+      <div className="tetris-toolbar">
+        <Link to="/games">
+          <FiArrowLeft aria-hidden="true" /> Back to Games
+        </Link>
+        <h1>Tetris</h1>
+        <div className="tetris-score">
+          Score <strong>{score}</strong>
+        </div>
+      </div>
+      <div className="tetris-stage">
+        <div className="tetris-board">
+          {displayBoard.map((row, y) =>
+            row.map((cell, x) => (
+              <div
+                key={y * COLS + x}
+                className={cell ? "block" : undefined}
+                style={cell ? { color: COLORS[cell - 1] } : undefined}
+              />
+            )),
+          )}
           {gameOver && (
-            <div className="gameover">
-              <div>Game Over</div>
-              <button className="restart-btn" onClick={restart}>
-                Restart
+            <div className="tetris-over">
+              <strong role="status">Game over</strong>
+              <button type="button" onClick={restart}>
+                <FiRefreshCw aria-hidden="true" /> Restart
               </button>
             </div>
           )}
-
-          <div className="tetris-board">
-            {displayBoard.map((row, y) =>
-              row.map((cell, x) => (
-                <div
-                  key={`${y}-${x}`}
-                  className={`cell cell-${cell}`}
-                  style={{
-                    background: cell ? COLORS[cell - 1] : "#191919",
-                  }}
-                />
-              )),
-            )}
-          </div>
-          <div className="controls">
-            <button onClick={() => handleMobileMove("left")}>◀️</button>
-            <button onClick={() => handleMobileMove("down")}>🔽</button>
-            <button onClick={() => handleMobileMove("right")}>▶️</button>
-            <button onClick={() => handleMobileMove("rotate")}>🔄</button>
-          </div>
+        </div>
+        <div
+          className="tetris-controls"
+          role="group"
+          aria-label="Game controls"
+        >
+          {controls.map(({ label, key, icon: Icon, shortcut }) => (
+            <button
+              type="button"
+              key={label}
+              aria-label={label}
+              title={label}
+              onClick={() => handleControl(shortcut)}
+              disabled={gameOver}
+            >
+              <Icon aria-hidden="true" />
+              <span>{label}</span>
+              <kbd>{key}</kbd>
+            </button>
+          ))}
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 
