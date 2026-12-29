@@ -3,13 +3,13 @@ import { Link } from "react-router-dom";
 import PageMeta from "../../components/page-meta/PageMeta";
 import froggers from "../../assets/my_projects/froggers.png";
 import tetris from "../../assets/games/tetris.webp";
-import thrustAway from "../../assets/games/thrust-away.webp";
+import thrustAway from "./assets/thrust-away.webp";
 import "./styles/games.scss";
 
 const games = [
   {
     title: "Thrust Away!",
-    description: "Defy gravity and race through the gates!",
+    description: "Escape the Solar System. Avoid the chickens.",
     image: thrustAway,
     link: "/thrust-away",
     platforms: "Desktop & mobile",

@@ -151,21 +151,53 @@
     --arcade-accent: #ffda80;
     grid-column: 1 / -1;
     grid-template-columns: 55% 45%;
-    background: #080f24;
+    background:
+      radial-gradient(ellipse at 30% 100%, #43175177, transparent 53%),
+      url("../../../assets/stars.svg"),
+      #060b20;
     border-color: #e89cff88;
 
     img {
-      grid-column: 1 / -1;
-      right: 0;
-      width: 67%;
+      grid-area: 1 / 1 / 2 / -1;
+      position: static;
+      justify-self: end;
+      width: 71%;
+      height: 100%;
+      aspect-ratio: 1859 / 846;
       object-position: right center;
       z-index: -1;
-      mask-image: linear-gradient(90deg, transparent, black 48%);
+      mask-image: linear-gradient(90deg, transparent, #0003 17%, black 43%);
+    }
+
+    // Keep the astronaut anchored to the image even when the copy stacks below it.
+    &::after {
+      content: "";
+      grid-area: 1 / 1 / 2 / -1;
+      place-self: end;
+      width: 6%;
+      aspect-ratio: 1;
+      margin: 0 2.5% 2.5% 0;
+      background: url("../periapsis/assets/images/astronaut.webp") center / contain no-repeat;
+      transform: scaleX(-1) rotate(-18deg);
+      pointer-events: none;
     }
 
     .game-info {
-      padding: clamp(30px, 3.6vw, 52px);
+      justify-content: center;
+      padding: clamp(26px, 3.6vw, 52px);
       padding-right: 0;
+    }
+
+    p {
+      max-width: 26ch;
+      color: #e2eaff;
+      font-size: clamp(16px, 1.5vw, 21px);
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    .game-launch {
+      margin-top: 6px;
     }
 
     .game-feature {
@@ -182,6 +214,7 @@
 
     h2 {
       font-size: clamp(30px, 4vw, 58px);
+      filter: drop-shadow(0 3px #8f2568) drop-shadow(0 0 12px #fb328133);
       color: #ffdf97;
 
       @media (forced-colors: none) {
@@ -199,7 +232,7 @@
 
   @media (max-width: 1080px) {
     .featured-game img {
-      mask-image: linear-gradient(90deg, transparent 6%, black 55%);
+      mask-image: linear-gradient(90deg, transparent 4%, black 47%);
     }
 
     .game-card:not(.featured-game) {
@@ -225,15 +258,44 @@
     }
 
     .featured-game {
+      .game-info {
+        padding: 18px 0 18px 18px;
+      }
+
+      h2 {
+        font-size: 4vw;
+      }
+
+      .game-launch span {
+        padding-inline: 14px;
+      }
+    }
+  }
+
+  @media (max-width: 600px) {
+    .featured-game {
       grid-template-columns: 1fr;
+
+      h2 {
+        font-size: 30px;
+      }
 
       img {
         grid-area: 1 / 1;
         position: static;
         width: 100%;
         height: auto;
-        aspect-ratio: 16 / 7;
-        mask-image: linear-gradient(black 72%, transparent);
+        mask-image: linear-gradient(black 80%, transparent);
+      }
+
+      &::after {
+        width: 12%;
+        margin: 0 3% 6% 0;
+      }
+
+      p {
+        max-width: none;
+        margin-bottom: 14px;
       }
 
       .game-info {
