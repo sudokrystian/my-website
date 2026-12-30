@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import voyagerImage from "../assets/voyager.webp";
 import voyagerFallback from "../../../shared/voyager/voyager.svg";
@@ -7,6 +8,7 @@ import { startField } from "../motion/asteroidField";
 import "../styles/asteroids.scss";
 
 export default function Asteroids() {
+  const { t } = useTranslation("home");
   const field = useRef<Field>(new Map());
   const voyager = useRef<HTMLDivElement>(null);
   const [probeImage, setProbeImage] = useState(voyagerImage);
@@ -28,7 +30,7 @@ export default function Asteroids() {
       <div className="voyager" ref={voyager} data-loaded={loaded}>
         <img
           src={probeImage}
-          alt="Voyager carrying the Golden Record"
+          alt={t("voyager")}
           onLoad={() => setLoaded(true)}
           onError={() => {
             setLoaded(false);

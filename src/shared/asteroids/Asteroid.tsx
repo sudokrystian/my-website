@@ -1,4 +1,5 @@
 import { useEffect, useCallback, useState, type RefObject } from "react";
+import { useTranslation } from "react-i18next";
 import "./asteroid.scss";
 
 export type Field = Map<HTMLDivElement, () => void>;
@@ -12,6 +13,7 @@ export default function Asteroid({
   respawnMs?: number;
   field: RefObject<Field>;
 }) {
+  const { t } = useTranslation("common");
   const [broken, setBroken] = useState(false);
   const breakRock = useCallback(() => setBroken(true), []);
   const register = useCallback(
@@ -36,7 +38,7 @@ export default function Asteroid({
     <div className="asteroid-drift" ref={register}>
       <button
         type="button"
-        aria-label={`Break asteroid ${number}`}
+        aria-label={t("breakAsteroid", { number })}
         aria-disabled={broken}
         onClick={breakRock}
       >

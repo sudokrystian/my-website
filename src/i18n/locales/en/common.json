@@ -1,0 +1,22 @@
+{
+  "loading": "Loading...",
+  "navigation": {
+    "main": "Main",
+    "brand": "sudokrystian home",
+    "open": "Open menu",
+    "close": "Close menu",
+    "language": "Language",
+    "languages": { "en": "English", "pl": "Polski" },
+    "home": "Home",
+    "about": "About",
+    "experience": "Work experience",
+    "projects": "Projects",
+    "games": "Games",
+    "contact": "Contact"
+  },
+  "breakAsteroid": "Break asteroid {{number}}",
+  "gameError": {
+    "title": "The game crashed.",
+    "recovery": "Try refreshing the page to play again."
+  }
+}

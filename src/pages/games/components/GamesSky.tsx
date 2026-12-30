@@ -1,9 +1,11 @@
+import { useLanguage } from "../../../shared/language/language";
 import { useEffect, useRef, useState } from "react";
 import "../styles/chicken-mode.scss";
 
 const touchQuery = "(hover: none) and (prefers-reduced-motion: no-preference)";
 
 export default function GamesSky() {
+  const { pl } = useLanguage();
   const sky = useRef<HTMLDivElement>(null);
   const [touch, setTouch] = useState(
     () => window.matchMedia?.(touchQuery).matches ?? false,
@@ -72,18 +74,25 @@ export default function GamesSky() {
 
   return (
     <div ref={sky} className="games-sky" data-playing={phase === "playing"}>
-      <h1 className="games-content orbit-title" aria-label="Games">
+      <h1
+        className="games-content orbit-title"
+        aria-label={pl ? "Gry" : "Games"}
+      >
         {touch ? (
           <button
             type="button"
             className="games-title"
-            aria-label="Games – play Chicken Arcade"
+            aria-label={
+              pl
+                ? "Gry – odtwórz Chicken Arcade"
+                : "Games – play Chicken Arcade"
+            }
             onClick={() => setPhase("playing")}
           >
-            Games
+            {pl ? "Gry" : "Games"}
           </button>
         ) : (
-          <span className="games-title">Games</span>
+          <span className="games-title">{pl ? "Gry" : "Games"}</span>
         )}
         <span className="chicken-title" aria-hidden="true">
           Chicken Arcade

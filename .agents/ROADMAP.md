@@ -133,9 +133,19 @@ Keep source links visible. Add live demos, playable games or documentation only 
 
 ## 5. English and Polish localization
 
-Plan this for a later website pass. The next development focus is Blender graphics for Thrust Away!
-
-- [ ] Keep English as the default and add Polish for recruiters and engineering teams in Poland. Start with navigation, Home, About, Work Experience and Contact, then cover the remaining pages, metadata and accessibility labels.
-- [ ] Try a compact EN / PL switch on the right of the desktop navigation and in the mobile menu. Use English and Polski as accessible names, show the selected language and make any flags decorative. If using the footer instead, keep the social links centered and put the switch on the right.
-- [ ] Preserve current English URLs. Support direct links to Polish pages and keep the current page and section when switching. Remember the choice and update the document language.
+- [x] Keep English as the default. Translate the portfolio pages, project details, book page, games catalogue, metadata and accessibility labels into Polish.
+- [x] Place EN / PL on the right of the desktop navigation and next to the mobile menu button. Use English and Polski as accessible names.
+- [x] Preserve existing routes. Share Polish links with `?lang=pl` or explicitly select English with `?lang=en`. Remember the choice locally and retain section anchors.
+- [ ] Review translation of in-game content separately. Thrust Away!, the Unity game and downloadable documents keep their original language.
 - [ ] Review Polish phrasing and technical terms with Krystian. Check diacritics, longer labels, keyboard navigation and narrow screens before publishing.
+
+### Migration to i18next
+
+Review each step separately. Keep IDs, paths, links, images, technologies and ordering in TypeScript. Store copy in matching English and Polish JSON files under `src/i18n/locales/{en,pl}/`. Use stable keys independent of display names and array positions.
+
+1. **Infrastructure.** Connect i18next and react-i18next to the existing URL and saved preference. Use English fallback, type keys from English resources and validate translation coverage and interpolation variables in CI. Respect each language's plural forms.
+2. **Navigation and Home.** Move shared labels into `common.json` and the introduction into `home.json`. Use `Trans` for rich text so each language can reorder highlighted phrases naturally.
+3. **About and Work Experience.** Move professional copy, gallery captions and accessibility labels into `about.json` and `experience.json`. Retain stable section anchors and company IDs.
+4. **Projects and Books.** Use `projects.json` and `books.json` for cards, details, metadata and the synopsis. Keep public project IDs unchanged.
+5. **Games and Contact.** Move the catalogue, page controls and contact copy into `games.json` and `contact.json`. Remove the transitional translation branches once all callers have migrated.
+6. **Editorial review.** Review Polish wording with Krystian, including technical terminology and humor. Recheck keyboard access, narrow layouts, language switching and bookmarked sections.

@@ -1,6 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import RouterConfig from "./RouterConfig";
+import LanguageProvider from "./shared/language/LanguageProvider";
 
 vi.mock("./pages/projects/motion/projectField", () => ({
   startProjectField: vi.fn(),
@@ -44,7 +45,9 @@ function CurrentRoute() {
 async function renderRoute(path: string) {
   const view = render(
     <MemoryRouter initialEntries={[path]}>
-      <RouterConfig />
+      <LanguageProvider>
+        <RouterConfig />
+      </LanguageProvider>
       <CurrentRoute />
     </MemoryRouter>,
   );

@@ -1,3 +1,5 @@
+import { Trans, useTranslation } from "react-i18next";
+import { useLanguage } from "../../shared/language/language";
 import "./styles/home.scss";
 import Asteroids from "./components/Asteroids";
 import ResponsiveBackground from "../../shared/components/ResponsiveBackground/ResponsiveBackground";
@@ -14,12 +16,11 @@ import { Link } from "react-router-dom";
 import { FaCloudDownloadAlt, FaPlay } from "react-icons/fa";
 
 const Home = () => {
+  const { url } = useLanguage();
+  const { t } = useTranslation("home");
   return (
     <main className="home-root orbit-page">
-      <PageMeta
-        title="Home"
-        description="Krystian's portfolio — senior software engineer working on scalable systems, search performance, cybersecurity, and AI-assisted engineering."
-      />
+      <PageMeta title={t("meta.title")} description={t("meta.description")} />
       <ResponsiveBackground
         className="home-nebula"
         src={nebula1920}
@@ -45,32 +46,25 @@ const Home = () => {
         <span />
       </div>
       <div className="welcome-row">
-        <img
-          src={portrait}
-          alt="Krystian coding with a floating robot companion"
-          className="welcome-img"
-        />
+        <img src={portrait} alt={t("portrait")} className="welcome-img" />
         <div className="welcome-text">
           <h1>
-            Hi, I'm Krystian <span>— senior software engineer.</span>
+            {t("greeting")} <span>{t("role")}</span>
           </h1>
           <p>
-            I build <strong>scalable systems</strong>, squeeze{" "}
-            <strong>performance</strong> out of algorithms, poke holes in my own
-            software, and orchestrate <strong>AI agents</strong> to help me do
-            it all.
-            <em>Occasionally, I send chickens into space.</em>
+            <Trans ns="home" i18nKey="introduction" />
+            <em>{t("chickens")}</em>
           </p>
           <div className="home-buttons">
-            <Link to="/thrust-away" className="thrust-away-button">
+            <Link to={url("/thrust-away")} className="thrust-away-button">
               <span>
-                <FaPlay aria-hidden="true" /> Play
+                <FaPlay aria-hidden="true" /> {t("play")}
               </span>
               <strong>Thrust Away!</strong>
             </Link>
             <a href={cv} target="_blank" rel="noreferrer" className="cv-button">
               <FaCloudDownloadAlt aria-hidden="true" />
-              <strong>Download my CV</strong>
+              <strong>{t("downloadCV")}</strong>
             </a>
           </div>
         </div>

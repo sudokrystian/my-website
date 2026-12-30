@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../shared/language/language";
 import fallback from "../assets/telescope.webp";
 import { useEffect, useRef, useState } from "react";
 import ResponsiveBackground from "../../../shared/components/ResponsiveBackground/ResponsiveBackground";
@@ -51,6 +52,7 @@ function useMedia(query: string) {
 }
 
 export default function Antenna({ channel }: { channel?: Channel }) {
+  const { pl } = useLanguage();
   const canvas = useRef<HTMLCanvasElement>(null);
   const signal = useRef<SVGGElement>(null);
   const [telescope, setTelescope] = useState<Telescope>();
@@ -152,11 +154,13 @@ export default function Antenna({ channel }: { channel?: Channel }) {
         </g>
       </svg>
       <div className="chicken-transmission">
-        <span>Incoming transmission</span>
-        <span className="decoding">Decoding…</span>
+        <span>{pl ? "Odbiór transmisji" : "Incoming transmission"}</span>
+        <span className="decoding">{pl ? "Dekodowanie…" : "Decoding…"}</span>
         <span className="chicken-pilot" />
-        <span className="interrupted">Signal lost</span>
-        <span>Origin unknown</span>
+        <span className="interrupted">
+          {pl ? "Utracono sygnał" : "Signal lost"}
+        </span>
+        <span>{pl ? "Źródło nieznane" : "Origin unknown"}</span>
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../shared/language/language";
 import { useReducer, useRef } from "react";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa";
 import kluska from "../../../assets/my_pictures/new/kluska.webp";
@@ -11,28 +12,39 @@ const photos = [
   {
     src: kluska,
     alt: "Krystian relaxing with an orange cat",
+    altPl: "Krystian odpoczywa z rudym kotem",
     caption: "My favorite Project Manager",
+    captionPl: "Mój ulubiony kierownik projektu",
   },
   {
     src: sea,
     alt: "Krystian with arms outstretched above a sunlit bay",
+    altPl: "Krystian z rozłożonymi rękami nad słoneczną zatoką",
     caption: "One day after the release",
+    captionPl: "Dzień po wdrożeniu",
   },
   {
     src: beer,
     alt: "Krystian standing beside a giant wooden barrel",
+    altPl: "Krystian przy ogromnej drewnianej beczce",
     caption: "One hour after the release",
+    captionPl: "Godzinę po wdrożeniu",
   },
   {
     src: iceland,
     alt: "Krystian leaning sideways on the coast of Iceland",
+    altPl: "Krystian przechyla się na bok na wybrzeżu Islandii",
     caption:
       "When your junior accidently commits to production on Friday at 5 PM",
+    captionPl:
+      "Kiedy junior przez przypadek wrzuca zmiany na produkcję w piątek o 17:00",
   },
   {
     src: cave,
     alt: "Krystian giving two thumbs up in a cave",
+    altPl: "Krystian pokazuje dwa kciuki w górę w jaskini",
     caption: "Which backend developer doesn't love his cave?",
+    captionPl: "Który backendowiec nie kocha swojej jaskini?",
   },
 ];
 
@@ -67,6 +79,7 @@ function updateGallery(state: Gallery, { index, type }: Action): Gallery {
 }
 
 export default function AboutGallery() {
+  const { pl } = useLanguage();
   const track = useRef<HTMLDivElement>(null);
   const [{ active, status }, dispatch] = useReducer(updateGallery, {
     active: 0,
@@ -86,8 +99,8 @@ export default function AboutGallery() {
   return (
     <section
       className="about-gallery"
-      aria-label="Personal photos"
-      aria-roledescription="carousel"
+      aria-label={pl ? "Zdjęcia prywatne" : "Personal photos"}
+      aria-roledescription={pl ? "karuzela" : "carousel"}
       onKeyDown={(event) => {
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -106,21 +119,23 @@ export default function AboutGallery() {
             dispatch({ type: "select", index });
         }}
       >
-        {photos.map(({ src, alt }, index) => (
+        {photos.map(({ src, alt, altPl }, index) => (
           <div
             className="gallery-slide"
             key={src}
             aria-hidden={index !== active}
           >
             {status[index] === "failed" ? (
-              <span>Photo unavailable</span>
+              <span>{pl ? "Zdjęcie niedostępne" : "Photo unavailable"}</span>
             ) : (
               <>
-                {status[index] !== "ready" && <span>Loading photo…</span>}
+                {status[index] !== "ready" && (
+                  <span>{pl ? "Wczytywanie zdjęcia…" : "Loading photo…"}</span>
+                )}
                 {status[index] && (
                   <img
                     src={src}
-                    alt={alt}
+                    alt={pl ? altPl : alt}
                     fetchPriority={
                       index === 0 || index === active ? "high" : "low"
                     }
@@ -142,18 +157,19 @@ export default function AboutGallery() {
       </div>
       <p className="gallery-caption" aria-live="polite" aria-atomic="true">
         <span className="visually-hidden">
-          Photo {active + 1} of {count}.{" "}
+          {pl ? "Zdjęcie" : "Photo"} {active + 1} {pl ? "z" : "of"} {count}
+          .{" "}
         </span>
-        {photos.map(({ caption }, i) => (
+        {photos.map(({ caption, captionPl }, i) => (
           <span key={caption} aria-hidden={i !== active}>
-            {caption}
+            {pl ? captionPl : caption}
           </span>
         ))}
       </p>
       <button
         type="button"
         className="gallery-prev"
-        aria-label="Previous picture"
+        aria-label={pl ? "Poprzednie zdjęcie" : "Previous picture"}
         onClick={() => goTo(active - 1)}
       >
         <FaAngleLeft />
@@ -163,7 +179,7 @@ export default function AboutGallery() {
           <button
             key={src}
             type="button"
-            aria-label={`Show photo ${i + 1}`}
+            aria-label={pl ? `Pokaż zdjęcie ${i + 1}` : `Show photo ${i + 1}`}
             aria-current={active === i ? "true" : undefined}
             onClick={() => goTo(i)}
           />
@@ -172,7 +188,7 @@ export default function AboutGallery() {
       <button
         type="button"
         className="gallery-next"
-        aria-label="Next picture"
+        aria-label={pl ? "Następne zdjęcie" : "Next picture"}
         onClick={() => goTo(active + 1)}
       >
         <FaAngleRight />

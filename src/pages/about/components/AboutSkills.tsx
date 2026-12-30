@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../shared/language/language";
 import TechnologyBadge from "../../../components/technology-badge/TechnologyBadge";
 import type { Skill } from "../../../shared/technologies/technologyBadges";
 import { techIcons } from "../../../shared/technologies/techIcons";
@@ -62,12 +63,23 @@ const groups: Record<string, Skill[]> = {
   "Machine learning": ["Machine learning", "Neural network", "tensorflow"],
 };
 
+const polishGroups: Record<string, string> = {
+  Languages: "Języki programowania",
+  "AI-assisted engineering": "Programowanie z AI",
+  "Backend & data": "Backend i dane",
+  "Web & apps": "Strony i aplikacje",
+  "Systems & tools": "Systemy i narzędzia",
+  "Cloud & DevOps": "Chmura i DevOps",
+  Security: "Bezpieczeństwo",
+  "Machine learning": "Uczenie maszynowe",
+};
 export default function AboutSkills() {
+  const { pl } = useLanguage();
   return (
     <div className="about-skills">
       {Object.entries(groups).map(([group, skills]) => (
         <div className="skill-group" key={group}>
-          <h3>{group}</h3>
+          <h3>{pl ? (polishGroups[group] ?? group) : group}</h3>
           <ul className="technology-list">
             {skills.map((key) => (
               <TechnologyBadge

@@ -1,0 +1,22 @@
+{
+  "loading": "Wczytywanie…",
+  "navigation": {
+    "main": "Główne menu",
+    "brand": "sudokrystian – strona główna",
+    "open": "Otwórz menu",
+    "close": "Zamknij menu",
+    "language": "Język",
+    "languages": { "en": "English", "pl": "Polski" },
+    "home": "Start",
+    "about": "O mnie",
+    "experience": "Doświadczenie",
+    "projects": "Projekty",
+    "games": "Gry",
+    "contact": "Kontakt"
+  },
+  "breakAsteroid": "Rozbij asteroidę nr {{number}}",
+  "gameError": {
+    "title": "Gra przestała działać.",
+    "recovery": "Odśwież stronę, żeby zagrać ponownie."
+  }
+}

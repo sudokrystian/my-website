@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../shared/language/language";
 import { useLayoutEffect } from "react";
 import { FiArrowLeft, FiArrowUpRight, FiMaximize } from "react-icons/fi";
 import { Link } from "react-router-dom";
@@ -13,6 +14,7 @@ const unityConfig = {
 };
 
 export default function FroggersGame() {
+  const { pl, url } = useLanguage();
   const { unityProvider, isLoaded, loadingProgression, requestFullscreen } =
     useUnityContext(unityConfig);
 
@@ -24,34 +26,44 @@ export default function FroggersGame() {
     <main className="froggers-page orbit-page">
       <PageMeta
         title="Froggers"
-        description="Leap through the forest and fight your way back to the pond in this 2D platformer built with Unity."
+        description={
+          pl
+            ? "Pokonaj przeszkody w lesie i wróć do stawu w tej platformówce 2D stworzonej w Unity."
+            : "Leap through the forest and fight your way back to the pond in this 2D platformer built with Unity."
+        }
       />
       <div className="froggers-toolbar">
-        <Link to="/games">
-          <FiArrowLeft aria-hidden="true" /> Back to Games
+        <Link to={url("/games")}>
+          <FiArrowLeft aria-hidden="true" />{" "}
+          {pl ? "Wróć do gier" : "Back to Games"}
         </Link>
         <button
           type="button"
           disabled={!isLoaded}
           onClick={() => requestFullscreen(true)}
         >
-          <FiMaximize aria-hidden="true" /> Fullscreen
+          <FiMaximize aria-hidden="true" /> {pl ? "Pełny ekran" : "Fullscreen"}
         </button>
       </div>
       <div className="froggers-content">
         <div className="froggers-heading">
           <h1 className="orbit-title">Froggers</h1>
-          <Link to="/project/8">
-            View project <FiArrowUpRight aria-hidden="true" />
+          <Link to={url("/project/8")}>
+            {pl ? "Zobacz projekt" : "View project"}{" "}
+            <FiArrowUpRight aria-hidden="true" />
           </Link>
         </div>
         <div className="froggers-frame">
           <Unity unityProvider={unityProvider} />
           {!isLoaded && (
             <div className="froggers-loading">
-              <span role="status">Loading Froggers</span>
+              <span role="status">
+                {pl ? "Wczytywanie gry Froggers" : "Loading Froggers"}
+              </span>
               <progress
-                aria-label="Game loading progress"
+                aria-label={
+                  pl ? "Postęp wczytywania gry" : "Game loading progress"
+                }
                 value={loadingProgression}
                 max={1}
               />

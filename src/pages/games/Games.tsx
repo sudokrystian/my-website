@@ -1,3 +1,4 @@
+import { useLanguage } from "../../shared/language/language";
 import { FaPlay, FaStar } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { FiMonitor, FiSmartphone } from "react-icons/fi";
@@ -19,6 +20,7 @@ const games = [
   {
     title: "Thrust Away!",
     description: "Escape the Solar System. Avoid the chickens.",
+    polish: "Ucieknij z Układu Słonecznego. Uważaj na kurczaki.",
     image: thrustAway,
     link: "/thrust-away",
     featured: true,
@@ -26,6 +28,7 @@ const games = [
   {
     title: "Tetris",
     description: "Clear the lines before the blocks reach the top!",
+    polish: "Usuwaj linie, zanim klocki sięgną góry!",
     image: blocks,
     theme: "neon-blocks",
     link: "/tetris",
@@ -33,6 +36,7 @@ const games = [
   {
     title: "Froggers",
     description: "Leap through the forest and fight your way back to the pond.",
+    polish: "Przeskakuj przeszkody i wywalcz sobie drogę przez las do stawu.",
     image: forest,
     theme: "emerald-forest",
     link: "/froggers",
@@ -41,12 +45,17 @@ const games = [
 ];
 
 export default function Games() {
+  const { pl, url } = useLanguage();
   const froggersSupported = useFroggersSupport();
   return (
     <main className="games-page orbit-page">
       <PageMeta
-        title="Games"
-        description="Play Thrust Away!, Tetris and Froggers — browser games built with React and Unity."
+        title={pl ? "Gry" : "Games"}
+        description={
+          pl
+            ? "Zagraj w Thrust Away!, Tetris i Froggers. Gry przeglądarkowe stworzone w React i Unity."
+            : "Play Thrust Away!, Tetris and Froggers — browser games built with React and Unity."
+        }
       />
       <ResponsiveBackground
         className="neon-frontier"
@@ -74,24 +83,38 @@ export default function Games() {
                 <div className="game-info">
                   {game.featured && (
                     <span className="game-feature">
-                      <FaStar aria-hidden="true" /> Featured game
+                      <FaStar aria-hidden="true" />{" "}
+                      {pl ? "Polecana gra" : "Featured game"}
                     </span>
                   )}
                   <h2>{game.title}</h2>
-                  <p>{game.description}</p>
+                  <p>{pl ? game.polish : game.description}</p>
                   <div className="game-launch">
                     {!unavailable && (
                       <span className="game-play">
                         <FaPlay aria-hidden="true" />
-                        {game.featured ? "Play now" : "Play"}
+                        {pl
+                          ? game.featured
+                            ? "Zagraj teraz"
+                            : "Zagraj"
+                          : game.featured
+                            ? "Play now"
+                            : "Play"}
                       </span>
                     )}
                     <span className="game-devices">
                       <FiMonitor aria-hidden="true" />
                       {!game.desktopOnly && <FiSmartphone aria-hidden="true" />}
-                      {game.desktopOnly ? "Desktop only" : "Desktop & mobile"}
+                      {pl
+                        ? game.desktopOnly
+                          ? "Tylko komputer"
+                          : "Komputer i telefon"
+                        : game.desktopOnly
+                          ? "Desktop only"
+                          : "Desktop & mobile"}
                     </span>
-                    {unavailable && "Keyboard required"}
+                    {unavailable &&
+                      (pl ? "Wymagana klawiatura" : "Keyboard required")}
                   </div>
                 </div>
               </>
@@ -101,7 +124,7 @@ export default function Games() {
                 {content}
               </article>
             ) : (
-              <Link key={game.link} to={game.link} className={className}>
+              <Link key={game.link} to={url(game.link)} className={className}>
                 {content}
               </Link>
             );

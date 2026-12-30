@@ -54,6 +54,24 @@ Reward precise steering and timing. A stable orbit lets players recover from a m
 - [x] Brief players on Jupiter's victory banner about weaker gravity, harmless rings and lethal chickens.
 - [ ] Keep the existing horizontal crossings and diagonal dives. Gather feedback from more players on keyboard and touch before reconsidering the difficulty.
 
+### Uranus — The Golden Goose
+
+The Blender preview is approved. Keep the rings harmless. Review each step before starting the next.
+
+1. Try 1.22× gravity and 0.96× circular insertion speed without drag or chickens. Aim for two orbits in 18–25 seconds. The simulated 18.34 s flight is a reference, not a guaranteed minimum. Test shortcuts and asteroid clearance before considering a timer.
+2. Model and animate General Nugget in Blender with golden plumage, a reflective visor and a distinctive squawk.
+3. Give him a repeatable diagonal pass at 5–9 s. Drop three collectible lightning bolts, each usable once. Show pickup feedback and keep contact with the bird lethal.
+4. Try one stored charge, triggered with Space or a dedicated touch button. Start with 2× thrust for 0.10 s along the ship's heading, with blue-white exhaust, a short trail and a sound cue. Help pilots make the correction between gates 4 and 5. Verify the course is still beatable without a boost before considering mandatory boosts on Neptune.
+5. Add an orbital chicken that swings back across the player's path at 10–16 s. Then test a gate 2 interceptor at 2–5 s and a final kamikaze dive at 16–20 s. Make every path learnable.
+6. Brief players on Saturn's victory banner before enabling level 5 in production. “Eight gates. Two orbits. A suspiciously wealthy chicken. Collect lightning bolts to charge your booster. The lightning bolts are safe. The chicken is still a chicken.”
+
+Start with radius 34 and these simulated gate centers in flight coordinates. Brake into the inner pass, climb to the high gate and correct onto the wider second orbit.
+
+| Gate | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Center | 196, −141 | −141, 15 | 26, 151 | 65, −289 | −209, −145 | −160, 171 | 145, 230 | 279, −80 |
+| Time (s) | 0.78 | 3.85 | 4.85 | 9.48 | 11.80 | 13.76 | 15.61 | 18.34 |
+
 **Campaign idea for review** — six Solar System levels followed by a final boss in open space beyond the Solar System.
 
 See [space Easter eggs and the Golden Record conspiracy](easter-eggs.md) for the story reveal and optional sightings by level.
@@ -61,8 +79,7 @@ See [space Easter eggs and the Golden Record conspiracy](easter-eggs.md) for the
 - [x] Introduce the alien invasion and the goal of escaping the Solar System alongside the launch instructions in the **First Flight** briefing.
 - Level 3, **Poultry in Motion** (Jupiter), has two dives per attempt.
 - Level 4, **Lord of the Wings** (Saturn), has five gates and a repeating sequence of horizontal crossings and diagonal dives. The rings are decorative. Chickens that hit Saturn burst into feathers.
-- Level 5, **Uranus**, starts with a development-only planet preview. Review the artwork before adding the [golden chicken and lightning bolts](decisions/0002-uranus-pickups.md). Review collection separately before implementing short boosts and tuning a wider course.
-  - Try an orbital chicken that swings around Uranus and crosses the player's path a second time before flying away. Keep its trajectory predictable across retries.
+- Level 5, **The Golden Goose** (Uranus), remains a development-only preview. Follow the updated sequence above for the [golden chicken and lightning bolts](decisions/0002-uranus-pickups.md).
 - Leave level 6 and the boss mechanics open until we have more playtest feedback.
 
 **Playtest** — watch five people without coaching. Aim for four to clear a gate within a minute and three to voluntarily retry. Record where they lose control. If drifting feels better than orbit planning, try Neon Drifter, a neon time trial with the same gates and scoring.

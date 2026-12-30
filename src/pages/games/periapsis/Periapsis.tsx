@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../shared/language/language";
 import { zones } from "./game/telemetry";
 import { courses } from "./game/course";
 import { FaRocket, FaTrophy, FaStar } from "react-icons/fa";
@@ -54,6 +55,7 @@ const DevLevelPicker = import.meta.env.DEV
   : null;
 
 export default function Periapsis() {
+  const { url } = useLanguage();
   const canvas = useRef<HTMLCanvasElement>(null);
   const hud = useRef<HTMLDivElement>(null);
   const restart = useRef<HTMLButtonElement>(null);
@@ -110,7 +112,7 @@ export default function Periapsis() {
     [started, course],
   );
   return (
-    <main className="periapsis" ref={hud}>
+    <main lang="en" className="periapsis" ref={hud}>
       <PageMeta
         title="Thrust Away!"
         description="Pilot a spacecraft through orbital gates around the Moon, Mars, Jupiter and Saturn."
@@ -156,7 +158,7 @@ export default function Periapsis() {
             <FiRotateCcw />
             <span>Restart</span>
           </button>
-          <Link to="/games" aria-label="Exit" title="Exit">
+          <Link to={url("/games")} aria-label="Exit" title="Exit">
             <FiLogOut />
             <span>Exit</span>
           </Link>
