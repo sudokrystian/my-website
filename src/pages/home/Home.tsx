@@ -2,6 +2,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { useLanguage } from "../../shared/language/language";
 import "./styles/home.scss";
 import Asteroids from "./components/Asteroids";
+import chicken from "./assets/space-chicken.svg";
 import ResponsiveBackground from "../../shared/components/ResponsiveBackground/ResponsiveBackground";
 import nebulaPortrait from "./assets/nebula-portrait.webp";
 import nebula1280 from "./assets/nebula-1280.webp";
@@ -57,6 +58,7 @@ const Home = () => {
           </p>
           <div className="home-buttons">
             <Link to={url("/thrust-away")} className="thrust-away-button">
+              <img className="banner-chicken" src={chicken} alt="" />
               <span>
                 <FaPlay aria-hidden="true" /> {t("play")}
               </span>

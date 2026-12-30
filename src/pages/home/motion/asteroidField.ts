@@ -1,7 +1,7 @@
 import {
   advance,
   resolveCollisions,
-  hitsVoyager,
+  overlaps,
   swipe,
   visibility,
   type Area,
@@ -9,6 +9,7 @@ import {
 } from "../../../shared/asteroids/asteroidPhysics";
 
 import type { Field } from "../../../shared/asteroids/Asteroid";
+import { createFlyby } from "./chickenFlyby";
 
 type Cursor = { x: number; y: number; time: number };
 
@@ -140,7 +141,7 @@ export function startField(
       if (compact && body.vy === 0)
         body.y = lane - (2 * rock.rise * body.x) / area.width;
       // Count sustained contact once, even if a rock respawns alongside Voyager.
-      const touching = hitsVoyager(body, probe);
+      const touching = overlaps(body, probe);
       if (rock.active && touching && !rock.touchingProbe) {
         rock.active = false;
         rock.shatter();
@@ -152,6 +153,7 @@ export function startField(
 
     for (const rock of rocks) paint(rock.element, rock.body);
     paint(voyager, probe);
+    if (flyby && !flyby.update(dt)) flyby = undefined;
     frame = requestAnimationFrame(update);
   }
 
@@ -192,6 +194,11 @@ export function startField(
   }
 
   resize();
+  const marker = text.querySelector<HTMLImageElement>(".banner-chicken")!;
+  const role = compact ? text.querySelector<HTMLElement>("h1 span") : null;
+  let flyby = marker.dataset.launched
+    ? undefined
+    : createFlyby(row, marker, probe, role, rocks);
   voyager.classList.add("simulating");
   for (const { element } of rocks) element.classList.add("simulating");
   const observer = new ResizeObserver(resize);
@@ -204,6 +211,7 @@ export function startField(
   resume();
   return () => {
     cancelAnimationFrame(frame);
+    flyby?.stop();
     observer.disconnect();
     window.removeEventListener("pointermove", move);
     document.documentElement.removeEventListener("pointerleave", clearCursor);

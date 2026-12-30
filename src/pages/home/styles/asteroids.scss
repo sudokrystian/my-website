@@ -6,6 +6,15 @@
   --lane: min(-34px, calc((100% - 100svh + 148px) / 4));
   --crossing: 72s;
 
+  .chicken-flight {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: 2;
+    pointer-events: none;
+  }
+
   .voyager {
     position: absolute;
     left: 76%;

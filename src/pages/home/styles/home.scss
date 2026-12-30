@@ -187,15 +187,14 @@
     position: relative;
       background: #03091a url("../../../assets/games/thrust-away-banner.webp") center / cover;
 
-    &::after {
-      content: "";
+    .banner-chicken {
       position: absolute;
       top: 6%;
       right: 15%;
       width: 7%;
       aspect-ratio: 1;
-      background: url("../assets/space-chicken.svg") center / contain no-repeat;
       transform: rotate(-15deg);
+      pointer-events: none;
     }
 
     strong {

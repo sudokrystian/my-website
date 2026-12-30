@@ -57,11 +57,8 @@ export function advance(
   body.y = wrap(body.y + body.vy * seconds, area.height);
 }
 
-export function hitsVoyager(rock: Readonly<Body>, voyager: Readonly<Body>) {
-  return (
-    Math.hypot(rock.x - voyager.x, rock.y - voyager.y) <=
-    rock.radius + voyager.radius
-  );
+export function overlaps(a: Readonly<Body>, b: Readonly<Body>) {
+  return Math.hypot(a.x - b.x, a.y - b.y) <= a.radius + b.radius;
 }
 
 export function collide(a: Body, b: Body) {

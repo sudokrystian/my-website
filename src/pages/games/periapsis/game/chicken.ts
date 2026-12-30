@@ -1,12 +1,13 @@
 import { dt, launch, radius, step } from "./physics";
 import type { Course } from "./course";
 import { drawFeathers } from "../rendering/feathers";
-import sprite from "../assets/images/private-panic.webp";
+import {
+  createChickenSprite,
+  frames,
+  wingbeatSeconds,
+} from "../rendering/chickenSprite";
 
-// One 0.8-second wingbeat, sampled at 60 fps on the flight clock.
-const columns = 8;
-const frames = 48;
-const ticksPerFrame = Math.round(1 / (60 * dt));
+const ticksPerFrame = Math.round(wingbeatSeconds / (frames * dt));
 
 const flightTicks = Math.round(8 / dt);
 const gapTicks = Math.round(3 / dt);
@@ -157,36 +158,9 @@ export function createChicken(
   pattern: Course["chickens"] = "crossing",
   dives?: Dives,
 ) {
-  const image = new Image();
-  image.src = sprite;
+  const { drawSprite } = createChickenSprite(size);
   let state = crossing(0, pattern, dives);
   const flock = pattern === "flock";
-  function drawSprite(
-    c: CanvasRenderingContext2D,
-    point: Point,
-    angle: number,
-    facingRight: boolean,
-    frame: number,
-  ) {
-    if (!image.naturalWidth) return;
-    c.save();
-    c.translate(point.x, point.y);
-    c.rotate(angle);
-    if (facingRight) c.scale(-1, 1);
-    const tile = image.naturalWidth / columns;
-    c.drawImage(
-      image,
-      (frame % columns) * tile,
-      Math.floor(frame / columns) * tile,
-      tile,
-      tile,
-      -size / 2,
-      -size / 2,
-      size,
-      size,
-    );
-    c.restore();
-  }
   function drawBird(
     c: CanvasRenderingContext2D,
     position: ReturnType<typeof chickenPosition>,
