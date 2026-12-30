@@ -1,4 +1,4 @@
-import apolloSite from "../assets/images/apollo-site.svg";
+import apolloSite from "../assets/images/apollo-site.webp";
 import moonSurface from "../assets/images/moon.webp";
 
 let cachedMoon: HTMLCanvasElement | undefined;
@@ -42,9 +42,9 @@ export function moon() {
     if (site.naturalWidth) {
       c.save();
       c.rotate(-0.38);
-      // The lander's feet sit 90 units below the top of the artwork.
+      // The 2× render places the lander's center 64 units in and 100 down.
       const ground = -radius + 38;
-      c.drawImage(site, -100, ground - 90);
+      c.drawImage(site, -112, ground - 100, 240, 160);
       c.restore();
     }
   }
