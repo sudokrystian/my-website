@@ -299,6 +299,9 @@ export function fly(
     c.save();
     c.translate(offsetX, offsetY);
     c.scale(scale, scale);
+    // Keep Uranus's thin ringlets continuous at small display sizes.
+    if (import.meta.env.DEV && course.body === "Uranus")
+      c.imageSmoothingQuality = "medium";
     c.drawImage(globe, -2 * radius, -2 * radius, 4 * radius, 4 * radius);
     if (course.body === "Mars")
       drawCuriosity(c, radius, ticks * dt, reducedMotion.matches);
