@@ -44,6 +44,16 @@ Make Jupiter feel powerful while giving players room to recover. Review each ste
 
 - Experiment with atmospheric drag separately after tuning gravity and launch speed. Apply drag opposite the ship's motion only in a thin layer near Jupiter, increasing with density and speed squared. Let players use a shallow pass to brake, with a warning and plasma glow for deeper dives. Include drag in the trajectory preview and test recovery on touch and keyboard. Keep the Moon and Mars drag-free.
 
+### Saturn — Lord of the Wings
+
+Reward precise steering and timing. A stable orbit lets players recover from a missed gate, but the flock keeps returning.
+
+- [x] Start with 1.25× lunar gravity, 1.00× local circular speed and no drag. Keep all five gates and the existing chicken paths. Coasting clears the first two gates. The updated test flight clears all five in 869 ticks (7.24 s).
+- [x] Lower insertion speed to 0.94×. Coasting meets the crossing chicken at 3.25 s.
+- [x] Line up gate 3 with the Cassini Division, climb out through gate 4 and finish beyond the opposite ring tip. The test flight clears all five gates in 9.22 s.
+- [x] Brief players on Jupiter's victory banner about weaker gravity, harmless rings and lethal chickens.
+- [ ] Keep the existing horizontal crossings and diagonal dives. Gather feedback from more players on keyboard and touch before reconsidering the difficulty.
+
 **Campaign idea for review** — six Solar System levels followed by a final boss in open space beyond the Solar System.
 
 See [space Easter eggs and the Golden Record conspiracy](easter-eggs.md) for the story reveal and optional sightings by level.
@@ -52,6 +62,7 @@ See [space Easter eggs and the Golden Record conspiracy](easter-eggs.md) for the
 - Level 3, **Poultry in Motion** (Jupiter), has two dives per attempt.
 - Level 4, **Lord of the Wings** (Saturn), has five gates and a repeating sequence of horizontal crossings and diagonal dives. The rings are decorative. Chickens that hit Saturn burst into feathers.
 - Level 5, **Uranus**, starts with a development-only planet preview. Review the artwork before adding the [golden chicken and lightning bolts](decisions/0002-uranus-pickups.md). Review collection separately before implementing short boosts and tuning a wider course.
+  - Try an orbital chicken that swings around Uranus and crosses the player's path a second time before flying away. Keep its trajectory predictable across retries.
 - Leave level 6 and the boss mechanics open until we have more playtest feedback.
 
 **Playtest** — watch five people without coaching. Aim for four to clear a gate within a minute and three to voluntarily retry. Record where they lose control. If drifting feels better than orbit planning, try Neon Drifter, a neon time trial with the same gates and scoring.

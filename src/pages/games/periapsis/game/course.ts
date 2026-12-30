@@ -45,15 +45,15 @@ export const lordOfTheWings = {
   name: "Lord of the Wings",
   body: "Saturn",
   gravityScale: gravityScale.saturn,
-  insertionSpeed: 1,
+  insertionSpeed: 0.94,
   chickens: "flock" as const,
   gateRadius: 34,
   gates: [
-    { x: 188, y: -158 },
-    { x: -10, y: -238 },
-    { x: -135, y: -95 },
-    { x: -130, y: 185 },
-    { x: 165, y: 140 },
+    { x: 152, y: -182 },
+    { x: -45, y: -218 },
+    { x: -142, y: 60 }, // Cassini Division at the left ring tip.
+    { x: -40, y: 246 },
+    { x: 240, y: -102 }, // Follow the ring axis beyond the right tip.
   ],
 };
 export type Course = typeof martianOrbit & {

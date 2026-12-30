@@ -306,6 +306,22 @@ export default function Periapsis() {
               </p>
             </div>
           )}
+          {next?.body === "Saturn" && (
+            <div className="planet-warning" role="note">
+              <h3>
+                <span aria-hidden="true">🪐</span>
+                Next stop — {next.name}
+              </h3>
+              <p>
+                Saturn’s gravity is weaker, but its rings are crawling with
+                space chickens. Watch their flight paths and time your maneuvers
+                carefully.
+              </p>
+              <p>
+                <em>The rings are harmless. The chickens are not.</em>
+              </p>
+            </div>
+          )}
           <button
             onClick={() => {
               setResult(null);

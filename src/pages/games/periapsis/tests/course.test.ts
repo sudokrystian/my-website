@@ -124,21 +124,37 @@ it.each([
   },
 );
 
-it("Lord of the Wings lets a coasting ship clear only the opening pair", () => {
-  const ship = launch(lordOfTheWings.gravityScale);
+it("coasts through two Saturn gates before meeting the crossing chicken", () => {
+  const ship = launch(
+    lordOfTheWings.gravityScale,
+    lordOfTheWings.insertionSpeed,
+  );
+  const flock = createChicken(
+    new Audio(),
+    new Audio(),
+    lordOfTheWings.chickens,
+  );
   let gate = 0;
-  for (let tick = 0; tick < 1400; tick++) {
+  for (let tick = 0; tick < 480; tick++) {
     const before = { ...ship };
     step(ship);
+    if (flock.hits(before, ship, 780, tick)) {
+      expect(tick + 1).toBe(390);
+      expect(gate).toBe(2);
+      return;
+    }
     gate = advance(lordOfTheWings, gate, before, ship);
   }
-  expect(gate).toBe(2);
+  throw new Error("Expected the first crossing chicken to intercept the ship");
 });
 
-it.each([22, 25, 28])(
-  "clears all five Saturn gates with a %i-tick opening brake and normal thrust",
+it.each([55, 60, 65])(
+  "clears all five Saturn gates with a %i-tick downward thrust near gate 2",
   (ticks) => {
-    const ship = launch(lordOfTheWings.gravityScale);
+    const ship = launch(
+      lordOfTheWings.gravityScale,
+      lordOfTheWings.insertionSpeed,
+    );
     const flock = createChicken(
       new Audio(),
       new Audio(),
@@ -151,12 +167,12 @@ it.each([22, 25, 28])(
     const bird = crossing(0, "flock");
     for (let tick = 0; tick < 1200 && gate < 5; tick++) {
       const before = { ...ship };
-      // Brake at gate 1, thrust left at gate 3, then brake again near gate 4.
-      const braking =
-        (tick >= 145 && tick < 145 + ticks) || (tick >= 680 && tick < 710);
+      // Dive past the chicken, line up with the left rings and brake before gate 4.
+      const down = tick >= 240 && tick < 240 + ticks ? 95 : 0;
+      const left = tick >= 385 && tick < 405 ? -95 : 0;
+      const braking = tick >= 520 && tick < 540;
       const brake = braking ? -95 / Math.hypot(ship.vx, ship.vy) : 0;
-      const left = tick >= 470 && tick < 525 ? -95 : 0;
-      step(ship, ship.vx * brake + left, ship.vy * brake);
+      step(ship, ship.vx * brake + left, ship.vy * brake + down);
       if (flock.hits(before, ship, 780, tick))
         throw new Error(`Chicken collision at tick ${tick}`);
       for (const birdPosition of [
@@ -177,9 +193,9 @@ it.each([22, 25, 28])(
     expect(ship.crashed).toBe(false);
     expect(peak).toBeLessThan(warningRadius);
     expect(gate).toBe(5);
-    if (ticks === 28) {
-      expect(gateTicks).toEqual([116, 321, 460, 645, 960]);
-      expect(closest).toBeCloseTo(33.63, 2);
+    if (ticks === 60) {
+      expect(gateTicks).toEqual([141, 291, 449, 577, 1106]);
+      expect(closest).toBeCloseTo(52.3, 2);
     }
   },
 );
