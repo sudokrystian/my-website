@@ -307,11 +307,53 @@
     text-shadow: 0 4px #167080;
   }
   p,
-  &.briefing-card > span:not(.mission-emblem, .scoreboard, .invasion-alert) {
+  .objective {
     display: block;
     margin: 0;
     font: 500 clamp(13px, 1.15vw, 24px)/1.5 system-ui;
     color: #baddf5;
+  }
+  .flight-guide {
+    display: grid;
+    justify-items: center;
+    gap: 0.65em;
+    width: min(100%, 28em);
+    margin: clamp(12px, 2.4vh, 32px) auto 0;
+    padding: 0.8em 0;
+    border: 1px solid #70edff45;
+    border-radius: 0.85em;
+    background: #05142a99;
+    color: #eaf6ff;
+    font: 600 clamp(13px, 1.12vw, 23px)/1.35 system-ui;
+    svg {
+      color: #70edff;
+      font-size: 1.15em;
+      vertical-align: -0.18em;
+    }
+    kbd {
+      padding: 0.08em 0.38em;
+      color: #91faff;
+      background: #153350;
+      border: 1px solid #70edff66;
+      border-bottom-width: 3px;
+      border-radius: 0.35em;
+      font: 700 1em monospace;
+    }
+  }
+  .control-alternative {
+    padding-inline: 0.5em;
+    color: #baddf5;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  .control-row {
+    display: flex;
+    gap: clamp(12px, 2vw, 2em);
+    > span {
+      display: flex;
+      align-items: center;
+      gap: 0.35em;
+    }
   }
   .invasion-alert {
     display: block;
@@ -378,6 +420,51 @@
     animation: mission-arrival 0.45s ease-out both;
     .mission-emblem {
       animation: mission-arrival 0.5s 0.13s ease-out both;
+    }
+  }
+}
+@media (max-height: 620px),
+  (min-aspect-ratio: 2/1) and (max-height: 900px),
+  (max-width: 460px) and (max-height: 700px) {
+  .periapsis .briefing-card {
+    padding-block: 10px;
+    @media (max-height: 540px), (min-aspect-ratio: 2/1) {
+      .mission-emblem {
+        display: none;
+      }
+    }
+    .flight-guide {
+      gap: 0.35em;
+      margin-top: 6px;
+      padding-block: 0.4em;
+    }
+    b {
+      margin-block: 10px 4px;
+      padding-block: 0.55em;
+    }
+  }
+}
+@media (max-height: 420px) {
+  @media (min-width: 480px) {
+    .periapsis .briefing-card {
+      max-width: 80vw;
+    }
+  }
+  .periapsis:has(.briefing) header {
+    top: 6px;
+    left: 2%;
+    right: 2%;
+    > div,
+    button:disabled {
+      display: none;
+    }
+    nav {
+      width: 100%;
+      justify-content: space-between;
+      pointer-events: none;
+      > :is(button, a) {
+        pointer-events: auto;
+      }
     }
   }
 }

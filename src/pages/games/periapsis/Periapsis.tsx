@@ -12,10 +12,12 @@ import { Music } from "./components/Music";
 import {
   FiChevronsDown,
   FiLogOut,
+  FiMousePointer,
   FiPause,
   FiPlay,
   FiRotateCcw,
   FiRotateCw,
+  FiSmartphone,
 } from "react-icons/fi";
 import {
   lazy,
@@ -164,8 +166,55 @@ export default function Periapsis() {
             </span>
             <span className="invasion-alert">Aliens are invading!</span>
             <strong>Escape the Solar System!</strong>
-            <span>Coast through gate 1, then aim for gate 2.</span>
-            <span>Avoid {course.body}. A red path means impact.</span>
+            <span className="objective">
+              Coast through gate 1, then aim for gate 2.
+            </span>
+            <span className="objective">
+              Avoid {course.body}. A red path means impact.
+            </span>
+            <span className="flight-guide">
+              <span className="launch-default">
+                <FiMousePointer /> Aim with the mouse. Click and hold to thrust.
+              </span>
+              <span className="launch-touch">
+                <FiSmartphone /> Hold and drag to steer and thrust.
+              </span>
+              <span className="control-alternative">
+                <span className="launch-default">
+                  You can also use your keyboard if you want to make it
+                  harder...
+                </span>
+                <span className="launch-touch">
+                  You can also use the buttons at the bottom if you want to make
+                  it harder...
+                </span>
+              </span>
+              <span className="control-row">
+                <span>
+                  <span className="launch-default">
+                    <kbd>A</kbd> <kbd>D</kbd>
+                  </span>
+                  <span className="launch-touch">
+                    <FiRotateCcw /> <FiRotateCw />
+                  </span>
+                  Turn
+                </span>
+                <span>
+                  <kbd className="launch-default">W</kbd>
+                  <span className="launch-touch">
+                    <FaRocket />
+                  </span>
+                  Thrust
+                </span>
+                <span>
+                  <kbd className="launch-default">S</kbd>
+                  <span className="launch-touch">
+                    <FiChevronsDown />
+                  </span>
+                  Brake
+                </span>
+              </span>
+            </span>
             <Scoreboard scores={scores} />
             <b>
               <FiPlay />
