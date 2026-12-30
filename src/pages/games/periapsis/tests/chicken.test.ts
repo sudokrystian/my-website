@@ -165,8 +165,10 @@ it.each([300, 780, 1400])(
   (halfWidth) => {
     for (const burn of [0, 16, 22, 28]) {
       const chicken = crossing();
-      const ship = launch();
-      let gate = 0,
+      const ship = launch(poultryInMotion.gravityScale);
+      const gateTicks: number[] = [];
+      let closest = Infinity,
+        gate = 0,
         hit = false;
       for (let i = 0; i < 1200 && gate < poultryInMotion.gates.length; i++) {
         const before = { ...ship };
@@ -175,16 +177,23 @@ it.each([300, 780, 1400])(
         step(ship, ship.vx * thrust, ship.vy * thrust);
         const start = chickenPosition(chicken, halfWidth);
         tickChicken(chicken);
-        hit = hitsChicken(
-          before,
-          ship,
-          start,
-          chickenPosition(chicken, halfWidth),
-        );
+        const end = chickenPosition(chicken, halfWidth);
+        hit = hitsChicken(before, ship, start, end);
         if (hit) break;
-        gate = advance(poultryInMotion, gate, before, ship);
+        if (end)
+          closest = Math.min(
+            closest,
+            Math.hypot(ship.x - end.x, ship.y - end.y),
+          );
+        const next = advance(poultryInMotion, gate, before, ship);
+        if (next !== gate) gateTicks.push(i + 1);
+        gate = next;
       }
       expect(ship.crashed).toBe(false);
+      if (burn === 16) {
+        expect(gateTicks).toEqual([97, 441, 623, 840]);
+        expect(closest).toBeCloseTo(49.82, 2);
+      }
       expect(hit).toBe(burn === 0);
       expect(gate).toBe(burn === 0 ? 1 : 4);
     }

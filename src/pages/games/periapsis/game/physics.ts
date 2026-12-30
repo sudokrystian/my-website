@@ -3,15 +3,23 @@ export const radius = 85;
 // Both distances are measured from the planet's centre, not its surface.
 export const warningRadius = 320;
 export const beltRadius = 650;
-const mu = 5_000_000;
+const lunarMu = 5_000_000;
 const start = 245;
 
-export function launch() {
-  return { x: start, y: 0, vx: 0, vy: -Math.sqrt(mu / start), crashed: false };
+export function launch(gravityScale: number) {
+  const mu = lunarMu * gravityScale;
+  return {
+    mu,
+    x: start,
+    y: 0,
+    vx: 0,
+    vy: -Math.sqrt(mu / start),
+    crashed: false,
+  };
 }
 export type Ship = ReturnType<typeof launch>;
 
-export function gravity(distance: number) {
+export function gravity(mu: number, distance: number) {
   return mu / (distance * distance);
 }
 
@@ -20,7 +28,7 @@ export function step(s: Ship, ax = 0, ay = 0) {
   if (s.crashed) return;
   function kick() {
     const r = Math.hypot(s.x, s.y);
-    const g = gravity(r) / r;
+    const g = gravity(s.mu, r) / r;
     s.vx += ((ax - g * s.x) * dt) / 2;
     s.vy += ((ay - g * s.y) * dt) / 2;
   }

@@ -1,6 +1,9 @@
+import { gravityScale } from "./planetaryGravity";
+
 export const firstFlight = {
   name: "First Flight",
   body: "the Moon",
+  gravityScale: gravityScale.moon,
   gateRadius: 45,
   gates: [
     { x: 0, y: -245 },
@@ -12,6 +15,7 @@ export const firstFlight = {
 export const martianOrbit = {
   name: "Martian Orbit",
   body: "Mars",
+  gravityScale: gravityScale.mars,
   gateRadius: 32,
   gates: [
     { x: 0, y: -245 },
@@ -22,6 +26,7 @@ export const martianOrbit = {
 export const poultryInMotion = {
   name: "Poultry in Motion",
   body: "Jupiter",
+  gravityScale: gravityScale.jupiter,
   chickens: "crossing" as const,
   gateRadius: 34,
   gates: [
@@ -34,6 +39,7 @@ export const poultryInMotion = {
 export const lordOfTheWings = {
   name: "Lord of the Wings",
   body: "Saturn",
+  gravityScale: gravityScale.saturn,
   chickens: "flock" as const,
   gateRadius: 34,
   gates: [
@@ -57,7 +63,14 @@ export const courses: Course[] = [
   lordOfTheWings,
   // Borrow the Mars layout for the artwork review.
   ...(import.meta.env.DEV
-    ? [{ ...martianOrbit, name: "Uranus", body: "Uranus" }]
+    ? [
+        {
+          ...martianOrbit,
+          name: "Uranus",
+          body: "Uranus",
+          gravityScale: gravityScale.uranus,
+        },
+      ]
     : []),
 ];
 

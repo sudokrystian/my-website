@@ -57,7 +57,7 @@ export function fly(
   const warning = hud.querySelector<HTMLElement>(".belt-warning")!;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let explosionState: { start: number; cause: "planet" | "belt" } | null = null;
-  let ship = launch(),
+  let ship = launch(course.gravityScale),
     trail: { x: number; y: number }[] = [];
   let width = 0,
     height = 0,
@@ -113,7 +113,7 @@ export function fly(
     explosion.currentTime = 0;
     chicken?.reset();
     clear();
-    ship = launch();
+    ship = launch(course.gravityScale);
     onResult(null);
     index = 0;
     trail = [];
@@ -345,7 +345,7 @@ export function fly(
     const values = [
       Math.hypot(ship.vx, ship.vy),
       distance() - radius,
-      gravity(distance()),
+      gravity(ship.mu, distance()),
     ];
     values.forEach((v, i) => {
       const text = Math.max(0, v).toFixed(1);
