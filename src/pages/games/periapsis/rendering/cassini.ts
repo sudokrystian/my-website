@@ -1,4 +1,4 @@
-import cassiniUrl from "../assets/images/cassini.svg";
+import cassiniUrl from "../assets/images/cassini.webp";
 
 const probe = new Image();
 probe.src = cassiniUrl;
