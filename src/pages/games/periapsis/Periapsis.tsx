@@ -1,6 +1,13 @@
 import { courses } from "./game/course";
 import { FaRocket, FaTrophy, FaStar } from "react-icons/fa";
 import PageMeta from "../../../components/page-meta/PageMeta";
+import ResponsiveBackground from "../../../shared/components/ResponsiveBackground/ResponsiveBackground";
+import sky1280 from "./assets/images/sky-wide-1280.webp";
+import sky1920 from "./assets/images/sky-wide-1920.webp";
+import sky2560 from "./assets/images/sky-wide-2560.webp";
+import sky3840 from "./assets/images/sky-wide-3840.webp";
+import portrait900 from "./assets/images/sky-portrait-900.webp";
+import portrait1440 from "./assets/images/sky-portrait-1440.webp";
 import { Music } from "./components/Music";
 import {
   FiChevronsDown,
@@ -100,6 +107,23 @@ export default function Periapsis() {
         title="Thrust Away!"
         description="Pilot a spacecraft through orbital gates around the Moon, Mars, Jupiter and Saturn."
       />
+      <ResponsiveBackground
+        className="flight-sky"
+        src={sky1920}
+        sizes="max(100vw, 177.78vh)"
+        variants={{
+          1280: sky1280,
+          1920: sky1920,
+          2560: sky2560,
+          3840: sky3840,
+        }}
+      >
+        <source
+          media="(orientation: portrait)"
+          sizes="max(100vw, 50vh)"
+          srcSet={`${portrait900} 900w, ${portrait1440} 1440w`}
+        />
+      </ResponsiveBackground>
       <canvas ref={canvas} aria-label={`Spacecraft orbiting ${course.body}`} />
       <div className="flight-frame" aria-hidden="true" />
       <header>

@@ -22,7 +22,6 @@ import { mars } from "../rendering/mars";
 import { drawCuriosity } from "../rendering/curiosity";
 import { drawSaturnForeground, saturn } from "../rendering/saturn";
 import { uranus } from "../rendering/uranus";
-import { sky } from "../rendering/art";
 import { createChicken } from "./chicken";
 
 export type FlightResult = "victory" | "chicken" | "planet" | "belt" | null;
@@ -61,7 +60,6 @@ export function fly(
   const warning = hud.querySelector<HTMLElement>(".belt-warning")!;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let blastStart: number | null = null;
-  let background: HTMLCanvasElement;
   let ship = launch(),
     trail: { x: number; y: number }[] = [];
   let width = 0,
@@ -104,7 +102,6 @@ export function fly(
       (width * ratio) / 2,
       (height * ratio) / 2,
     );
-    background = sky(width, height);
   }
   function clear() {
     keys.clear();
@@ -268,7 +265,7 @@ export function fly(
       if (trail.length > 260) trail.shift();
       elapsed -= dt;
     }
-    c.drawImage(background, -width / 2, -height / 2);
+    c.clearRect(-width / 2, -height / 2, width, height);
     const approaching =
       !ship.crashed && index < gates.length && distance() >= warningRadius;
     const danger = Math.min(
