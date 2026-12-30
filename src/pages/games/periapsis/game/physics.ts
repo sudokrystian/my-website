@@ -7,11 +7,27 @@ export const beltRadius = 650;
 const lunarMu = 5_000_000;
 const start = 245;
 
+export type Atmosphere = Readonly<{ height: number; drag: number }>;
+
+// Fraction of the layer below its outer edge, reaching 1 at the surface.
+export function atmosphericDepth(
+  atmosphere: Atmosphere | undefined,
+  distance: number,
+) {
+  if (!atmosphere || distance >= radius + atmosphere.height) return 0;
+  return 1 - (distance - radius) / atmosphere.height;
+}
+
 // Insertion speed is a fraction of the local circular speed at launch only.
-export function launch(gravityScale: number, insertionSpeed = 1) {
+export function launch(
+  gravityScale: number,
+  insertionSpeed = 1,
+  atmosphere?: Atmosphere,
+) {
   const mu = lunarMu * gravityScale;
   return {
     mu,
+    atmosphere,
     x: start,
     y: 0,
     vx: 0,
@@ -31,8 +47,15 @@ export function step(s: Ship, ax = 0, ay = 0) {
   function kick() {
     const r = Math.hypot(s.x, s.y);
     const g = gravity(s.mu, r) / r;
-    s.vx += ((ax - g * s.x) * dt) / 2;
-    s.vy += ((ay - g * s.y) * dt) / 2;
+    // Density rises smoothly with depth. Multiplying by velocity gives
+    // quadratic drag opposite the direction of travel, regardless of heading.
+    const depth = atmosphericDepth(s.atmosphere, r);
+    const drag =
+      depth && s.atmosphere
+        ? s.atmosphere.drag * depth ** 2 * Math.hypot(s.vx, s.vy)
+        : 0;
+    s.vx += ((ax - g * s.x - drag * s.vx) * dt) / 2;
+    s.vy += ((ay - g * s.y - drag * s.vy) * dt) / 2;
   }
   kick();
   const dx = s.vx * dt,

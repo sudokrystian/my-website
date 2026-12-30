@@ -9,6 +9,34 @@ const silhouette = new Path2D(
 );
 const plume = new Path2D("M0 -2.4 Q-0.7 -1.6 -1 0 Q-0.7 1.6 0 2.4 Z");
 
+// The leading edge heats up even when the pilot turns to brake.
+export function drawPlasma(
+  c: CanvasRenderingContext2D,
+  direction: number,
+  depth: number,
+) {
+  c.save();
+  c.rotate(direction);
+  c.globalAlpha = Math.min(1, depth * 2.6);
+  const glow = c.createRadialGradient(6, 0, 9, 6, 0, 36);
+  glow.addColorStop(0, "#ffcb64bd");
+  glow.addColorStop(0.45, "#ff652681");
+  glow.addColorStop(1, "#ff350000");
+  c.fillStyle = glow;
+  c.fillRect(-30, -36, 72, 72);
+  const rim = c.createLinearGradient(-18, 0, 25, 0);
+  rim.addColorStop(0, "#ff501000");
+  rim.addColorStop(0.65, "#ff802d");
+  rim.addColorStop(1, "#fff3bb");
+  c.strokeStyle = rim;
+  c.lineWidth = 1 + 3 * depth;
+  c.beginPath();
+  c.moveTo(-18, -24);
+  c.bezierCurveTo(39, -22, 39, 22, -18, 24);
+  c.stroke();
+  c.restore();
+}
+
 export function fighter(
   c: CanvasRenderingContext2D,
   burning: boolean,

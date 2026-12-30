@@ -293,6 +293,39 @@
     font: 500 clamp(13px, 1.15vw, 24px)/1.5 system-ui;
     color: #baddf5;
   }
+  .planet-warning {
+    width: min(100%, 32em);
+    box-sizing: border-box;
+    margin: clamp(12px, 2.4vh, 32px) auto 0;
+    padding: 0.8em 1em;
+    border: 1px solid #ffbd5766;
+    border-radius: 0.85em;
+    background: linear-gradient(115deg, #ffae3914, #ff823609), #091528;
+    font: 500 clamp(13px, 1.1vw, 22px)/1.4 system-ui;
+    h3 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45em;
+      margin: 0 0 0.3em;
+      font: 800 1.1em/1.2 system-ui;
+      color: #ffda80;
+    }
+    svg {
+      flex: none;
+      font-size: 1.2em;
+    }
+    p {
+      color: #e2edfa;
+      font: inherit;
+      text-wrap: pretty;
+    }
+    @media (max-height: 480px) {
+      margin-top: 6px;
+      padding: 0.45em 0.7em;
+      width: 100%;
+    }
+  }
   .flight-guide {
     display: grid;
     justify-items: center;
@@ -445,6 +478,28 @@
       > :is(button, a) {
         pointer-events: auto;
       }
+    }
+  }
+}
+@media (max-width: 900px), (max-height: 620px) {
+  .periapsis:has(.planet-warning) :is(footer, aside, .mission) {
+    display: none;
+  }
+}
+@media (max-height: 420px) {
+  .periapsis .victory:has(.planet-warning) {
+    top: calc(50% + 24px);
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
+    padding-block: 4px;
+    .mission-emblem {
+      display: none;
+    }
+    h2 {
+      margin-block: 0;
+    }
+    button {
+      margin-block: 8px;
     }
   }
 }

@@ -1,4 +1,6 @@
+import { poultryInMotion } from "../game/course";
 import {
+  atmosphericDepth,
   beltRadius,
   dt,
   gravity,
@@ -8,6 +10,50 @@ import {
   warningRadius,
 } from "../game/physics";
 describe("Periapsis", () => {
+  it("only slows a ship inside a configured atmosphere", () => {
+    const air = poultryInMotion.atmosphere;
+    expect(atmosphericDepth(air, radius + air.height)).toBe(0);
+    expect(atmosphericDepth(air, radius + air.height / 2)).toBe(0.5);
+    expect(atmosphericDepth(undefined, radius)).toBe(0);
+    const vacuum = launch(1.5, 0.85);
+    const ship = { ...vacuum, atmosphere: air };
+    for (let i = 0; i < 120; i++) {
+      step(vacuum);
+      step(ship);
+    }
+    expect(ship).toEqual({ ...vacuum, atmosphere: air });
+    for (let i = 0; i < 240; i++) {
+      step(vacuum);
+      step(ship);
+    }
+    const energy = (s: typeof vacuum) =>
+      (s.vx ** 2 + s.vy ** 2) / 2 - s.mu / Math.hypot(s.x, s.y);
+    expect(energy(ship)).toBeLessThan(energy(vacuum));
+  });
+
+  it("shrinks Jupiter's coasting orbit over multiple passes and predicts the final impact", () => {
+    const { gravityScale, insertionSpeed, atmosphere } = poultryInMotion;
+    const ship = launch(gravityScale, insertionSpeed, atmosphere);
+    let previous = ship.x;
+    for (let pass = 0; pass < 3; pass++) {
+      let outer = 0;
+      for (let i = 0; i < 5 / dt; i++) {
+        step(ship);
+        if (i >= 4 / dt) outer = Math.max(outer, Math.hypot(ship.x, ship.y));
+      }
+      expect(ship.crashed).toBe(false);
+      expect(outer).toBeLessThan(previous);
+      previous = outer;
+    }
+    const forecast = { ...ship };
+    for (let i = 0; i < 6 / dt; i++) step(forecast);
+    expect(forecast.crashed).toBe(true);
+    expect(Math.hypot(forecast.x, forecast.y)).toBeCloseTo(radius);
+    expect(ship.crashed).toBe(false);
+    for (let i = 0; i < 6 / dt; i++) step(ship);
+    expect(ship).toEqual(forecast);
+  });
+
   it("keeps the original lunar launch and inverse-square pull", () => {
     const ship = launch(1);
     expect(ship.mu).toBe(5_000_000);

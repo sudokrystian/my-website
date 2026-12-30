@@ -11,6 +11,7 @@ import portrait900 from "./assets/images/sky-portrait-900.webp";
 import portrait1440 from "./assets/images/sky-portrait-1440.webp";
 import { Music } from "./components/Music";
 import {
+  FiAlertTriangle,
   FiChevronsDown,
   FiClock,
   FiLayers,
@@ -293,6 +294,18 @@ export default function Periapsis() {
             </p>
           </div>
           {!unranked && <Scoreboard scores={scores} current={run} />}
+          {next?.body === "Jupiter" && (
+            <div className="planet-warning" role="note">
+              <h3>
+                <FiAlertTriangle aria-hidden="true" />
+                Entering Jupiter’s gravity well
+              </h3>
+              <p>
+                Jupiter has the strongest gravity of any planet. Fly too low and
+                atmospheric drag will DRAG YOU IN.
+              </p>
+            </div>
+          )}
           <button
             onClick={() => {
               setResult(null);

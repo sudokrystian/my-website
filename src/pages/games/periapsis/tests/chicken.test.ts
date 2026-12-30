@@ -5,9 +5,10 @@ import {
   divePosition,
   tickChicken,
   hitsChicken,
+  jupiterDives,
 } from "../game/chicken";
 import { advance, poultryInMotion } from "../game/course";
-import { dt, launch, radius, step } from "../game/physics";
+import { dt, fullThrust, launch, radius, step } from "../game/physics";
 
 it("loops the wingbeat on flight ticks and holds the first pose for reduced motion", () => {
   const width = vi.spyOn(HTMLImageElement.prototype, "naturalWidth", "get");
@@ -42,6 +43,89 @@ it("loops the wingbeat on flight ticks and holds the first pose for reduced moti
   } finally {
     width.mockRestore();
   }
+});
+
+describe("Jupiter dives", () => {
+  function setup() {
+    const impact = new Audio();
+    const squawk = new Audio();
+    for (const clip of [impact, squawk]) {
+      clip.pause = vi.fn();
+      clip.play = vi.fn().mockResolvedValue(undefined);
+    }
+    const dives = jupiterDives(poultryInMotion);
+    const birds = createChicken(
+      squawk,
+      impact,
+      poultryInMotion.chickens,
+      dives,
+    );
+    return { birds, dives, impact, squawk };
+  }
+
+  it("predicts the lethal upper dive and stops collisions at the impact", () => {
+    const { birds, dives, impact } = setup();
+    const state = crossing(0, "crossing", dives);
+    const last = 653;
+    const end = chickenPosition(state, 300, last)!;
+    expect(Math.abs(end.x)).toBeLessThan(2);
+    expect(end.y).toBeCloseTo(-116, 0);
+    expect(chickenPosition(state, 1400, last)).toEqual(end);
+    expect(chickenPosition(state, 300, last + 1)).toBeNull();
+    expect(birds.hits(end, end, 300, last - 1)).toBe(true);
+    expect(birds.hits(end, end, 300, last)).toBe(false);
+    for (let i = 0; i < last - 1; i++) birds.tick();
+    expect(impact.play).not.toHaveBeenCalled();
+    expect(birds.hits(end, end, 300)).toBe(true);
+    birds.tick();
+    expect(birds.hits(end, end, 300)).toBe(false);
+    expect(impact.play).toHaveBeenCalledOnce();
+  });
+
+  it("crashes the lower bird and ends Jupiter's sequence until restart", () => {
+    const { birds, dives, impact, squawk } = setup();
+    const state = crossing(0, "crossing", dives);
+    const last = 1936;
+    const end = chickenPosition(state, 300, last)!;
+    expect(end.x).toBeLessThan(0);
+    expect(end.y).toBeGreaterThan(0);
+    expect(end.y).toBeLessThan(178);
+    expect(Math.hypot(end.x, end.y)).toBeCloseTo(radius + 32, 0);
+    expect(chickenPosition(state, 1400, last)).toEqual(end);
+    expect(birds.hits(end, end, 300, last - 1)).toBe(true);
+    for (let i = 0; i < last - 1; i++) birds.tick();
+    expect(impact.play).toHaveBeenCalledOnce();
+    expect(birds.hits(end, end, 300)).toBe(true);
+    birds.tick();
+    expect(birds.hits(end, end, 300)).toBe(false);
+    expect(impact.play).toHaveBeenCalledTimes(2);
+    for (let tick = last + 1; tick <= 60 / dt; tick++) {
+      expect(chickenPosition(state, 300, tick)).toBeNull();
+      birds.tick();
+    }
+    expect(squawk.play).toHaveBeenCalledTimes(2);
+    expect(impact.play).toHaveBeenCalledTimes(2);
+    birds.reset();
+    expect(birds.hits(end, end, 300, last - 1)).toBe(true);
+  });
+
+  it("starts offscreen on every attempt and respects mute for both dives", () => {
+    const { birds, dives, impact } = setup();
+    expect(dives).toHaveLength(2);
+    for (const width of [300, 1400]) {
+      const start = chickenPosition(crossing(0, "crossing", dives), width)!;
+      expect(start.x).toBeLessThanOrEqual(-width - 45);
+    }
+    impact.muted = true;
+    for (let i = 0; i < 17 / dt; i++) birds.tick();
+    expect(impact.play).not.toHaveBeenCalled();
+    birds.reset();
+    impact.muted = false;
+    for (let i = 0; i < 5 / dt; i++) birds.tick();
+    expect(impact.play).not.toHaveBeenCalled();
+    for (let i = 0; i < 1 / dt; i++) birds.tick();
+    expect(impact.play).toHaveBeenCalledOnce();
+  });
 });
 
 describe("Lord of the Wings", () => {
@@ -196,20 +280,30 @@ it("detects fast crossings but ignores near misses and the respawn gap", () => {
   expect(hitsChicken(from, to, null, from)).toBe(false);
 });
 it.each([300, 780, 1400])(
-  "keeps the dodge consistent at half-width %i",
+  "keeps Jupiter's coast and powered routes consistent at half-width %i",
   (halfWidth) => {
-    for (const burn of [0, 16, 22, 28]) {
-      const chicken = crossing();
-      const ship = launch(poultryInMotion.gravityScale);
+    for (const burnTicks of [0, 16, 18, 20]) {
+      const chicken = crossing(0, "crossing", jupiterDives(poultryInMotion));
+      const ship = launch(
+        poultryInMotion.gravityScale,
+        poultryInMotion.insertionSpeed,
+        poultryInMotion.atmosphere,
+      );
       const gateTicks: number[] = [];
+      let leftPasses = 0;
       let closest = Infinity,
         gate = 0,
         hit = false;
-      for (let i = 0; i < 1200 && gate < poultryInMotion.gates.length; i++) {
+      for (let i = 0; i < 15 / dt && gate < poultryInMotion.gates.length; i++) {
         const before = { ...ship };
-        const thrust =
-          i >= 132 && i < 132 + burn ? -95 / Math.hypot(ship.vx, ship.vy) : 0;
-        step(ship, ship.vx * thrust, ship.vy * thrust);
+        // Raise the first orbit to gate three, then brake for the inner finish.
+        const down = i >= 350 && i < 350 + burnTicks;
+        const brake =
+          burnTicks > 0 && i >= 850 && i < 857
+            ? fullThrust / Math.hypot(ship.vx, ship.vy)
+            : 0;
+        step(ship, -ship.vx * brake, down ? fullThrust : -ship.vy * brake);
+        if (ship.x < 0 && before.y < 0 && ship.y >= 0) leftPasses++;
         const start = chickenPosition(chicken, halfWidth);
         tickChicken(chicken);
         const end = chickenPosition(chicken, halfWidth);
@@ -225,12 +319,15 @@ it.each([300, 780, 1400])(
         gate = next;
       }
       expect(ship.crashed).toBe(false);
-      if (burn === 16) {
-        expect(gateTicks).toEqual([97, 441, 623, 840]);
-        expect(closest).toBeCloseTo(49.82, 2);
+      expect(hit).toBe(false);
+      if (burnTicks === 0) {
+        expect(gateTicks).toEqual([91, 373]);
+      } else {
+        expect(gate).toBe(4);
+        expect(leftPasses).toBe(2);
+        expect(gateTicks[3] * dt).toBeGreaterThanOrEqual(6);
+        expect(closest).toBeGreaterThan(32);
       }
-      expect(hit).toBe(burn === 0);
-      expect(gate).toBe(burn === 0 ? 1 : 4);
     }
   },
 );

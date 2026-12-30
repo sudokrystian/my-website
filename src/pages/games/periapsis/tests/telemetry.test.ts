@@ -45,6 +45,12 @@ it("shows the level time and moves a single indicator as the ship changes zones"
   );
 });
 
+it("shows drag during a pass but prioritizes an incoming collision", () => {
+  expect(flightWarning(undefined, false, false, true)).toContain("drag");
+  expect(flightWarning("planet", false, true, true)).toContain("Impact");
+  expect(flightWarning(undefined, false, false)).toBe("");
+});
+
 it("separates the current flight zone from a predicted belt crossing", () => {
   const ship = launch(1);
   ship.x = radius + 81;

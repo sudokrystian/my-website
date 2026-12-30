@@ -1,4 +1,5 @@
 import { gravityScale } from "./planetaryGravity";
+import type { Atmosphere } from "./physics";
 
 export const firstFlight = {
   name: "First Flight",
@@ -29,14 +30,15 @@ export const poultryInMotion = {
   name: "Poultry in Motion",
   body: "Jupiter",
   gravityScale: gravityScale.jupiter,
-  insertionSpeed: 1,
+  insertionSpeed: 0.85,
+  atmosphere: { height: 75, drag: 0.0015 },
   chickens: "crossing" as const,
   gateRadius: 34,
   gates: [
     { x: 201, y: -140 },
-    { x: -130, y: -136 },
-    { x: -127, y: 84 },
-    { x: 129, y: 136 },
+    { x: -132, y: 48 },
+    { x: 275, y: 0 },
+    { x: 155, y: 85 },
   ],
 };
 export const lordOfTheWings = {
@@ -55,6 +57,7 @@ export const lordOfTheWings = {
   ],
 };
 export type Course = typeof martianOrbit & {
+  atmosphere?: Atmosphere;
   chickens?: "crossing" | "flock";
   hint?: string;
   touchHint?: string;

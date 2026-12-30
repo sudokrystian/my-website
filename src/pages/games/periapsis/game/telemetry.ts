@@ -5,6 +5,7 @@ export function flightWarning(
   predicted: "planet" | "belt" | "chicken" | undefined,
   nearBelt: boolean,
   mobile: boolean,
+  inAtmosphere = false,
 ) {
   if (predicted === "belt")
     return mobile
@@ -12,6 +13,7 @@ export function flightWarning(
       : "⚠ Asteroid belt ahead · Press S to brake!";
   if (predicted === "chicken") return "⚠ Chicken on your path!";
   if (predicted === "planet") return "⚠ Impact ahead!";
+  if (inAtmosphere) return "⚠ Atmospheric drag";
   return nearBelt ? "⚠ Near asteroid belt" : "";
 }
 

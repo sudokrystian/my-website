@@ -1,4 +1,4 @@
-import { dt, radius } from "./physics";
+import { dt, launch, radius, step } from "./physics";
 import type { Course } from "./course";
 import { drawFeathers } from "../rendering/feathers";
 import sprite from "../assets/images/private-panic.webp";
@@ -23,21 +23,56 @@ const courseEdge = 280;
 const lanes = [-234, 178];
 const size = 90;
 const hitRadius = 32; // Suit and helmet only. Wings and feet are safe.
+const approachTicks = Math.round(2.5 / dt);
+
+// Sample once so drawing, collision checks and the six-second forecast all
+// follow exactly the same gravity and drag without re-integrating each frame.
+export function jupiterDives(course: Course) {
+  function fall(x: number, y: number, vx: number, vy: number) {
+    const bird = {
+      ...launch(course.gravityScale, course.insertionSpeed, course.atmosphere),
+      x,
+      y,
+      vx,
+      vy,
+    };
+    const path = [];
+    let wingFrame = 0;
+    for (let tick = 0; tick <= flightTicks; tick++) {
+      const { x, y, vx, vy } = bird;
+      path.push({ x, y, vx, vy, wingFrame });
+      const clearance = Math.hypot(x, y) - radius - hitRadius;
+      if (clearance <= 0) return path;
+      const panic = Math.max(0, 1 - clearance / 135);
+      wingFrame += (1 + 2.5 * panic) / ticksPerFrame;
+      step(bird);
+    }
+    throw new Error("Jupiter chicken missed the planet");
+  }
+  return lanes.map((y) => fall(-560, y, 140, 0));
+}
+type Dives = ReturnType<typeof jupiterDives>;
 
 // Squawk near the gates, where even a portrait viewport can see the bird.
-export function crossing(pass = 0, pattern: Course["chickens"] = "crossing") {
+export function crossing(
+  pass = 0,
+  pattern: Course["chickens"] = "crossing",
+  dives?: Dives,
+) {
   return {
     pass,
     pattern,
+    dives,
     tick: 0,
     callAt: Math.round(flightTicks / 2 + (Math.random() * 2 - 1) / dt),
   };
 }
 
 export function tickChicken(state: ReturnType<typeof crossing>) {
+  if (state.dives && state.pass >= state.dives.length) return false;
   state.tick++;
   if (state.tick === (state.pattern === "flock" ? flockTicks : cycleTicks)) {
-    Object.assign(state, crossing(state.pass + 1, state.pattern));
+    Object.assign(state, crossing(state.pass + 1, state.pattern, state.dives));
   }
   return state.tick === state.callAt;
 }
@@ -55,6 +90,26 @@ export function chickenPosition(
   if (tick >= flightTicks) return null;
   const pass = state.pass + Math.floor(ticks / cycleTicks);
   const progress = tick / flightTicks;
+  if (state.dives) {
+    const path = state.dives[pass];
+    if (!path) return null;
+    const age = tick - approachTicks;
+    if (age >= 0) {
+      const point = path[age];
+      return point ? { x: point.x, y: point.y, progress } : null;
+    }
+    // Extend the incoming tangent offscreen without changing its entry speed.
+    const { x, y, vx } = path[0];
+    const extra = Math.max(
+      0,
+      halfWidth + size / 2 + x - vx * approachTicks * dt,
+    );
+    return {
+      x: x + vx * age * dt - extra * (age / approachTicks) ** 2,
+      y,
+      progress,
+    };
+  }
   // Narrow screens crop the flight instead of compressing its first and last
   // seconds. Extra-wide views need a smooth extension beyond the gates.
   const x = (progress * 2 - 1) * halfPath;
@@ -100,31 +155,24 @@ export function createChicken(
   squawk: HTMLAudioElement,
   impact: HTMLAudioElement,
   pattern: Course["chickens"] = "crossing",
+  dives?: Dives,
 ) {
   const image = new Image();
   image.src = sprite;
-  let state = crossing(0, pattern);
+  let state = crossing(0, pattern, dives);
   const flock = pattern === "flock";
-  function drawBird(
+  function drawSprite(
     c: CanvasRenderingContext2D,
-    position: ReturnType<typeof chickenPosition>,
-    reducedMotion: boolean,
-    diving = false,
+    point: Point,
+    angle: number,
+    facingRight: boolean,
+    frame: number,
   ) {
-    if (!position || !image.naturalWidth) return;
-    const { progress, x, y } = position;
+    if (!image.naturalWidth) return;
     c.save();
-    c.translate(x, y);
-    if (!reducedMotion) {
-      if (diving) c.rotate(Math.sign(x) * progress * Math.PI * 3);
-      else c.rotate(0.28 * Math.sin(progress * Math.PI * 4));
-    }
-    if (!diving || x < 0) c.scale(-1, 1);
-    // Keep the diving bird half a wingbeat behind the crossing bird.
-    const offset = diving ? frames / 2 : 0;
-    const frame = reducedMotion
-      ? 0
-      : (Math.floor(state.tick / ticksPerFrame) + offset) % frames;
+    c.translate(point.x, point.y);
+    c.rotate(angle);
+    if (facingRight) c.scale(-1, 1);
     const tile = image.naturalWidth / columns;
     c.drawImage(
       image,
@@ -138,6 +186,47 @@ export function createChicken(
       size,
     );
     c.restore();
+  }
+  function drawBird(
+    c: CanvasRenderingContext2D,
+    position: ReturnType<typeof chickenPosition>,
+    reducedMotion: boolean,
+    diving = false,
+  ) {
+    if (!position) return;
+    const { progress, x } = position;
+    const angle = diving
+      ? Math.sign(x) * progress * Math.PI * 3
+      : 0.28 * Math.sin(progress * Math.PI * 4);
+    // Keep the diving bird half a wingbeat behind the crossing bird.
+    const offset = diving ? frames / 2 : 0;
+    const frame = reducedMotion
+      ? 0
+      : (Math.floor(state.tick / ticksPerFrame) + offset) % frames;
+    drawSprite(c, position, reducedMotion ? 0 : angle, !diving || x < 0, frame);
+  }
+  function drawFall(
+    c: CanvasRenderingContext2D,
+    path: Dives[number],
+    age: number,
+    reducedMotion: boolean,
+  ) {
+    const sinceHit = (age - (path.length - 1)) * dt;
+    if (sinceHit >= 0) {
+      if (!reducedMotion && sinceHit < 1)
+        drawFeathers(c, path[path.length - 1], sinceHit);
+      return;
+    }
+    const point = path[age];
+    const angle = Math.atan2(point.vy, point.vx);
+    const offset = approachTicks / ticksPerFrame;
+    drawSprite(
+      c,
+      point,
+      reducedMotion ? 0 : angle,
+      true,
+      reducedMotion ? 0 : Math.floor(point.wingFrame + offset) % frames,
+    );
   }
   squawk.volume = impact.volume = 0.65;
   function silence() {
@@ -158,7 +247,7 @@ export function createChicken(
     impact: () => play(impact),
     reset() {
       silence();
-      state = crossing(0, pattern);
+      state = crossing(0, pattern, dives);
     },
     // Both the dotted trajectory and live flight check the same two paths.
     hits(from: Point, to: Point, halfWidth: number, ahead = 0) {
@@ -180,12 +269,19 @@ export function createChicken(
     tick() {
       if (tickChicken(state)) play(squawk);
       if (flock && timeSinceImpact(state.tick) === 0) play(impact);
+      const path = dives?.[state.pass];
+      if (path && state.tick === approachTicks + path.length - 1) play(impact);
     },
     draw(
       c: CanvasRenderingContext2D,
       halfWidth: number,
       reducedMotion = false,
     ) {
+      const path = dives?.[state.pass];
+      if (path && state.tick >= approachTicks) {
+        drawFall(c, path, state.tick - approachTicks, reducedMotion);
+        return;
+      }
       drawBird(c, chickenPosition(state, halfWidth), reducedMotion);
       if (!flock) return;
       const sinceHit = timeSinceImpact(state.tick);

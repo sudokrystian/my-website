@@ -1,4 +1,5 @@
 import {
+  atmosphericDepth,
   launch,
   fullThrust,
   dt,
@@ -12,7 +13,7 @@ import { drawBelt, drawStrike } from "../rendering/belt";
 import { drawExplosion, blastDuration } from "../rendering/explosion";
 import { advance, drawGate, type Course } from "./course";
 import { moon } from "../rendering/lunar";
-import { fighter } from "../rendering/fighter";
+import { drawPlasma, fighter } from "../rendering/fighter";
 import { bindTouchControls } from "./touchControls";
 import { jupiter } from "../rendering/jupiter";
 import { drawJuno } from "../rendering/juno";
@@ -20,7 +21,7 @@ import { mars } from "../rendering/mars";
 import { drawCuriosity } from "../rendering/curiosity";
 import { drawSaturnForeground, saturn } from "../rendering/saturn";
 import { uranus } from "../rendering/uranus";
-import { createChicken } from "./chicken";
+import { createChicken, jupiterDives } from "./chicken";
 
 export type FlightResult = "victory" | "chicken" | "planet" | "belt" | null;
 export type FlightOutcome =
@@ -47,7 +48,14 @@ export function fly(
   const squawk = hud.querySelector<HTMLAudioElement>("[data-squawk]");
   const impact = hud.querySelector<HTMLAudioElement>("[data-impact]");
   const chicken =
-    squawk && impact ? createChicken(squawk, impact, course.chickens) : null;
+    squawk && impact
+      ? createChicken(
+          squawk,
+          impact,
+          course.chickens,
+          course.body === "Jupiter" ? jupiterDives(course) : undefined,
+        )
+      : null;
   const globe = renderPlanet(course.body);
   const { gates, gateRadius } = course;
   const courseRadius =
@@ -58,7 +66,9 @@ export function fly(
   const warning = hud.querySelector<HTMLElement>(".flight-alert")!;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let explosionState: { start: number; cause: "planet" | "belt" } | null = null;
-  let ship = launch(course.gravityScale, course.insertionSpeed),
+  const launchShip = () =>
+    launch(course.gravityScale, course.insertionSpeed, course.atmosphere);
+  let ship = launchShip(),
     trail: { x: number; y: number }[] = [];
   let width = 0,
     height = 0,
@@ -115,7 +125,7 @@ export function fly(
     explosion.currentTime = 0;
     chicken?.reset();
     clear();
-    ship = launch(course.gravityScale, course.insertionSpeed);
+    ship = launchShip();
     onResult(null);
     index = 0;
     trail = [];
@@ -266,6 +276,7 @@ export function fly(
       elapsed -= dt;
     }
     c.clearRect(-width / 2, -height / 2, width, height);
+    const depth = atmosphericDepth(ship.atmosphere, distance());
     const approaching =
       !ship.crashed && index < gates.length && distance() >= warningRadius;
     const danger = Math.min(
@@ -342,6 +353,7 @@ export function fly(
       if (approaching && !paused && !reducedMotion.matches) {
         drawStrike(c, danger, Math.atan2(ship.y, ship.x), span, now);
       }
+      if (depth > 0) drawPlasma(c, Math.atan2(ship.vy, ship.vx), depth);
       c.rotate(brake ? Math.atan2(-ship.vy, -ship.vx) : angle);
       fighter(c, burning, now);
     }
@@ -352,7 +364,7 @@ export function fly(
     if (mission.textContent !== progress) mission.textContent = progress;
     const alert =
       running && !ship.crashed && !won
-        ? flightWarning(predicted, approaching, mobile)
+        ? flightWarning(predicted, approaching, mobile, depth > 0)
         : "";
     warning.hidden = !alert;
     if (alert) {

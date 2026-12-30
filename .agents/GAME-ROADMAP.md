@@ -16,8 +16,8 @@ Use the first browser game to find a mechanic worth exploring in Unreal. Track t
 ### Planetary gravity
 
 - [x] Record representative flights before tuning. The course and chicken tests replay fixed inputs at 120 ticks per second. These are comparison runs, not speed records.
-- [x] Configure gravity per course. Keep every multiplier at 1× pending review, including the Uranus preview.
-- [ ] After review, try Mars around 1.10× with the existing gates. Keep the Moon at 1×. Keep thrust, steering and the asteroid belt fixed during the first comparison.
+- [x] Configure gravity per course. Record the original 1× flights in the baseline table below.
+- [x] Tune Mars to 1.10× gravity and 0.97× circular insertion speed. Keep the Moon at 1×.
 - [ ] Tune one level at a time. Adjust gate positions and chicken trajectories and timing to suit the new gravity. Check that the predicted path still matches the flight.
 - [ ] Compare against the baseline on keyboard and touch, then playtest with people familiar with the current levels before moving on.
 - [ ] Before releasing changed physics, separate old best runs from scores earned under the new rules.
@@ -31,20 +31,25 @@ Use the first browser game to find a mechanic worth exploring in Unreal. Track t
 
 Use the [Moon](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html) and [JPL planetary data](https://ssd.jpl.nasa.gov/planets/phys_par.html) as reference points. Try `(surfaceGravity / 1.62) ** 0.12` as a starting estimate. Allow individual overrides, especially for Jupiter. Lower-gravity levels can carry more chicken traffic. Stronger gravity should reward anticipating turns and planning gate approaches.
 
-### Jupiter introduction for playtesting
+### Jupiter — Poultry in Motion
+
+Make Jupiter feel powerful while giving players room to recover. Review each step separately.
+
+- [x] Start with 1.50× lunar gravity and 0.96× local circular speed. Keep the existing gates, chicken paths, thrust and controls. Coasting clears two gates. Braking for 16 ticks at tick 132 clears all four in 640 ticks (5.33 s).
+- [ ] Playtest 0.85× circular speed with the same 1.50× gravity and gates. Coasting clears only gate 1 and passes about 54 units above the surface. Compare keyboard and touch before trying atmospheric drag or moving any gates.
+- [ ] Try a dive, slingshot and escape with gate radius 34. Coast through gate 1 at 2 o’clock (201, −140), brake for gate 2 at 10:30 (−116, −116), accelerate through gate 3 at 8:20 (−148, 54), then thrust to reach gate 4 at 5 o’clock (130, 225). Aim for only gate 1 to clear without input.
+- [x] Warn about Jupiter’s gravity and atmospheric drag above the next-level button on the Mars victory banner. Explain how to thrust out of a decaying orbit without an extra pop-up.
+- [x] Pull the upper and lower chickens into Jupiter near 12 and 7 o’clock. Both enter from offscreen and remain lethal until impact. End the sequence after the second crash and replay it on restart.
+- [ ] Check the difficulty against Mars and Saturn on desktop and mobile.
 
 - Experiment with atmospheric drag separately after tuning gravity and launch speed. Apply drag opposite the ship's motion only in a thin layer near Jupiter, increasing with density and speed squared. Let players use a shallow pass to brake, with a warning and plasma glow for deeper dives. Include drag in the trajectory preview and test recovery on touch and keyboard. Keep the Moon and Mars drag-free.
-- Try a much stronger pull than the compressed 1.39× estimate. Give players room to clear the gates with smart burns and fewer hostile crossings. Check reaction time on touch screens.
-- Before starting the clock, show a skippable warning. “Careful! Jupiter has the strongest gravity of any planet in the Solar System. Plan your turns early.”
-- On the far side of the playfield, let a stray chicken drift into a visibly curving dive, accelerate into Jupiter and disappear in a squawk and a burst of feathers. Keep it outside the player's route and disable collisions with the ship.
-- Skip the demonstration on retry. Respect mute and reduced motion. Keep the opening orbit, score timer and live chicken schedule independent of how long the player watches.
 
 **Campaign idea for review** — six Solar System levels followed by a final boss in open space beyond the Solar System.
 
 See [space Easter eggs and the Golden Record conspiracy](easter-eggs.md) for the story reveal and optional sightings by level.
 
 - [x] Introduce the alien invasion and the goal of escaping the Solar System alongside the launch instructions in the **First Flight** briefing.
-- Level 3, **Poultry in Motion** (Jupiter), introduces a chicken astronaut on alternating horizontal paths.
+- Level 3, **Poultry in Motion** (Jupiter), has two dives per attempt.
 - Level 4, **Lord of the Wings** (Saturn), has five gates and a repeating sequence of horizontal crossings and diagonal dives. The rings are decorative. Chickens that hit Saturn burst into feathers.
 - Level 5, **Uranus**, starts with a development-only planet preview. Review the artwork before adding the [golden chicken and lightning bolts](decisions/0002-uranus-pickups.md). Review collection separately before implementing short boosts and tuning a wider course.
 - Leave level 6 and the boss mechanics open until we have more playtest feedback.
