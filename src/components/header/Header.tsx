@@ -11,7 +11,11 @@ import {
   useMatch,
 } from "react-router-dom";
 import logo from "../../assets/logo/SK_LOGO-02.svg";
+import usFlag from "./assets/us.svg";
+import polishFlag from "./assets/pl.svg";
 import "./header.scss";
+
+const flags = { en: usFlag, pl: polishFlag };
 
 const navLinks = [
   { to: "/", label: "home" },
@@ -87,6 +91,7 @@ export default function Header() {
               );
             }}
           >
+            <img src={flags[code]} alt="" width="24" height="16" />
             {code.toUpperCase()}
           </button>
         ))}

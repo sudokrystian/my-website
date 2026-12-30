@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195 130">
+  <defs>
+    <path id="star" fill="#fff" d="M0-3.5 2.06 2.83-3.33-1.08H3.33L-2.06 2.83Z"/>
+    <g id="five">
+      <use href="#star"/><use href="#star" x="13"/><use href="#star" x="26"/>
+      <use href="#star" x="39"/><use href="#star" x="52"/>
+    </g>
+    <g id="six"><use href="#five"/><use href="#star" x="65"/></g>
+    <g id="pair"><use href="#six"/><use href="#five" x="6.5" y="7"/></g>
+  </defs>
+  <path fill="#fff" d="M0 0h195v130H0z"/>
+  <path stroke="#b22234" stroke-width="10" d="M0 5h195M0 25h195M0 45h195M0 65h195M0 85h195M0 105h195M0 125h195"/>
+  <path fill="#303c78" d="M0 0h78v70H0z"/>
+  <g transform="translate(6.5 7)">
+    <use href="#pair"/><use href="#pair" y="14"/>
+    <use href="#pair" y="28"/><use href="#pair" y="42"/>
+    <use href="#six" y="56"/>
+  </g>
+</svg>
