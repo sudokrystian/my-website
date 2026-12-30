@@ -9,6 +9,41 @@ import {
 import { advance, poultryInMotion } from "../game/course";
 import { dt, launch, radius, step } from "../game/physics";
 
+it("loops the wingbeat on flight ticks and holds the first pose for reduced motion", () => {
+  const width = vi.spyOn(HTMLImageElement.prototype, "naturalWidth", "get");
+  width.mockReturnValue(8 * 160);
+  try {
+    const bird = createChicken(new Audio(), new Audio());
+    const drawImage = vi.fn();
+    const context = {
+      save: vi.fn(),
+      restore: vi.fn(),
+      translate: vi.fn(),
+      rotate: vi.fn(),
+      scale: vi.fn(),
+      drawImage,
+    } as unknown as CanvasRenderingContext2D;
+    function tile(reducedMotion = false) {
+      bird.draw(context, 780, reducedMotion);
+      return drawImage.mock.lastCall?.slice(1, 5);
+    }
+    for (let tick = 0; tick < 0.8 / dt; tick++) {
+      const frame = Math.floor(tick / 2);
+      expect(tile(true)).toEqual([0, 0, 160, 160]);
+      expect(tile()).toEqual([
+        (frame % 8) * 160,
+        Math.floor(frame / 8) * 160,
+        160,
+        160,
+      ]);
+      bird.tick();
+    }
+    expect(tile()).toEqual([0, 0, 160, 160]);
+  } finally {
+    width.mockRestore();
+  }
+});
+
 describe("Lord of the Wings", () => {
   function setup() {
     const squawk = new Audio();

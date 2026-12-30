@@ -327,7 +327,7 @@ export function fly(
       c.stroke();
     }
     c.globalAlpha = 1;
-    chicken?.draw(c, halfWidth);
+    chicken?.draw(c, halfWidth, reducedMotion.matches);
     c.restore();
     c.save();
     c.translate(ship.x * scale + offsetX, ship.y * scale + offsetY);

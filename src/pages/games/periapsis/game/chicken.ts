@@ -1,7 +1,12 @@
 import { dt, radius } from "./physics";
 import type { Course } from "./course";
 import { drawFeathers } from "../rendering/feathers";
-import sprite from "../assets/images/astronaut.webp";
+import sprite from "../assets/images/private-panic.webp";
+
+// One 0.8-second wingbeat, sampled at 60 fps on the flight clock.
+const columns = 8;
+const frames = 48;
+const ticksPerFrame = Math.round(1 / (60 * dt));
 
 const flightTicks = Math.round(8 / dt);
 const gapTicks = Math.round(3 / dt);
@@ -103,15 +108,35 @@ export function createChicken(
   function drawBird(
     c: CanvasRenderingContext2D,
     position: ReturnType<typeof chickenPosition>,
+    reducedMotion: boolean,
     diving = false,
   ) {
     if (!position || !image.naturalWidth) return;
     const { progress, x, y } = position;
     c.save();
     c.translate(x, y);
-    if (diving) c.rotate(Math.sign(x) * progress * Math.PI * 3);
-    else c.rotate(0.28 * Math.sin(progress * Math.PI * 4));
-    c.drawImage(image, -size / 2, -size / 2, size, size);
+    if (!reducedMotion) {
+      if (diving) c.rotate(Math.sign(x) * progress * Math.PI * 3);
+      else c.rotate(0.28 * Math.sin(progress * Math.PI * 4));
+    }
+    if (!diving || x < 0) c.scale(-1, 1);
+    // Keep the diving bird half a wingbeat behind the crossing bird.
+    const offset = diving ? frames / 2 : 0;
+    const frame = reducedMotion
+      ? 0
+      : (Math.floor(state.tick / ticksPerFrame) + offset) % frames;
+    const tile = image.naturalWidth / columns;
+    c.drawImage(
+      image,
+      (frame % columns) * tile,
+      Math.floor(frame / columns) * tile,
+      tile,
+      tile,
+      -size / 2,
+      -size / 2,
+      size,
+      size,
+    );
     c.restore();
   }
   squawk.volume = impact.volume = 0.65;
@@ -156,13 +181,17 @@ export function createChicken(
       if (tickChicken(state)) play(squawk);
       if (flock && timeSinceImpact(state.tick) === 0) play(impact);
     },
-    draw(c: CanvasRenderingContext2D, halfWidth: number) {
-      drawBird(c, chickenPosition(state, halfWidth));
+    draw(
+      c: CanvasRenderingContext2D,
+      halfWidth: number,
+      reducedMotion = false,
+    ) {
+      drawBird(c, chickenPosition(state, halfWidth), reducedMotion);
       if (!flock) return;
       const sinceHit = timeSinceImpact(state.tick);
       const dive = divePosition(state.tick - Math.max(0, sinceHit));
       if (!dive) return;
-      if (sinceHit < 0) drawBird(c, dive, true);
+      if (sinceHit < 0) drawBird(c, dive, reducedMotion, true);
       else drawFeathers(c, dive, sinceHit * dt);
     },
   };
