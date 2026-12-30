@@ -37,7 +37,7 @@ import {
 import { Scoreboard } from "./components/Scoreboard";
 import chickenFlu from "./assets/images/chicken-flu.svg";
 import explodingShip from "./assets/images/exploding-ship.svg";
-import meteor from "./assets/images/meteor.svg";
+import meteor from "./assets/images/meteor.webp";
 import "./styles/periapsis.scss";
 import "./styles/touch-controls.scss";
 

@@ -7,12 +7,8 @@ import {
   warningRadius,
   beltRadius,
 } from "./physics";
-import {
-  drawBelt,
-  drawStrike,
-  drawExplosion,
-  blastDuration,
-} from "../rendering/belt";
+import { drawBelt, drawStrike } from "../rendering/belt";
+import { drawExplosion, blastDuration } from "../rendering/explosion";
 import { advance, drawGate, type Course } from "./course";
 import { moon } from "../rendering/lunar";
 import { fighter } from "../rendering/fighter";
@@ -60,7 +56,7 @@ export function fly(
   const mission = hud.querySelector(".mission strong")!;
   const warning = hud.querySelector<HTMLElement>(".belt-warning")!;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let blastStart: number | null = null;
+  let explosionState: { start: number; cause: "planet" | "belt" } | null = null;
   let ship = launch(),
     trail: { x: number; y: number }[] = [];
   let width = 0,
@@ -112,7 +108,7 @@ export function fly(
     pointer = null;
   }
   function reset() {
-    blastStart = null;
+    explosionState = null;
     explosion.pause();
     explosion.currentTime = 0;
     chicken?.reset();
@@ -244,7 +240,8 @@ export function fly(
       if (impact) {
         chicken?.silence();
         if (!explosion.muted) void explosion.play().catch(() => {});
-        if (impact === "belt" && !reducedMotion.matches) blastStart = now;
+        if (!reducedMotion.matches)
+          explosionState = { start: now, cause: impact };
         else onResult(impact);
       }
       if (chicken && !ship.crashed) {
@@ -273,9 +270,10 @@ export function fly(
       1,
       (distance() - warningRadius) / (beltRadius - warningRadius),
     );
-    const blast =
-      blastStart === null ? 0 : Math.min(1, (now - blastStart) / blastDuration);
-    if ((approaching && !paused) || blastStart !== null) {
+    const blast = explosionState
+      ? Math.min(1, (now - explosionState.start) / blastDuration)
+      : 0;
+    if ((approaching && !paused) || explosionState?.cause === "belt") {
       drawBelt(
         c,
         width,
@@ -329,18 +327,19 @@ export function fly(
     c.restore();
     c.save();
     c.translate(ship.x * scale + offsetX, ship.y * scale + offsetY);
-    if (distance() < beltRadius) {
+    if (explosionState) {
+      if (blast < 1) drawExplosion(c, blast, span);
+      else {
+        const { cause } = explosionState;
+        explosionState = null;
+        onResult(cause);
+      }
+    } else if (!ship.crashed) {
       if (approaching && !paused && !reducedMotion.matches) {
-        drawStrike(c, danger, Math.atan2(ship.y, ship.x), span);
+        drawStrike(c, danger, Math.atan2(ship.y, ship.x), span, now);
       }
       c.rotate(brake ? Math.atan2(-ship.vy, -ship.vx) : angle);
       fighter(c, burning, now);
-    } else if (blastStart !== null) {
-      if (blast < 1) drawExplosion(c, blast);
-      else {
-        blastStart = null;
-        onResult("belt");
-      }
     }
     c.restore();
     const values = [
