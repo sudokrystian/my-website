@@ -4,7 +4,7 @@ import {
   lordOfTheWings,
   martianOrbit,
 } from "../game/course";
-import { launch, step, warningRadius } from "../game/physics";
+import { launch, radius, step, warningRadius } from "../game/physics";
 import {
   chickenPosition,
   crossing,
@@ -29,30 +29,100 @@ it("continues from Jupiter to Saturn in the production campaign", async () => {
   }
 });
 
-it("teaches gate one by coasting but requires a maneuver to win", () => {
-  const ship = launch(martianOrbit.gravityScale);
+it("coasts through only the first Mars gate and climbs back out", () => {
+  const ship = launch(martianOrbit.gravityScale, martianOrbit.insertionSpeed);
+  let lowest = Infinity;
+  let rebound = 0;
   let index = 0;
   for (let i = 0; i < 1500; i++) {
     const before = { ...ship };
     step(ship);
+    const altitude = Math.hypot(ship.x, ship.y) - radius;
+    lowest = Math.min(lowest, altitude);
+    if (lowest < 140) rebound = Math.max(rebound, altitude);
     index = advance(martianOrbit, index, before, ship);
   }
+  expect(lowest).toBeCloseTo(132.66, 2);
+  expect(rebound).toBeCloseTo(160, 2);
   expect(index).toBe(1);
 });
-it("Martian Orbit allows a single short braking burn at gate one", () => {
-  const ship = launch(martianOrbit.gravityScale);
-  let index = 0;
-  const gateTicks: number[] = [];
-  for (let i = 0; i < 1200; i++) {
+
+it("misses the final Mars gate when coasting after a short upward thrust", () => {
+  const ship = launch(martianOrbit.gravityScale, martianOrbit.insertionSpeed);
+  let gate = 0;
+  for (let tick = 0; tick < 1200; tick++) {
     const before = { ...ship };
-    step(ship, i >= 324 && i < 341 ? 95 : 0);
-    const next = advance(martianOrbit, index, before, ship);
-    if (next !== index) gateTicks.push(i + 1);
-    index = next;
+    step(ship, 0, tick >= 300 && tick < 318 ? -95 : 0);
+    gate = advance(martianOrbit, gate, before, ship);
   }
   expect(ship.crashed).toBe(false);
-  expect(gateTicks).toEqual([297, 614, 818]);
+  expect(gate).toBe(2);
 });
+
+it.each(["keyboard", "pointer"])(
+  "clears Mars with a short %s thrust after gate one and braking after gate two",
+  (control) => {
+    const ship = launch(martianOrbit.gravityScale, martianOrbit.insertionSpeed);
+    const target = martianOrbit.gates[1];
+    let gate = 0;
+    for (
+      let tick = 0;
+      tick < 1200 && gate < martianOrbit.gates.length;
+      tick++
+    ) {
+      const before = { ...ship };
+      // Hold W at the starting heading or aim directly at the second gate.
+      const keyboard = control === "keyboard";
+      const angle = keyboard
+        ? -Math.PI / 2
+        : Math.atan2(target.y - ship.y, target.x - ship.x);
+      const thrust = tick >= 300 && tick < 318 ? 95 : 0;
+      const brake =
+        tick >= 600 && tick < (keyboard ? 618 : 640)
+          ? -95 / Math.hypot(ship.vx, ship.vy)
+          : 0;
+      step(
+        ship,
+        thrust * Math.cos(angle) + brake * ship.vx,
+        thrust * Math.sin(angle) + brake * ship.vy,
+      );
+      gate = advance(martianOrbit, gate, before, ship);
+    }
+    expect(ship.crashed).toBe(false);
+    expect(gate).toBe(3);
+  },
+);
+
+// Keep the original layout for comparing flight times across gravity settings.
+const originalMars = {
+  ...martianOrbit,
+  gates: [martianOrbit.gates[0], { x: -188, y: 0 }, { x: 0, y: 195 }],
+};
+it.each([
+  { scale: 1, speed: 1, expected: [297, 614, 818] },
+  { scale: martianOrbit.gravityScale, speed: 1, expected: [283, 588, 786] },
+  {
+    scale: martianOrbit.gravityScale,
+    speed: martianOrbit.insertionSpeed,
+    expected: [282, 537, 721],
+  },
+])(
+  "replays the original Mars route at $scale× gravity and $speed× circular speed",
+  ({ scale, speed, expected }) => {
+    const ship = launch(scale, speed);
+    let index = 0;
+    const gateTicks: number[] = [];
+    for (let i = 0; i < 1200; i++) {
+      const before = { ...ship };
+      step(ship, i >= 324 && i < 341 ? 95 : 0);
+      const next = advance(originalMars, index, before, ship);
+      if (next !== index) gateTicks.push(i + 1);
+      index = next;
+    }
+    expect(ship.crashed).toBe(false);
+    expect(gateTicks).toEqual(expected);
+  },
+);
 
 it("Lord of the Wings lets a coasting ship clear only the opening pair", () => {
   const ship = launch(lordOfTheWings.gravityScale);

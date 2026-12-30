@@ -4,6 +4,7 @@ export const firstFlight = {
   name: "First Flight",
   body: "the Moon",
   gravityScale: gravityScale.moon,
+  insertionSpeed: 1,
   gateRadius: 45,
   gates: [
     { x: 0, y: -245 },
@@ -16,17 +17,19 @@ export const martianOrbit = {
   name: "Martian Orbit",
   body: "Mars",
   gravityScale: gravityScale.mars,
+  insertionSpeed: 0.97,
   gateRadius: 32,
   gates: [
     { x: 0, y: -245 },
-    { x: -188, y: 0 },
-    { x: 0, y: 195 },
+    { x: -260, y: 0 },
+    { x: 150, y: 70 },
   ],
 };
 export const poultryInMotion = {
   name: "Poultry in Motion",
   body: "Jupiter",
   gravityScale: gravityScale.jupiter,
+  insertionSpeed: 1,
   chickens: "crossing" as const,
   gateRadius: 34,
   gates: [
@@ -40,6 +43,7 @@ export const lordOfTheWings = {
   name: "Lord of the Wings",
   body: "Saturn",
   gravityScale: gravityScale.saturn,
+  insertionSpeed: 1,
   chickens: "flock" as const,
   gateRadius: 34,
   gates: [
@@ -69,6 +73,7 @@ export const courses: Course[] = [
           name: "Uranus",
           body: "Uranus",
           gravityScale: gravityScale.uranus,
+          insertionSpeed: 1,
         },
       ]
     : []),

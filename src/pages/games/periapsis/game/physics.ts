@@ -6,14 +6,15 @@ export const beltRadius = 650;
 const lunarMu = 5_000_000;
 const start = 245;
 
-export function launch(gravityScale: number) {
+// Insertion speed is a fraction of the local circular speed at launch only.
+export function launch(gravityScale: number, insertionSpeed = 1) {
   const mu = lunarMu * gravityScale;
   return {
     mu,
     x: start,
     y: 0,
     vx: 0,
-    vy: -Math.sqrt(mu / start),
+    vy: -Math.sqrt(mu / start) * insertionSpeed,
     crashed: false,
   };
 }

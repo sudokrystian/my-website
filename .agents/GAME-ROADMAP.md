@@ -26,6 +26,7 @@ Use the [Moon](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html) an
 
 ### Jupiter introduction for playtesting
 
+- Experiment with atmospheric drag separately after tuning gravity and launch speed. Apply drag opposite the ship's motion only in a thin layer near Jupiter, increasing with density and speed squared. Let players use a shallow pass to brake, with a warning and plasma glow for deeper dives. Include drag in the trajectory preview and test recovery on touch and keyboard. Keep the Moon and Mars drag-free.
 - Try a much stronger pull than the compressed 1.39× estimate. Give players room to clear the gates with smart burns and fewer hostile crossings. Check reaction time on touch screens.
 - Before starting the clock, show a skippable warning. “Careful! Jupiter has the strongest gravity of any planet in the Solar System. Plan your turns early.”
 - On the far side of the playfield, let a stray chicken drift into a visibly curving dive, accelerate into Jupiter and disappear in a squawk and a burst of feathers. Keep it outside the player's route and disable collisions with the ship.
