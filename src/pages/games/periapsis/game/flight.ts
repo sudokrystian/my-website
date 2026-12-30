@@ -14,7 +14,8 @@ import {
   blastDuration,
 } from "../rendering/belt";
 import { advance, drawGate, type Course } from "./course";
-import { moon, fighter } from "../rendering/lunar";
+import { moon } from "../rendering/lunar";
+import { fighter } from "../rendering/fighter";
 import { bindTouchControls } from "./touchControls";
 import { jupiter } from "../rendering/jupiter";
 import { drawJuno } from "../rendering/juno";
