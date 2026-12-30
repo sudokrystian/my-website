@@ -1,4 +1,4 @@
-import junoUrl from "../assets/images/juno.svg";
+import junoUrl from "../assets/images/juno.webp";
 
 const probe = new Image();
 probe.src = junoUrl;
@@ -15,10 +15,9 @@ export function drawJuno(
   const depth = Math.cos(phase);
   if (depth <= 0) return; // Far side of the orbit.
 
-  // Follow the same tilted polar axis as Jupiter's cloud bands.
-  const along = 1.24 * Math.sin(phase);
-  const x = 0.28 * along + 0.12 * depth;
-  const y = 0.96 * along - 0.035 * depth;
+  // Cross the horizontal belts from south to north, west of the Red Spot.
+  const x = -0.12 * depth;
+  const y = 1.24 * Math.sin(phase);
   c.save();
   c.scale(radius, radius);
   c.beginPath();
