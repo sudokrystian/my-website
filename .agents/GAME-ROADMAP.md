@@ -6,6 +6,13 @@ Use the first browser game to find a mechanic worth exploring in Unreal. Track t
 
 **Thrust Away!** (internal name Periapsis) uses inverse-square gravity. Playtesters liked the current difficulty curve. Keep it as our reference while giving each world its own character.
 
+### Flight instruments and onboarding
+
+- [ ] Compare level times with the player’s personal best. Record gate splits for the best completed run of each level, show time gained or lost at each gate with signed differences and color, and compare final times on the completion banner. Celebrate the first finish when there is no previous time. Keep practice runs separate.
+
+- [ ] Introduce each planet in the previous mission-complete banner so players can read before launch without another pop-up. For Mars, explain that the game gives it 10% more gravity than the Moon and the ship speeds up as it falls, then slows as it climbs. Keep the Moon's opening briefing separate.
+- [ ] Offer an optional **Flight Engineer Mode**. Toggle with H on desktop or a dedicated touch target on the HUD that won't fire the engine. Show live orbital speed and simulated acceleration, eccentricity, periapsis, apoapsis, escape speed and orbital period. Explain the simulation units and handle escape trajectories without a finite apoapsis or period. Keep the default HUD focused on piloting.
+
 ### Planetary gravity
 
 - [x] Record representative flights before tuning. The course and chicken tests replay fixed inputs at 120 ticks per second. These are comparison runs, not speed records.

@@ -45,7 +45,6 @@
     margin: 0;
   }
   small,
-  section,
   aside {
     color: #8baec8;
     text-transform: uppercase;
@@ -80,7 +79,7 @@
     left: 4%;
     color: #70edff;
   }
-  aside:before {
+  aside:not(:has(output:empty)):before {
     content: "";
     display: inline-block;
     background: currentColor;
@@ -92,18 +91,6 @@
   }
   footer {
     bottom: 5%;
-  }
-  section {
-    display: flex;
-    gap: 3vw;
-  }
-  section output {
-    display: block;
-    color: white;
-    font:
-      24px/1.6 Consolas,
-      monospace;
-    letter-spacing: 0;
   }
   .guide {
     text-align: right;
@@ -126,7 +113,6 @@
       padding: 5px;
     }
     small,
-    section,
     aside {
       font-size: 9px;
       letter-spacing: 0.04em;
@@ -139,12 +125,6 @@
     .guide {
       text-align: center;
       font-size: 11px;
-    }
-    section {
-      gap: 6vw;
-    }
-    section output {
-      font-size: 18px;
     }
   }
 }
@@ -585,11 +565,11 @@
       transition: opacity 0.45s;
     }
   }
-  &:has(.belt-warning.danger:not([hidden]))::after {
+  &:has(.flight-alert.near-belt:not([hidden]))::after {
     opacity: 1;
   }
 
-  .mission span.belt-warning {
+  .mission span.flight-alert {
     color: #ffe3af;
     background: #462808eb;
     border: 1px solid #ffb856;
@@ -608,7 +588,7 @@
     }
   }
 
-  &:not(.touch-flight) .mission span.belt-warning {
+  &:not(.touch-flight) .mission span.flight-alert {
     font-size: 12px;
     text-transform: none;
   }

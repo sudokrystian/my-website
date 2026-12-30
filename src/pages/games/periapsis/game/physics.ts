@@ -1,5 +1,6 @@
 export const dt = 1 / 120;
 export const radius = 85;
+export const fullThrust = 95;
 // Both distances are measured from the planet's centre, not its surface.
 export const warningRadius = 320;
 export const beltRadius = 650;

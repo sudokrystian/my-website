@@ -1,0 +1,166 @@
+.periapsis .telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(100%, 34em);
+  padding-block: 0.85em;
+  border: 1px solid #78dfff47;
+  border-radius: 1em;
+  background: linear-gradient(120deg, #102641e8, #071326e8);
+  box-shadow: inset 0 1px #98eaff17, 0 6px 24px #02071955;
+  font: 600 clamp(12px, 1vw, 18px)/1.25 system-ui;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+
+  > div {
+    --accent: #75e7ff;
+    display: grid;
+    gap: 0.25em;
+    &.flight-zone {
+      --accent: #77f8c5;
+      &[data-risk="caution"] {
+        --accent: #ffc368;
+        background: #ffac2514;
+      }
+      &[data-risk="danger"] {
+        --accent: #ff8989;
+        background: #ff53651c;
+        @media (prefers-reduced-motion: no-preference) {
+          animation: flight-warning 1s ease-in-out infinite alternate;
+        }
+      }
+      output {
+        color: var(--accent);
+        font-size: 1.35em;
+        align-self: center;
+      }
+    }
+    &:nth-child(3) {
+      --accent: #ffcd80;
+    }
+    + div {
+      border-left: 1px solid #87dfff38;
+    }
+  }
+  .instrument {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    color: #d3e6fb;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.9em;
+  }
+  svg,
+  .reading {
+    color: var(--accent);
+  }
+  svg {
+    font-size: 1.25em;
+  }
+  .measurement {
+    color: #adc5e0;
+    font-weight: 500;
+  }
+  .zone-meter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25em;
+    height: 1.25em;
+    span {
+      width: 1.12em;
+      height: 0.38em;
+      border-radius: 0.12em;
+      background: currentColor;
+      opacity: 0.44;
+      &[data-risk="danger"] {
+        color: #ff7777;
+      }
+      &[data-risk="caution"] {
+        color: #ffc368;
+      }
+      &[data-risk="safe"] {
+        color: #77f8c5;
+      }
+      &.active {
+        opacity: 1;
+        height: 0.8em;
+        box-shadow: 0 0 0.65em currentColor;
+      }
+    }
+  }
+  output {
+    color: white;
+    font: 700 1.75em/1.1 system-ui;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 900px), (pointer: coarse) {
+    font-size: clamp(11px, 3vw, 13px);
+    padding-block: 0.5em;
+    width: min(100%, 390px);
+    > div {
+      gap: 0.15em;
+    }
+    output {
+      font-size: 1.5em;
+    }
+    .flight-zone output {
+      font-size: 1.2em;
+    }
+  }
+}
+
+@keyframes flight-warning {
+  to {
+    box-shadow: inset 0 0 16px #ff53654d;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 480px) {
+  .periapsis.touch-flight .telemetry {
+    grid-template-columns: 1fr;
+    width: clamp(112px, 17vw, 150px);
+    padding: 0 0.6em;
+    font-size: clamp(11px, 3vh, 13px);
+    > div {
+      padding-block: clamp(4px, 1.25vh, 12px);
+      + div {
+        border-left: 0;
+        border-top: 1px solid #87dfff38;
+      }
+    }
+    @media (max-height: 360px) {
+      > div {
+        gap: 0;
+        padding-block: 2px;
+      }
+      output {
+        font-size: 1.25em;
+      }
+    }
+    @media (max-height: 315px) {
+      width: 124px;
+      padding-inline: 0.3em;
+      > div {
+        grid-template-columns: auto auto;
+        align-items: center;
+      }
+      .instrument {
+        letter-spacing: 0;
+        text-transform: none;
+        svg {
+          display: none;
+        }
+      }
+      .flight-zone output,
+      .level-time {
+        font-size: 1em;
+      }
+      .reading {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+}

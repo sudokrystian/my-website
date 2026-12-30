@@ -1,3 +1,4 @@
+import { zones } from "./game/telemetry";
 import { courses } from "./game/course";
 import { FaRocket, FaTrophy, FaStar } from "react-icons/fa";
 import PageMeta from "../../../components/page-meta/PageMeta";
@@ -11,6 +12,8 @@ import portrait1440 from "./assets/images/sky-portrait-1440.webp";
 import { Music } from "./components/Music";
 import {
   FiChevronsDown,
+  FiClock,
+  FiLayers,
   FiLogOut,
   FiMousePointer,
   FiPause,
@@ -18,6 +21,7 @@ import {
   FiRotateCcw,
   FiRotateCw,
   FiSmartphone,
+  FiTarget,
 } from "react-icons/fi";
 import {
   lazy,
@@ -42,6 +46,7 @@ import explodingShip from "./assets/images/exploding-ship.svg";
 import meteor from "./assets/images/meteor.webp";
 import "./styles/periapsis.scss";
 import "./styles/touch-controls.scss";
+import "./styles/telemetry.scss";
 
 const DevLevelPicker = import.meta.env.DEV
   ? lazy(() => import("./components/DevLevelPicker"))
@@ -242,7 +247,7 @@ export default function Periapsis() {
         <span className="course-hint" hidden>
           {course.hint}
         </span>
-        <span className="belt-warning" role="alert" hidden />
+        <span className="flight-alert" role="alert" hidden />
       </div>
       {result && result !== "victory" && (
         <div className="mission-panel failure">
@@ -328,13 +333,43 @@ export default function Periapsis() {
         </button>
       </div>
       <footer>
-        <section>
-          {["Speed · km/s", "Altitude · km", "Gravity · km/s²"].map((label) => (
-            <div key={label}>
-              {label}
-              <output />
-            </div>
-          ))}
+        <section className="telemetry" aria-label="Flight instruments">
+          <div>
+            <span className="instrument">
+              <FiClock aria-hidden="true" /> Flight time
+            </span>
+            <output className="level-time" aria-live="off">
+              0:00.00
+            </output>
+            <span className="reading">Level {level + 1}</span>
+          </div>
+          <div className="flight-zone">
+            <span className="instrument">
+              <FiLayers aria-hidden="true" /> Flight zone
+            </span>
+            <output />
+            <span className="zone-meter reading" aria-hidden="true">
+              {zones.map((zone) => (
+                <span key={zone.label} data-risk={zone.risk} />
+              ))}
+            </span>
+          </div>
+          <div>
+            <span className="instrument">
+              <FiTarget aria-hidden="true" />
+              Gravity
+            </span>
+            <span className="measurement">
+              <output aria-label="Game gravity relative to the Moon">
+                {course.gravityScale.toFixed(2)}×
+              </output>
+            </span>
+            <span className="reading">
+              {course.body === "the Moon"
+                ? "Moon baseline"
+                : `${course.body} vs Moon`}
+            </span>
+          </div>
         </section>
         <div className="guide">
           <b>Hold to thrust</b> toward pointer

@@ -1,12 +1,13 @@
 import {
   launch,
-  gravity,
+  fullThrust,
   dt,
   radius,
   step,
   warningRadius,
   beltRadius,
 } from "./physics";
+import { bindTelemetry, flightWarning } from "./telemetry";
 import { drawBelt, drawStrike } from "../rendering/belt";
 import { drawExplosion, blastDuration } from "../rendering/explosion";
 import { advance, drawGate, type Course } from "./course";
@@ -54,7 +55,7 @@ export function fly(
   let index = 0;
   const hint = hud.querySelector<HTMLElement>(".course-hint")!;
   const mission = hud.querySelector(".mission strong")!;
-  const warning = hud.querySelector<HTMLElement>(".belt-warning")!;
+  const warning = hud.querySelector<HTMLElement>(".flight-alert")!;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let explosionState: { start: number; cause: "planet" | "belt" } | null = null;
   let ship = launch(course.gravityScale, course.insertionSpeed),
@@ -84,6 +85,7 @@ export function fly(
   });
   observer.observe(flightFrame);
   const pressed = (code: string) => keys.has(code) || touch.has(code);
+  const levelTime = () => Math.round(ticks * dt * 100);
   const distance = () => Math.hypot(ship.x, ship.y);
   function resize() {
     width = canvas.clientWidth;
@@ -197,7 +199,7 @@ export function fly(
   hud.querySelector("[data-reset]")!.addEventListener("click", reset, opts);
   const toggle = hud.querySelector<HTMLButtonElement>("[data-pause]")!;
   toggle.addEventListener("click", pause, opts);
-  const readouts = hud.querySelectorAll("section output");
+  const updateTelemetry = bindTelemetry(hud);
   const status = hud.querySelector("aside output")!;
   function draw(now: number) {
     const running = started && !paused && !ship.crashed && index < gates.length;
@@ -232,7 +234,7 @@ export function fly(
       // A quick tap between frames still gets one physics step of thrust.
       if (canvasPointer === null && mobile) pointer = null;
       const dir = brake ? Math.atan2(-ship.vy, -ship.vx) : angle;
-      const thrust = burning || pendingTap ? 95 : 0;
+      const thrust = burning || pendingTap ? fullThrust : 0;
       pendingTap = false;
       const before = { x: ship.x, y: ship.y };
       ticks++;
@@ -255,7 +257,7 @@ export function fly(
         index = advance(course, index, before, ship);
         if (index === gates.length) {
           chicken?.silence();
-          onResult("victory", Math.round(ticks * dt * 100));
+          onResult("victory", levelTime());
         }
       }
       if (ship.crashed || index === gates.length) clear();
@@ -297,13 +299,15 @@ export function fly(
     c.beginPath();
     c.moveTo(ship.x, ship.y);
     const previousPosition = { x: 0, y: 0 };
-    let beltCourse = false;
+    let predicted: "planet" | "belt" | "chicken" | undefined;
     for (let i = 0; i < 720 && !future.crashed; i++) {
       previousPosition.x = future.x;
       previousPosition.y = future.y;
-      beltCourse = step(future) === "belt";
-      if (chicken?.hits(previousPosition, future, halfWidth, i))
+      predicted = step(future);
+      if (!predicted && chicken?.hits(previousPosition, future, halfWidth, i)) {
+        predicted = "chicken";
         future.crashed = true;
+      }
       if (i % 4 === 0 || future.crashed) c.lineTo(future.x, future.y);
     }
     c.setLineDash([1 / scale, 7 / scale]);
@@ -342,33 +346,19 @@ export function fly(
       fighter(c, burning, now);
     }
     c.restore();
-    const values = [
-      Math.hypot(ship.vx, ship.vy),
-      distance() - radius,
-      gravity(ship.mu, distance()),
-    ];
-    values.forEach((v, i) => {
-      const text = Math.max(0, v).toFixed(1);
-      if (readouts[i].textContent !== text) readouts[i].textContent = text;
-    });
     const won = index === gates.length;
+    updateTelemetry(levelTime(), distance());
     const progress = index + " / " + gates.length;
     if (mission.textContent !== progress) mission.textContent = progress;
-    // The projected course can reveal the danger before the belt is visible.
-    warning.hidden =
-      !running || ship.crashed || won || (!approaching && !beltCourse);
-    if (!warning.hidden) {
-      const message = approaching
-        ? "⚠ Asteroid belt approaching"
-        : "⚠ Belt course";
-      const action = beltCourse
-        ? mobile
-          ? " · Brake!"
-          : " · Press S to brake!"
+    const alert =
+      running && !ship.crashed && !won
+        ? flightWarning(predicted, approaching, mobile)
         : "";
-      const text = message + action;
-      if (warning.textContent !== text) warning.textContent = text;
-      warning.classList.toggle("danger", approaching);
+    warning.hidden = !alert;
+    if (alert) {
+      if (warning.textContent !== alert) warning.textContent = alert;
+      warning.classList.toggle("danger", !!predicted);
+      warning.classList.toggle("near-belt", approaching);
     }
     hint.hidden =
       !course.hint || index !== 1 || ship.crashed || !warning.hidden;
@@ -386,11 +376,7 @@ export function fly(
             : "Impact · R to retry"
           : paused
             ? "Paused"
-            : burning
-              ? "Thrust"
-              : future.crashed
-                ? "Impact course"
-                : "Coasting";
+            : "";
     if (status.textContent !== state) status.textContent = state;
     toggle.disabled = !started || ship.crashed || won;
     const label = paused ? "Resume" : "Pause";
