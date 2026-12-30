@@ -1,4 +1,4 @@
-import roverUrl from "../assets/images/curiosity.svg";
+import roverUrl from "../assets/images/curiosity.webp";
 
 const rover = new Image();
 rover.src = roverUrl;
@@ -60,6 +60,7 @@ export function drawCuriosity(
   c.rotate(angle + Math.PI / 2);
   c.translate(0, -bend);
   c.globalAlpha *= 0.88;
-  c.drawImage(rover, -8, -56, 78, 71.5);
+  // The rear wheels meet the ground at (18, 62 ± 7) in the Blender render.
+  c.drawImage(rover, -18, -62, 104, 88);
   c.restore();
 }
