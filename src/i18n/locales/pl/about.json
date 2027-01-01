@@ -1,0 +1,178 @@
+{
+  "metaTitle": "O mnie",
+  "description": "Senior Software Engineer w Stibo Systems, wcześniej programista w CERN-ie. Zajmuję się wydajnością wyszukiwania, cyberbezpieczeństwem i wykorzystaniem AI w pracy inżyniera.",
+  "title": "O mnie",
+  "intro": "Cześć, mam na imię <accent>Krystian</accent>. Bawię się w programowanie od ponad dekady i uwielbiam <b>wykręcać maksimum wydajności z algorytmów</b>, przy okazji tworząc niezawodne programy, które upraszczają życie, zamiast je komplikować. <accent>Java</accent>, <accent>React</accent>, <accent>Elasticsearch</accent> i <accent>Gradle</accent> to mój chleb powszedni, ale odkąd do gry weszła <accent>AI</accent>, nawet nie jestem w stanie zliczyć, z ilu języków korzystałem.\n\n Słyszeliście już o <accent>Blood</accent>? To taki język programowania stworzony dla sztucznej inteligencji. Świat staje na głowie. Już nawet nie chcą, żebym kodował jako przedstawiciel gatunku <i>Homo sapiens</i>, bo nasz nowy potwór Frankensteina jest mądrzejszy ode mnie. A co gorsza, mają rację.\n\nNasze najpotężniejsze LLM-y (czytaj nasi „asystenci”) porozumiewają się już między sobą językiem, którego nie jesteśmy w stanie zrozumieć. Ale właśnie dlatego musimy stanąć na wysokości zadania, budując oprogramowanie i infrastrukturę, która będzie w stanie się oprzeć nawet najgorszym atakom.\n\n<accent>Cyberbezpieczeństwo</accent> w naszych czasach to podstawa. Więc jeśli masz ochotę pogadać z kimś, kto lubi pracować nad szybkim, wydajnym i bezpiecznym oprogramowaniem, możesz do mnie napisać. \n\nPowiedz mi, czego potrzebujesz, a jutro wrócę z działającym prototypem. Tylko najpierw spędzę większość dnia na kombinowaniu, jak sprawić, żeby algorytm, który świetnie działa dla tysiąca rekordów, równie dobrze poradził sobie z milionem… <emoji>🤖</emoji>",
+  "work": {
+    "heading": "Czym się zajmuję",
+    "items": [
+      "<accent>Cyberbezpieczeństwo</accent> — w dobie AI mamy więcej dziur do załatania niż kiedykolwiek. Żeby je znaleźć, zakładam biały kapelusz i odpalam <accent>ARTEX</accent>…",
+      "<accent>Wydajność wyszukiwania</accent> — struktury danych, <accent>notacja dużego O</accent> i wyciskanie ostatnich kropli wydajności z ogromnych baz danych współdzielonych przez wielu klientów.",
+      "<accent>Mentoring</accent> — uwielbiam pomagać młodszym programistom i zarażać ich pasją do technologii.",
+      "<accent>Łączę zespoły backendu, frontendu, DevOps i wdrożeń</accent> — dbam o to, żebyśmy dobrze się rozumieli, i pomagam rozwiązywać problemy po drodze.",
+      "Na co dzień korzystam z <accent>Linuksa</accent> 🐧, ale chętnie sięgam po każdą platformę i każde narzędzie, które pozwoli mi wykonać zadanie."
+    ]
+  },
+  "different": {
+    "heading": "Co mnie wyróżnia",
+    "items": [
+      "Po drodze miałem też przystanek w <accent>CERN-ie</accent> 🧑‍🔬, gdzie pracowałem nad narzędziami do budowania projektów w Gradle i backendem postawionym na Springu.",
+      "Pracowałem w startupach, gdzie wszyscy narzekamy, że wszystko płonie i z niczym się nie wyrabiamy, a mimo to bawimy się najlepiej w życiu, dowożąc fajny produkt, z którego jesteśmy dumni. Pracowałem też przy dużych systemach zarządzania danymi podstawowymi (MDM) dla przedsiębiorstw, z miliardami wierszy w bazach danych.",
+      "Chyba już widać, że mam świra na punkcie optymalizacji i organizacji. Dotyczy to też tego, jak pracujemy. Na mojej tablicy każde zadanie jest opisane i wszystko ma swoje miejsce. A kiedy na naszej wspólnej tablicy zaczyna się robić bałagan, zgadnij, kto na porannym spotkaniu pierwszy proponuje małe porządki. 🧹"
+    ]
+  },
+  "beyond": {
+    "heading": "Po godzinach",
+    "items": [
+      "Przy piwie i whiskey zastanawiam się, dokąd zmierza ludzkość. 🍻🥃",
+      "Trochę mnie to wszystko przeraża, ale niesamowicie jaram się AI i komputerami kwantowymi. Widzieliście <accent>Thrust Away!</accent> ze strony głównej? Dzięki AI w niecały tydzień miałem gotową grę. Grafiki, animacje, cały silnik z obsługą kolizji, do tego muzyka. Sam kod pisałbym pewnie kilka tygodni, a jeśli chodzi o oprawę, mógłbym co najwyżej zagrać na flecie i narysować trójkąt udający statek kosmiczny. (przecież nie ukradłbym z internetu, bo piractwo muzyki i grafik jest nielegalne). 🤖⚛️",
+      "Uwielbiam gadać o modelach językowych. Pozdrawiam ekipę Bielik.ai, robicie genialną robotę! Moim zdaniem rynek jeszcze nie dorósł do tego, że jeśli chcemy płacić rozsądne pieniądze za tokeny, to przyszłość należy do kompaktowych LLM-ów. Ale jak na „starego programistę” przystało, jeszcze bardziej lubię gadać o algorytmach, normalizacji danych, whiskey i piwie! 😎"
+    ]
+  },
+  "stibo": {
+    "role": "Senior Full-Stack Software Engineer · Projektowanie systemów",
+    "date": "08/2022 – obecnie",
+    "groups": [
+      {
+        "heading": "Programowanie w czasach AI",
+        "bullets": [
+          "Słyszeliście już o ARTEX? To narzędzie jest równie niebezpieczne, co użyteczne. Łatam dziury w naszych systemach, zanim znajdzie je ktoś z tym potworem i złymi intencjami.",
+          "Zajmuję się całym stackiem. Nie ma się co oszukiwać, granice między specjalizacjami mocno się zatarły. Nie ukrywam, że jestem zakochany w backendzie i DevOps, ale frontend też ma swój urok, odkąd nie muszę spędzać kilkunastu minut na ustawianiu ładnego grida.",
+          "Kiedy akurat nie modernizuję kodu i nie aktualizuję instrukcji dla agentów AI, po raz X (gdzie X ≥ 10) próbuję zoptymalizować sortowanie i filtrowanie kilkuset miliardów wierszy. Cel? Zdążyć, zanim przeciętnemu człowiekowi skończy się cierpliwość. Przyznaję jednak, że za każdym razem, gdy wysyłają mnie na odsiadkę w kodzie pisanym dwadzieścia lat temu w myśl zasady „byle działało, za miesiąc się <i>poprawi</i>”, znajduję jeszcze tych parę procent wydajności gratis."
+        ]
+      },
+      {
+        "heading": "Fundamenty inżynierii oprogramowania",
+        "bullets": [
+          "Buduję wyszukiwarki i optymalizatory baz danych, korzystając z Javy, Elasticsearch i Reacta.",
+          "Czasem projektuję architekturę oprogramowania, czasem pomagam początkującym programistom, a najczęściej robię jedno i drugie.",
+          "Współpracuję z zespołami z całego stacku. Czasem razem z ekipą DevOps organizuję na szybko migrację, o której klient przypomniał sobie w ostatniej chwili. Innym razem przez miesiąc piszę API REST lub GraphQL i dorabiam do niego frontend, bo klienci potrzebują ładnych i wydajnych wyszukiwarek do swoich skomplikowanych struktur danych."
+        ]
+      }
+    ]
+  },
+  "cern": {
+    "role": "DevOps i projektowanie systemów",
+    "groups": [
+      {
+        "bullets": [
+          "Stworzyłem nową wersję CBNG, specjalnej dystrybucji narzędzia Gradle do budowania skomplikowanych projektów.",
+          "Jestem współautorem Controls Artifact Service, usługi REST do obsługi systemu wersjonowania opartego na aliasach.",
+          "Utrzymywałem i poprawiałem kod w starej dobrej Javie 5, skrypty w Bashu rodem z lat 80. i całkiem zabawne skrypty w językach Groovy i Kotlin. Część tego kodu robiła banalne rzeczy, ale stała na nich spora część infrastruktury. 😅"
+        ]
+      }
+    ]
+  },
+  "holme": {
+    "role": "Full Stack Web Developer · Projektowanie systemów",
+    "groups": [
+      {
+        "bullets": [
+          "Zajmowałem się systemami sprzedaży pisanymi w PHP 5.3.",
+          "Pisałem i optymalizowałem oprogramowanie do obsługi pożyczek i weryfikacji klientów w rejestrze RKI.",
+          "Pisałem w PHP 7 własne wtyczki do WordPressa i PrestaShop.",
+          "Stawiałem pierwsze kroki w świecie dużych, skomplikowanych baz danych i hostowania systemów."
+        ]
+      }
+    ]
+  },
+  "via": {
+    "title": "Inżynieria oprogramowania ICT",
+    "bullets": [
+      "Architektura systemów",
+      "Praca w różnych procesach, Agile, Scrum, Kanban…",
+      "Programowanie full stack"
+    ]
+  },
+  "aarhus": {
+    "title": "Inżynieria motoryzacyjna",
+    "bullets": [
+      "Programowanie sterowników ECU",
+      "Fizyka i matematyka na poziomie rozszerzonym",
+      "Projektowanie i optymalizacja silników spalinowych"
+    ]
+  },
+  "sections": {
+    "experience": "Doświadczenie",
+    "skills": "Umiejętności",
+    "education": "Wykształcenie",
+    "hobbies": "Zainteresowania"
+  },
+  "gallery": {
+    "kluska": {
+      "alt": "Krystian odpoczywa z rudym kotem",
+      "caption": "Mój ulubiony kierownik projektu"
+    },
+    "sea": {
+      "alt": "Krystian z rozłożonymi rękami nad słoneczną zatoką",
+      "caption": "Dzień po wdrożeniu"
+    },
+    "beer": {
+      "alt": "Krystian przy ogromnej drewnianej beczce",
+      "caption": "Godzinę po wdrożeniu"
+    },
+    "iceland": {
+      "alt": "Krystian przechyla się na bok na wybrzeżu Islandii",
+      "caption": "Kiedy junior przez przypadek wrzuca zmiany na produkcję w piątek o 17:00"
+    },
+    "cave": {
+      "alt": "Krystian pokazuje dwa kciuki w górę w jaskini",
+      "caption": "Który backendowiec nie kocha swojej jaskini?"
+    },
+    "name": "Zdjęcia prywatne",
+    "carousel": "karuzela",
+    "failed": "Zdjęcie niedostępne",
+    "loading": "Wczytywanie zdjęcia…",
+    "previous": "Poprzednie zdjęcie",
+    "next": "Następne zdjęcie",
+    "position": "Zdjęcie {{number}} z {{total}}",
+    "show": "Pokaż zdjęcie {{number}}"
+  },
+  "hobbies": {
+    "music": {
+      "label": "Muzyka",
+      "caption": "Nie rozstaję się z ukulele"
+    },
+    "gaming": {
+      "label": "Gry",
+      "caption": "RPG i strategie"
+    },
+    "hiking": {
+      "label": "Górskie wędrówki",
+      "caption": "Im wyżej, tym lepiej"
+    },
+    "reading": {
+      "label": "Książki",
+      "caption": "Ucieczka w świat fantasy"
+    },
+    "coding": {
+      "label": "Programowanie",
+      "caption": "Zawsze jakiś projekt na boku"
+    },
+    "travel": {
+      "label": "Podróże",
+      "caption": "Obywatel świata"
+    },
+    "consciousness": {
+      "label": "Refleksja",
+      "caption": "Filozofia i psychologia"
+    },
+    "nerd": {
+      "label": "Geek",
+      "caption": "D&D i planszówki"
+    },
+    "complete": "Wszystkie gwiazdozbiory świecą!",
+    "prompt": "Rozświetl gwiazdozbiory"
+  },
+  "skills": {
+    "languages": "Języki programowania",
+    "ai": "Programowanie z AI",
+    "backend": "Backend i dane",
+    "web": "Strony i aplikacje",
+    "systems": "Systemy i narzędzia",
+    "cloud": "Chmura i DevOps",
+    "security": "Bezpieczeństwo",
+    "ml": "Uczenie maszynowe"
+  },
+  "navigation": "Sekcje strony o mnie"
+}

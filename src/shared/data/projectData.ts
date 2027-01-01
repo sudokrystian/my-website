@@ -1,298 +1,98 @@
 import type { Technology } from "../technologies/technologyBadges";
-import StarWars from "../../assets/my_projects/star_wars_login.jpg";
+import starWars from "../../assets/my_projects/star_wars_login.jpg";
 import movietoo from "../../assets/my_projects/movietoo-min.png";
 import api from "../../assets/my_projects/api.jpg";
-import myWebiste from "../../assets/my_projects/my-website.webp";
+import myWebsite from "../../assets/my_projects/my-website.webp";
 import embedded from "../../assets/my_projects/embedded.jpg";
 import jpa from "../../assets/my_projects/jpa.png";
 import scrum from "../../assets/my_projects/scrum.png";
 import spring from "../../assets/my_projects/spring.png";
 import froggers from "../../assets/my_projects/froggers.png";
 
-export interface ProjectData {
-  // Public /project/:id links must survive reordering. Never reuse an ID.
-  readonly id: number;
-  projectTitle: string;
-  projectImage: string;
-  summary: string;
-  accent: string;
-  projectDescription: string;
-  projectTechnologies: Technology[];
-  projectUrl: string;
-}
-
-// Projects information  ===============================================================================
-
-// StarWars
-const starWarsProjectTitle = "Star Wars game";
-
-const starWarsProjectTechnologies: Technology[] = ["Java", "JavaFX"];
-
-const starWarsProjectDescription = `This online shooter was developed in Java 8. It 
-was an experiment to check how efficient can be a game written in JavaFX (which is
-not designed at all for such a dynamic graphic). Results were surprisingly good, 
-customly written engine that uses sockets and RMI for multiplayer gameplay 
-provided quite satisfying results. It is a simple 2D shooter with basic collision 
-physics, but thanks to nice graphics it provides a fun nostalgic experience.`;
-
-const starWarsProjectUrl =
-  "https://github.com/sudokrystian/StarWars-game-client";
-
-const starWarsProject: ProjectData = {
-  id: 0,
-  accent: "#b9a2ff",
-  summary:
-    "A multiplayer space shooter built from scratch with JavaFX, sockets and RMI.",
-  projectTitle: starWarsProjectTitle,
-  projectImage: StarWars,
-  projectDescription: starWarsProjectDescription,
-  projectTechnologies: starWarsProjectTechnologies,
-  projectUrl: starWarsProjectUrl,
-};
-
-// MovieToo
-const movietooProjectTitle = "MovieToo";
-
-const movietooProjectTechnologies: Technology[] = [
-  "Angular",
-  "TypeScript",
-  "JWT",
-  "Azure Cloud",
-];
-
-const movietooProjectDescription = `Azure cloud project that served as both a school project 
-and a great opportunity to once more brush off on the Angular framework. The website 
-can be browsed as a guest, however creating an account enables users to rate and
-comment on movies. It is connected to the biggest database of movies on the internet,
-but all the private information is of course stored in a separate database. This project
-uses some popular Angular libraries for a neat look and nice animations. You are able to 
-view movies statistics like rating over time, or see the most popular movies and actors. 
-The project was deployed to the cloud using and supports full CI/CD (including Angular tests).`;
-
-const movietooProjectUrl = "https://github.com/sudokrystian/SEP6-frontend";
-
-const movietooProject: ProjectData = {
-  id: 1,
-  accent: "#ffac80",
-  summary:
-    "Rate films, leave a review and see how a movie’s rating changes over time.",
-  projectTitle: movietooProjectTitle,
-  projectImage: movietoo,
-  projectDescription: movietooProjectDescription,
-  projectTechnologies: movietooProjectTechnologies,
-  projectUrl: movietooProjectUrl,
-};
-
-// MoviesAPI
-const moviesAPIProjectTitle = "Movies API server and database";
-
-const moviesAPITechnologies: Technology[] = [
-  "Python",
-  "Django",
-  "JWT",
-  "Azure Cloud",
-];
-
-const moviesAPIProjectDescription = `Django python REST service and database responsible 
-for getting information about movies from the external server and saving personal data 
-like users, ratings, comments and more in the private database. This server supports both
-authentication and authorization. Thanks to Django's simplicity it is very easy to add new 
-endpoints and apply different types of permissions on them. Although no doubt it's slower than 
-the Spring or .NET with Entity Framework that I am used to, it's fast enough for the users to 
-not feel any discomfort. As an adventage it is much simpler to implement and is very maintnance 
-friendly. This particular server is using JWT tokens for the authentication and authorization
-process. The entire service was deployed to the Azure cloud and supports full CI/CD (including 
-python tests).`;
-
-const moviesAPIProjectUrl = "https://github.com/sudokrystian/SEP6-backend";
-
-const moviesAPIProject: ProjectData = {
-  id: 2,
-  accent: "#71d8ff",
-  summary:
-    "A REST API that pairs movie data with private accounts, ratings and reviews.",
-  projectTitle: moviesAPIProjectTitle,
-  projectImage: api,
-  projectDescription: moviesAPIProjectDescription,
-  projectTechnologies: moviesAPITechnologies,
-  projectUrl: moviesAPIProjectUrl,
-};
-
-// This website
-const thisWebsiteProjectTitle = "This website";
-
-const thisWebsiteProjectTechnologies: Technology[] = [
-  "React",
-  "TypeScript",
-  "Google Cloud",
-];
-
-const thisWebsiteProjectDescription = `If you are here you are already checking out one of my 
-personal projects. It is a React typescript application currently deployed on Firebase with the use
-of GitLab CI.CD. In the past it was deployed on Google Cloud, however fireabse is much more money efficient
-for such small projects. Every cloud system has its tweaks and tricks, therefore I like to mix them up from 
-time to time to stay up to date. Google Cloud requires a bit more work when it comes to setting up 
-a proper CI/CD than AWS or Azure, therefore I encourage to checkout the old yaml files in the repository. 
-The website is a classic example of React component based application, that makes use of the best 
-functionalities like states. I hope you played with the asteroids on the home page!`;
-
-const thisWebsiteProjectUrl = "https://github.com/sudokrystian/my-website";
-
-const thisWebsiteProject: ProjectData = {
-  id: 3,
-  accent: "#87c6ff",
-  summary:
-    "My playground for interactive space scenes, browser games and experiments with React.",
-  projectTitle: thisWebsiteProjectTitle,
-  projectImage: myWebiste,
-  projectDescription: thisWebsiteProjectDescription,
-  projectTechnologies: thisWebsiteProjectTechnologies,
-  projectUrl: thisWebsiteProjectUrl,
-};
-
-// Embedded
-const embeddedProjectTitle = "Embedded solution for sensors";
-
-const embeddedProjectTechnologies: Technology[] = ["C", "FreeRTOS"];
-
-const embeddedProjectDescription = `C software written with use of the FreeRTOS operating system 
-kernel. By connecting the specified sensors to Arduino and using the provided codebase, one can 
-measure temperature, CO2 and humidity levels in real time. All of the data will be send to the 
-receiver through LoRa network, which can be read later on by external services (f.e. Spring).`;
-
-const embeddedProjectUrl =
-  "https://github.com/sudokrystian/Multi-threaded-embedded-sensors-and-transmitter";
-
-const embeddedProject: ProjectData = {
-  id: 4,
-  accent: "#52dfcf",
-  summary:
-    "An Arduino station that sends live temperature, humidity and CO₂ readings over LoRa.",
-  projectTitle: embeddedProjectTitle,
-  projectImage: embedded,
-  projectDescription: embeddedProjectDescription,
-  projectTechnologies: embeddedProjectTechnologies,
-  projectUrl: embeddedProjectUrl,
-};
-
-// Data layer
-const dataLayerProjectTitle = "Data Layer for Scrum Management Tool";
-
-const dataLayerProjectTechnologies: Technology[] = ["Java", "Spring", "JPA"];
-
-const dataLayerProjectDescription = `Old (3 years in programming years is old) solution for the data 
-layer implemented with Java Spring and JPA. No doubt Spring is my favorite REST service. Easy to use, 
-highly customizable and the maintnance is a pure pleasure if the project follows the recommended 
-architecture. The same applies to this case, although some things are a bit outdated the 
-structure is so clean that there would be no problem to jump in and tweak the solution. JPA 
-made the work here incredibly easy and pleasant.`;
-
-const dataLayerProjetUrl =
-  "https://github.com/sudokrystian/Scrum-management-tool-Data-Layer";
-
-const dataLayerProject: ProjectData = {
-  id: 5,
-  accent: "#abc1ff",
-  summary:
-    "The persistence service behind a distributed Scrum tool, built with Spring and JPA.",
-  projectTitle: dataLayerProjectTitle,
-  projectImage: jpa,
-  projectDescription: dataLayerProjectDescription,
-  projectTechnologies: dataLayerProjectTechnologies,
-  projectUrl: dataLayerProjetUrl,
-};
-
-// Scrum client
-const scrumClientProjectTitle = "Client for Scrum Management Tool";
-
-const scrumClientProjectTechnologies: Technology[] = [
-  ".NET",
-  "Razor",
-  "JavaScript",
-];
-
-const scrumClientProjectDescription = `A long time ago in a galaxy far, far away we were using .NET 3 
-and Razor to create interactive websites with Microsoft frameworks. This was one of my first bigger 
-projects. Razor is definietely light-years behind Blazor, but with help of JavaScript it still turned 
-out to be a nice interactive website for organizing agile development. Users can create tasks, assign 
-roles and much, much more. Defineitely not the technology that I would recommend to anyone nowadays, 
-but a nostalgic look back, when my adventure with programming was starting to gain the momentum.`;
-
-const scrumClientProjectUrl =
-  "https://github.com/sudokrystian/Scrum-management-tool-Client";
-
-const scrumClientProject: ProjectData = {
-  id: 6,
-  accent: "#d2a4ff",
-  summary: "A web app where teams can create tasks and assign roles.",
-  projectTitle: scrumClientProjectTitle,
-  projectImage: scrum,
-  projectDescription: scrumClientProjectDescription,
-  projectTechnologies: scrumClientProjectTechnologies,
-  projectUrl: scrumClientProjectUrl,
-};
-
-// Business layer
-const businessLayerProjectTitle = "Business layer for Scrum Management Tool";
-
-const businessLayerProjectTechnologies: Technology[] = ["Java", "Spring"];
-
-const businessLayerProjectDescription = `Could you create a REST service that will.." YES, THE ANSWER 
-IS SPRING. In all honesty that part of the distributed system is completely artificial in this case, 
-but the client wanted the entirety to be super flexible. Therefore here we go, a business layer!
-The architecture diagram is in the repository README. Use “View source on GitHub” to see it.
-As a business layer should, this application handles the business rules,
-calculations and cleans up the data before forwarding it to the Data Layer.`;
-
-const businessLayerProjectUrl =
-  "https://github.com/sudokrystian/Scrum-management-tool-Business-layer";
-
-const businessLayerProject: ProjectData = {
-  id: 7,
-  accent: "#a4e77b",
-  summary:
-    "A Spring service that applies business rules and checks data before it reaches storage.",
-  projectTitle: businessLayerProjectTitle,
-  projectImage: spring,
-  projectDescription: businessLayerProjectDescription,
-  projectTechnologies: businessLayerProjectTechnologies,
-  projectUrl: businessLayerProjectUrl,
-};
-
-// Froggers
-const froggersProjectTitle = "Unity 2D game";
-
-const froggersProjectTechnologies: Technology[] = ["Unity", ".NET"];
-
-const froggersProjectDescription = `Coding is not only my job, but also my hobby. It is difficult to
-come up with more fun part of coding than creating games of course! In my free time I developed a fun
-2D platformer with custom AI and much more. Check out the Game tab if you didn't see it yet!`;
-
-const froggersProjectUrl = "https://github.com/sudokrystian/Game-2D";
-
-const froggersProject: ProjectData = {
-  id: 8,
-  accent: "#ffce70",
-  summary:
-    "A 2D platformer where a little frog faces enemies driven by custom AI.",
-  projectTitle: froggersProjectTitle,
-  projectImage: froggers,
-  projectDescription: froggersProjectDescription,
-  projectTechnologies: froggersProjectTechnologies,
-  projectUrl: froggersProjectUrl,
-};
-// =====================================================================================================
-
+// Public /project/:id links must survive reordering. Never reuse an ID.
 const projects = [
-  thisWebsiteProject,
-  froggersProject,
-  embeddedProject,
-  starWarsProject,
-  movietooProject,
-  moviesAPIProject,
-  dataLayerProject,
-  scrumClientProject,
-  businessLayerProject,
-];
-
+  {
+    id: 3,
+    key: "website",
+    accent: "#87c6ff",
+    projectImage: myWebsite,
+    projectTechnologies: ["React", "TypeScript", "Google Cloud"],
+    projectUrl: "https://github.com/sudokrystian/my-website",
+  },
+  {
+    id: 8,
+    key: "froggers",
+    accent: "#ffce70",
+    projectImage: froggers,
+    projectTechnologies: ["Unity", ".NET"],
+    projectUrl: "https://github.com/sudokrystian/Game-2D",
+  },
+  {
+    id: 4,
+    key: "sensors",
+    accent: "#52dfcf",
+    projectImage: embedded,
+    projectTechnologies: ["C", "FreeRTOS"],
+    projectUrl:
+      "https://github.com/sudokrystian/Multi-threaded-embedded-sensors-and-transmitter",
+  },
+  {
+    id: 0,
+    key: "starWars",
+    accent: "#b9a2ff",
+    projectImage: starWars,
+    projectTechnologies: ["Java", "JavaFX"],
+    projectUrl: "https://github.com/sudokrystian/StarWars-game-client",
+  },
+  {
+    id: 1,
+    key: "movieToo",
+    accent: "#ffac80",
+    projectImage: movietoo,
+    projectTechnologies: ["Angular", "TypeScript", "JWT", "Azure Cloud"],
+    projectUrl: "https://github.com/sudokrystian/SEP6-frontend",
+  },
+  {
+    id: 2,
+    key: "moviesApi",
+    accent: "#71d8ff",
+    projectImage: api,
+    projectTechnologies: ["Python", "Django", "JWT", "Azure Cloud"],
+    projectUrl: "https://github.com/sudokrystian/SEP6-backend",
+  },
+  {
+    id: 5,
+    key: "scrumData",
+    accent: "#abc1ff",
+    projectImage: jpa,
+    projectTechnologies: ["Java", "Spring", "JPA"],
+    projectUrl:
+      "https://github.com/sudokrystian/Scrum-management-tool-Data-Layer",
+  },
+  {
+    id: 6,
+    key: "scrumClient",
+    accent: "#d2a4ff",
+    projectImage: scrum,
+    projectTechnologies: [".NET", "Razor", "JavaScript"],
+    projectUrl: "https://github.com/sudokrystian/Scrum-management-tool-Client",
+  },
+  {
+    id: 7,
+    key: "scrumBusiness",
+    accent: "#a4e77b",
+    projectImage: spring,
+    projectTechnologies: ["Java", "Spring"],
+    projectUrl:
+      "https://github.com/sudokrystian/Scrum-management-tool-Business-layer",
+  },
+] as const satisfies readonly {
+  id: number;
+  key: string;
+  accent: string;
+  projectImage: string;
+  projectTechnologies: readonly Technology[];
+  projectUrl: string;
+}[];
+export type ProjectData = (typeof projects)[number];
 export default projects;

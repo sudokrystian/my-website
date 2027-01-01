@@ -1,7 +1,8 @@
-import React from "react";
+import { useTranslation } from "react-i18next";
 
 const Error = () => {
-  return <h1>Error, website doesn't exist</h1>;
+  const { t } = useTranslation("common");
+  return <h1>{t("notFound")}</h1>;
 };
 
 export default Error;

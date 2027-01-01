@@ -1,21 +1,36 @@
+import { useLanguage } from "../../shared/language/language";
+import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import CloseMenu from "../../assets/x.svg?react";
 import MenuIcon from "../../assets/menu.svg?react";
-import { Link, NavLink, useLocation, useMatch } from "react-router-dom";
+import {
+  Link,
+  NavLink,
+  useLocation,
+  useNavigate,
+  useMatch,
+} from "react-router-dom";
 import logo from "../../assets/logo/SK_LOGO-02.svg";
+import usFlag from "./assets/us.svg";
+import polishFlag from "./assets/pl.svg";
 import "./header.scss";
 
+const flags = { en: usFlag, pl: polishFlag };
+
 const navLinks = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/experience", label: "Work experience" },
-  { to: "/projects", label: "Projects" },
-  { to: "/games", label: "Games" },
-  { to: "/contact", label: "Contact" },
-];
+  { to: "/", label: "home" },
+  { to: "/about", label: "about" },
+  { to: "/experience", label: "experience" },
+  { to: "/projects", label: "projects" },
+  { to: "/games", label: "games" },
+  { to: "/contact", label: "contact" },
+] as const;
 
 export default function Header() {
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
+  const navigate = useNavigate();
+  const { language, url } = useLanguage();
+  const { t } = useTranslation("common", { keyPrefix: "navigation" });
   const viewingBooks = useMatch("/books");
   const viewingProject = useMatch("/project/:id");
   const viewingGame = ["/tetris", "/froggers", "/gladius"].includes(pathname);
@@ -43,7 +58,7 @@ export default function Header() {
     <nav
       ref={nav}
       className="site-nav"
-      aria-label="Main"
+      aria-label={t("main")}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
@@ -54,14 +69,38 @@ export default function Header() {
         }
       }}
     >
-      <Link to="/" className="site-brand" onClick={() => setOpen(false)}>
-        <img src={logo} alt="sudokrystian home" />
+      <Link to={url("/")} className="site-brand" onClick={() => setOpen(false)}>
+        <img src={logo} alt={t("brand")} />
       </Link>
+      <div className="language-switch" role="group" aria-label={t("language")}>
+        {(["en", "pl"] as const).map((code) => (
+          <button
+            type="button"
+            key={code}
+            lang={code}
+            aria-label={t(`languages.${code}`)}
+            aria-pressed={language === code}
+            onClick={() => {
+              setOpen(false);
+              if (code === language) return;
+              const query = new URLSearchParams(search);
+              query.set("lang", code);
+              navigate(
+                { pathname, search: query.toString(), hash },
+                { replace: true, preventScrollReset: true },
+              );
+            }}
+          >
+            <img src={flags[code]} alt="" width="24" height="16" />
+            {code.toUpperCase()}
+          </button>
+        ))}
+      </div>
       <button
         ref={toggle}
         className="mobile-menu"
         onClick={() => setOpen(!open)}
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label={t(open ? "close" : "open")}
         aria-expanded={open}
         aria-controls="site-links"
       >
@@ -78,7 +117,7 @@ export default function Header() {
         {navLinks.map(({ to, label }) => (
           <li key={to}>
             <NavLink
-              to={to}
+              to={url(to)}
               end
               onClick={() => setOpen(false)}
               className={({ isActive }) =>
@@ -89,7 +128,7 @@ export default function Header() {
                   : undefined
               }
             >
-              {label}
+              {t(label)}
             </NavLink>
           </li>
         ))}

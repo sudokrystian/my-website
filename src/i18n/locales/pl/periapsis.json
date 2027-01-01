@@ -1,0 +1,137 @@
+{
+  "title": "Kurczakowy Odlot!",
+  "description": "Pilotuj statek kosmiczny i zaliczaj punkty kontrolne na orbicie Księżyca, Marsa, Jowisza, Saturna i Urana.",
+  "orbit": "Statek na orbicie {{body}}",
+  "levels": {
+    "moon": {
+      "name": "Pierwszy lot",
+      "orbit": "Księżyca",
+      "collision": "Księżycem",
+      "gravity": "Księżyc"
+    },
+    "mars": {
+      "name": "Orbita Marsa",
+      "orbit": "Marsa",
+      "collision": "Marsem",
+      "gravity": "Mars / Księżyc"
+    },
+    "jupiter": {
+      "name": "Pierwszy kontakt",
+      "orbit": "Jowisza",
+      "collision": "Jowiszem",
+      "gravity": "Jowisz / Księżyc"
+    },
+    "saturn": {
+      "name": "Pierścienie uboju drobiu",
+      "orbit": "Saturna",
+      "collision": "Saturnem",
+      "gravity": "Saturn / Księżyc"
+    },
+    "uranus": {
+      "name": "Kurczaki GMO",
+      "orbit": "Urana",
+      "collision": "Uranem",
+      "gravity": "Uran / Księżyc"
+    }
+  },
+  "menu": {
+    "mute": "Wycisz",
+    "unmute": "Włącz dźwięk",
+    "restart": "Od nowa",
+    "exit": "Wyjdź",
+    "select": "Uruchom poziom",
+    "dev": "Dev · Wybór poziomu"
+  },
+  "briefing": {
+    "alert": "Kosmiczne kurczaki atakują!",
+    "goal": "Ucieknij z Układu Słonecznego!",
+    "gates": "Pierwszy punkt kontrolny zaliczysz siłą rozpędu. Potem celuj w drugi i dodaj gazu.",
+    "avoid": "Unikaj zderzeń z Księżycem i asteroidami. Czerwona linia ostrzega przed zderzeniem.",
+    "mouse": "Celuj myszką.\nPrzytrzymaj lewy przycisk, żeby dodać gazu.",
+    "touch": "Dotknij ekranu, żeby dodać gazu.\nPrzesuwaj palcem, żeby sterować.",
+    "keyboard": "Jeśli chcesz sobie utrudnić życie, możesz też użyć klawiatury…",
+    "buttons": "Jeśli chcesz sobie utrudnić życie, możesz też użyć przycisków na dole…",
+    "launch": "Start – kliknij lub naciśnij dowolny klawisz",
+    "tap": "Dotknij, żeby wystartować"
+  },
+  "controls": {
+    "turn": "Skręt",
+    "left": "Skręć w lewo",
+    "right": "Skręć w prawo",
+    "thrust": "Gaz",
+    "brake": "Hamuj",
+    "hold": "Przytrzymaj przycisk myszy",
+    "direction": "i leć w stronę kursora",
+    "keys": "A / D skręt · W gaz · S hamulec",
+    "shortcuts": "Kółko myszy – zoom · P pauza · R od nowa"
+  },
+  "hud": {
+    "gates": "Punkty kontrolne",
+    "instruments": "Przyrządy pokładowe",
+    "time": "Czas lotu",
+    "level": "Poziom {{number}}",
+    "zone": "Strefa lotu",
+    "gravity": "Grawitacja",
+    "relative": "Grawitacja w grze względem Księżyca"
+  },
+  "flight": {
+    "pause": "Pauza",
+    "resume": "Wznów",
+    "ready": "Gotowość",
+    "cleared": "Wszystkie punkty kontrolne zaliczone",
+    "impact": "Zderzenie",
+    "retry": "Zderzenie · R – od nowa",
+    "paused": "Pauza",
+    "hint": "Naciśnij na chwilę S lub dodaj gazu w stronę Księżyca, żeby zmienić tor lotu.",
+    "touchHint": "Dotknij „Hamuj”, żeby skręcić w stronę Księżyca.",
+    "zones": {
+      "low": "Za nisko",
+      "inner": "Niska orbita",
+      "safe": "Bezpiecznie",
+      "outer": "Ryzykownie",
+      "belt": "Asteroidy"
+    },
+    "warnings": {
+      "belt": "⚠ Przed tobą pas planetoid! Hamuj klawiszem S!",
+      "touchBelt": "⚠ Pas planetoid! Hamuj!",
+      "chicken": "⚠ Kurczak na kursie!",
+      "charging": "Kapitan Spitfire zaraz splunie!",
+      "spit": "⚠ Leci ślina! Unik!",
+      "planet": "⚠ Grozi ci zderzenie!",
+      "drag": "⚠ Opór atmosfery",
+      "near": "⚠ Blisko pasa planetoid"
+    }
+  },
+  "failure": {
+    "title": "Misja nie powiodła się!",
+    "belt": "Udało ci się uciec grawitacji! Niestety, przy okazji udało ci się odkryć pas planetoid.",
+    "planet": "Twoja polisa nie obejmuje zderzenia z {{body}}. Grawitacja znów wygrywa!",
+    "chicken": "Dopadła cię zabójcza odmiana kosmicznej ptasiej grypy!",
+    "spit": "Próżnia kosmiczna cię nie pokonała, a ślina lamy tak. Co za koniec!",
+    "retry": "Spróbuj ponownie"
+  },
+  "victory": {
+    "complete": "Misja wykonana!",
+    "win": "Zwycięstwo!",
+    "totalTime": "Łączny czas",
+    "practice": "Świetny lot, pilocie! Wszystkie punkty kontrolne zaliczone.",
+    "time": "{{name}} · {{time}} · Łącznie {{total}}",
+    "jupiter": "Wkraczasz w pole grawitacyjne Jowisza!",
+    "drag": "Jowisz ma najsilniejszą grawitację ze wszystkich planet. Jeśli zejdziesz za nisko, opór atmosfery zmniejszy twoją prędkość i trudniej ci będzie pokonać siłę grawitacji!",
+    "nextStop": "Następny przystanek — {{name}}",
+    "uranus": "Uran leży jakieś 3 miliardy kilometrów od Ziemi, a od planety kurczaków jeszcze dalej.",
+    "experiments": "W tej zapomnianej części kosmosu wygodnie pozbywa się nieudanych eksperymentów…",
+    "flock": "Saturn przyciąga słabiej, ale wśród pierścieni roi się od kurczaków. Obserwuj ich lot i wyczuj moment na manewr.",
+    "rings": "Pierścienie są niegroźne. Kurczaki wręcz przeciwnie.",
+    "next": "Lecimy dalej · {{name}} →",
+    "again": "Nowy lot"
+  },
+  "scores": {
+    "best": "Twój najlepszy lot!",
+    "title": "Najlepsze loty",
+    "levels_one": "{{count}} poziom",
+    "levels_few": "{{count}} poziomy",
+    "levels_many": "{{count}} poziomów",
+    "levels_other": "{{count}} poziomu"
+  }
+}

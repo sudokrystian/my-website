@@ -1,0 +1,89 @@
+{
+  "flip": "Odwróć tabliczkę astronauty",
+  "earth": "Ziemia →",
+  "missing": "404\nBrak Ziemi",
+  "checkout": "git checkout\nziemia",
+  "works": "Na mojej\nplanecie działa!",
+  "metaTitle": "Doświadczenie",
+  "description": "Moja praca w Stibo Systems, CERN, VIA University College i Holme Gruppen. Java, DevOps i programowanie full stack.",
+  "heading": "Moje doświadczenie",
+  "timeline": "Przebieg kariery",
+  "back": "Wróć do listy firm",
+  "stack": "Technologie",
+  "companies": "Firmy",
+  "roles": {
+    "stibo-systems": "Senior Full-Stack Software Engineer · Projektowanie systemów",
+    "via": "Instruktor programowania i dyżurny na uczelni",
+    "cern": "Inżynier DevOps",
+    "holme-gruppen": "Programista aplikacji internetowych"
+  },
+  "sections": {
+    "ai": {
+      "title": "Programowanie w czasach AI",
+      "content": "Z dużymi modelami językowymi pracuję od 2019 roku. Niedługo potem wyszły pierwsze wersje ChatGPT, które zrobiły na wszystkich niemałe wrażenie. Jednak dopiero kiedy zobaczyłem, co można zrobić z Claude Mythos i nowszymi modelami Fable i Opus, szczęka mi opadła.\n\nW 2025 roku zauważyłem, że pisanie kodu nie jest już spowalniającą częścią procesu dostarczania oprogramowania. Coraz więcej czasu poświęcałem architekturze, projektowaniu i testom. Agent AI napisze prawidłowe zapytanie do bazy danych w kilkanaście sekund. Dlatego ważniejsze pytanie brzmi, jak szybko to zapytanie zadziała u klienta, który ma miliardy wierszy danych.\n\nPrzygotowuję projekty tak, żeby każdy w zespole mógł korzystać z Codex lub Claude Code. Szybko okazało się, że przy tysiącach komponentów nie jest łatwo zadbać o to, żeby instrukcje i dokumentacja dla agentów AI były zawsze aktualne. Co powinno trafić do CLAUDE.md? Kto powinien być odpowiedzialny za aktualizowanie dokumentacji dla AI?\n\nRok 2026 sprawił, że branża IT przyspieszyła jak nigdy dotąd. Na szczęście dzięki zgranemu zespołowi udało nam się unowocześnić oprogramowanie i zautomatyzować sporo codziennej pracy."
+    },
+    "security": {
+      "title": "Cyberbezpieczeństwo — zakładam biały kapelusz",
+      "content": "Pod koniec 2026 roku większość czasu poświęcałem zabezpieczaniu komponentów, za które odpowiadam. Zanim jednak założyłem biały kapelusz, musiałem najpierw zadbać o bezpieczeństwo własnego systemu. Oryginalne repozytorium ARTEX zniknęło i w czasach, gdy agenci AI mogą schować niebezpieczne skrypty praktycznie wszędzie, nikt nie wiedział, którym nieoficjalnym kopiom można zaufać.\n\nJedyna opcja to odpalenie ARTEX w odizolowanym środowisku i testowanie go na bezpiecznej, odizolowanej instancji testowej. Eksperymentowałem też z narzędziami takimi jak Hermes, żeby zobaczyć, co przeoczyłem. Dzięki temu mogłem znaleźć i załatać luki, zanim ktoś zdąży je wykorzystać.\n\nZdecydowanie większą część problemów łatwiej rozwiązać przez zapobieganie. Wolę spędzić dodatkową godzinę główkując i spisując notatki, niż ogarniać potem panikę w trakcie błędów na produkcji. Dlatego już przy pierwszych szkicach lubię zapytać „Co tu może pójść nie tak?”."
+    },
+    "foundations": {
+      "title": "Fundamenty inżynierii oprogramowania",
+      "content": "Korzystam z Javy, Elasticsearch, Gradle i Reacta, żeby rozwijać naszą platformę do zarządzania danymi setek klientów. Sporo czasu spędzam też w starszym kodzie, dbając o to, żeby krytyczne systemy nie zawodziły.\n\nO wydajności wyszukiwania mógłbym opowiadać godzinami. Praca z ogromnymi zbiorami danych wciągnęła mnie w szczegóły działania JVM i zarządzania pamięcią. Zajmowałem się też wyzwaniami związanymi z poprawianiem jakości danych i usuwaniem niepotrzebnych duplikatów.\n\nPomagam młodszym programistom, projektuję rozwiązania i dbam o to, żeby zespoły backendowe, DevOps i frontendowe dobrze się rozumiały."
+    },
+    "instructor": {
+      "title": "Instruktor programowania (09/2021 – 12/2021)",
+      "content": "Prowadząc zajęcia z Javy na część etatu, nauczyłem się od studentów tyle samo, ile oni ode mnie. Brak doświadczenia wcale nie oznacza, że ktoś nie ma racji. Świeże spojrzenie studentów nieraz mnie zaskakiwało i zmuszało do przemyślenia własnych pomysłów. Nawet jeśli lubię wychodzić poza schematy, wciąż mam się czego uczyć.\n\nDzięki tym zajęciom zobaczyłem, jak ważna w programowaniu jest komunikacja. Czasem dodatkowe pięć minut tłumaczenia albo spojrzenie z innej strony pozwala zaoszczędzić godziny błądzenia. Uwielbiałem podrzucać grupie zagadki logiczne i słuchać, jak różnie można do nich podejść. Zachęcałem do współpracy, otwartości i własnych projektów. Do dziś jestem dumny, że kilku studentów złapało bakcyla i skończyło w tej branży."
+    },
+    "guard": {
+      "title": "Dyżurny na uczelni (08/2021 – 09/2022)",
+      "content": "Podczas dyżurów w VIA University College pomagałem studentom i gościom uczelni. Nauczyło mnie to cierpliwości i wyczulenia na różnice kulturowe. Spotykając ludzi z różnych środowisk, przekonałem się, że te same różnice zdań mogą prowadzić do konfliktu albo do odkrywczych wniosków. Wiele zależy od tego, jak do nich podejdziemy. Szukanie wspólnego języka i docenianie różnic pomogło mi lepiej się komunikować i współpracować z innymi."
+    },
+    "cernOverview": {
+      "title": "Moja rola i najważniejsze projekty",
+      "content": "W zespole DevOps odpowiadałem za projektowanie, utrzymanie i wsparcie kilku systemów. Dwa z nich, CBNG i Controls Artifact Service, stały się codziennymi narzędziami całego departamentu wiązek w CERN."
+    },
+    "cbng": {
+      "title": "CBNGv4 (CommonBuild Next Generation)",
+      "content": "CBNG to dystrybucja Gradle z narzędziami dla programistów w CERN. Konfiguruje projekty zgodnie z konwencjami CERN i automatyzuje wdrożenia na wewnętrzne serwery za pomocą zadań Gradle. Dzięki wtyczkom programiści wybierają tylko to, czego potrzebują, więc projekty są lżejsze i łatwiejsze w utrzymaniu. W mojej wersji, opartej na Gradle 7, usprawniłem podział na moduły, wersjonowanie i pracę z dokumentacją. Dodałem też obsługę JFrog Artifactory i wewnętrznych systemów CERN.",
+      "bullets": [
+        "Java",
+        "Kotlin",
+        "Groovy",
+        "Własna dystrybucja Gradle i wtyczki",
+        "Odczyt specyfikacji XML zgodnych z Mavenem",
+        "Integracja z Jenkinsem i JFrog"
+      ]
+    },
+    "controlsArtifactService": {
+      "title": "Controls Artifact Service",
+      "content": "CAS to narzędzie do wersjonowania w CERN. Zamiast podawać konkretną wersję zależności, można użyć aliasu takiego jak PRO, który wskazuje najstabilniejsze wydanie. CAS ustala właściwą wersję podczas budowania projektu w Gradle lub Mavenie, co ułatwia aktualizacje i ogranicza przestoje. Przy tysiącach zależności na aplikację liczyły się niezawodność i szybkość, więc do optymalizacji zapytań użyliśmy JPA Entity Graph. Przygotowaliśmy też w Angularze panel do zarządzania aliasami na żywo.",
+      "bullets": [
+        "Java",
+        "Usługa REST w Springu",
+        "Uwierzytelnianie dwuskładnikowe z JWT",
+        "Optymalizacja zapytań z JPA Entity Graph",
+        "Angular"
+      ]
+    },
+    "holmeOverview": {
+      "title": "Moja rola",
+      "content": "Jak wielu programistów zaczynałem od stron internetowych. Pracowałem z najróżniejszymi systemami i CMS-ami. Chyba w żadnej innej pracy nie musiałem być aż tak wszechstronny."
+    },
+    "platforms": {
+      "title": "Technologie i platformy",
+      "bullets": [
+        "PHP",
+        "JavaScript & jQuery",
+        "TypeScript",
+        "HTML, SCSS, CSS",
+        "Python, Java, .NET",
+        "Wtyczki do WordPressa, OpenCart i PrestaShop"
+      ]
+    },
+    "highlights": {
+      "title": "Najważniejsze doświadczenia",
+      "content": "Holme Gruppen zajmuje się wszystkim, od sklepów internetowych po serwisy pośrednictwa finansowego i porównywarki produktów. Czasem miałem kilka godzin na nauczenie się nowego frameworka albo języka, żeby rozwiązać pilny problem.\n\nKażda z tych stron na siebie zarabiała. Każda przerwa w działaniu oznaczała straty. Pod taką presją nauczyłem się zachowywać zimną krew i rozwiązywać problemy krok po kroku."
+    }
+  },
+  "currentPeriod": "08/2022 – obecnie"
+}

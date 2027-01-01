@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useReducer, useRef } from "react";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa";
 import kluska from "../../../assets/my_pictures/new/kluska.webp";
@@ -6,35 +7,30 @@ import beer from "../../../assets/my_pictures/new/beer.webp";
 import iceland from "../../../assets/my_pictures/new/iceland.webp";
 import cave from "../../../assets/my_pictures/new/cave.webp";
 import "../styles/about-gallery.scss";
+import KluskaHunt from "./KluskaHunt";
 
 const photos = [
   {
     src: kluska,
-    alt: "Krystian relaxing with an orange cat",
-    caption: "My favorite Project Manager",
+    id: "kluska",
   },
   {
     src: sea,
-    alt: "Krystian with arms outstretched above a sunlit bay",
-    caption: "One day after the release",
+    id: "sea",
   },
   {
     src: beer,
-    alt: "Krystian standing beside a giant wooden barrel",
-    caption: "One hour after the release",
+    id: "beer",
   },
   {
     src: iceland,
-    alt: "Krystian leaning sideways on the coast of Iceland",
-    caption:
-      "When your junior accidently commits to production on Friday at 5 PM",
+    id: "iceland",
   },
   {
     src: cave,
-    alt: "Krystian giving two thumbs up in a cave",
-    caption: "Which backend developer doesn't love his cave?",
+    id: "cave",
   },
-];
+] as const;
 
 const count = photos.length;
 const wrap = (index: number) => (index + count) % count;
@@ -67,6 +63,7 @@ function updateGallery(state: Gallery, { index, type }: Action): Gallery {
 }
 
 export default function AboutGallery() {
+  const { t } = useTranslation("about");
   const track = useRef<HTMLDivElement>(null);
   const [{ active, status }, dispatch] = useReducer(updateGallery, {
     active: 0,
@@ -86,8 +83,8 @@ export default function AboutGallery() {
   return (
     <section
       className="about-gallery"
-      aria-label="Personal photos"
-      aria-roledescription="carousel"
+      aria-label={t("gallery.name")}
+      aria-roledescription={t("gallery.carousel")}
       onKeyDown={(event) => {
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -95,6 +92,7 @@ export default function AboutGallery() {
         goTo(active + (event.key === "ArrowRight" ? 1 : -1));
       }}
     >
+      <KluskaHunt enabled={active === 0 && status[0] === "ready"} />
       <div
         className="gallery-track"
         ref={track}
@@ -106,21 +104,23 @@ export default function AboutGallery() {
             dispatch({ type: "select", index });
         }}
       >
-        {photos.map(({ src, alt }, index) => (
+        {photos.map(({ src, id }, index) => (
           <div
             className="gallery-slide"
             key={src}
             aria-hidden={index !== active}
           >
             {status[index] === "failed" ? (
-              <span>Photo unavailable</span>
+              <span>{t("gallery.failed")}</span>
             ) : (
               <>
-                {status[index] !== "ready" && <span>Loading photo…</span>}
+                {status[index] !== "ready" && (
+                  <span>{t("gallery.loading")}</span>
+                )}
                 {status[index] && (
                   <img
                     src={src}
-                    alt={alt}
+                    alt={t(`gallery.${id}.alt`)}
                     fetchPriority={
                       index === 0 || index === active ? "high" : "low"
                     }
@@ -142,18 +142,18 @@ export default function AboutGallery() {
       </div>
       <p className="gallery-caption" aria-live="polite" aria-atomic="true">
         <span className="visually-hidden">
-          Photo {active + 1} of {count}.{" "}
+          {t("gallery.position", { number: active + 1, total: count })}.{" "}
         </span>
-        {photos.map(({ caption }, i) => (
-          <span key={caption} aria-hidden={i !== active}>
-            {caption}
+        {photos.map(({ id }, i) => (
+          <span key={id} aria-hidden={i !== active}>
+            {t(`gallery.${id}.caption`)}
           </span>
         ))}
       </p>
       <button
         type="button"
         className="gallery-prev"
-        aria-label="Previous picture"
+        aria-label={t("gallery.previous")}
         onClick={() => goTo(active - 1)}
       >
         <FaAngleLeft />
@@ -163,7 +163,7 @@ export default function AboutGallery() {
           <button
             key={src}
             type="button"
-            aria-label={`Show photo ${i + 1}`}
+            aria-label={t("gallery.show", { number: i + 1 })}
             aria-current={active === i ? "true" : undefined}
             onClick={() => goTo(i)}
           />
@@ -172,7 +172,7 @@ export default function AboutGallery() {
       <button
         type="button"
         className="gallery-next"
-        aria-label="Next picture"
+        aria-label={t("gallery.next")}
         onClick={() => goTo(active + 1)}
       >
         <FaAngleRight />

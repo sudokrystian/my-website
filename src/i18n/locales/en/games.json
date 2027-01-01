@@ -1,0 +1,53 @@
+{
+  "title": "Games",
+  "description": "Play Thrust Away!, Tetris and Froggers — browser games built with React and Unity.",
+  "featured": "Featured game",
+  "keyboard": "Keyboard required",
+  "thrustAway": {
+    "title": "$t(periapsis:title)",
+    "summary": "Escape the Solar System. Avoid the space chickens attacking Earth!"
+  },
+  "tetris": {
+    "title": "Tetris",
+    "summary": "Good, old Tetris! Stack the blocks so they don't block your way to victory!",
+    "actions": {
+      "left": "Move left",
+      "down": "Move down",
+      "right": "Move right",
+      "rotate": "Rotate",
+      "drop": "Hard drop"
+    },
+    "description": "Clear the lines before the blocks reach the top!",
+    "stats": "Game stats",
+    "score": "Score",
+    "lines": "Lines",
+    "level": "Level",
+    "next": "Next",
+    "paused": "Paused",
+    "resume": "Resume",
+    "over": "Game over",
+    "restart": "Restart",
+    "controls": "Game controls",
+    "pause": "Pause",
+    "pauseShortcut": "{{action}} (P)",
+    "nextPiece": "Next piece: {{piece}}",
+    "space": "Space"
+  },
+  "froggers": {
+    "title": "Froggers",
+    "summary": "Leap through the forest and fight your way back to the pond.",
+    "description": "Leap through the forest and fight your way back to the pond in this 2D platformer built with Unity.",
+    "fullscreen": "Fullscreen",
+    "project": "View project",
+    "loading": "Loading Froggers",
+    "progress": "Game loading progress",
+    "notice": "Desktop only. Open this game on a computer with a keyboard and a wider window."
+  },
+  "playNow": "Play now",
+  "play": "Play",
+  "desktopOnly": "Desktop only",
+  "desktopMobile": "Desktop & mobile",
+  "replay": "Games – play Chicken Arcade",
+  "chickenArcade": "Chicken Arcade",
+  "back": "Back to Games"
+}

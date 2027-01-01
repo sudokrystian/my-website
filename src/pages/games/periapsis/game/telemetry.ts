@@ -1,30 +1,32 @@
+import type { resources } from "../../../../i18n";
 import { radius, warningRadius } from "./physics";
 import { formatTime } from "./scores";
 
+export type FlightCopy = typeof resources.en.periapsis.flight;
+
 export function flightWarning(
-  predicted: "planet" | "belt" | "chicken" | undefined,
+  warnings: FlightCopy["warnings"],
+  predicted: "planet" | "belt" | "chicken" | "spit" | undefined,
   nearBelt: boolean,
   mobile: boolean,
   inAtmosphere = false,
 ) {
-  if (predicted === "belt")
-    return mobile
-      ? "⚠ Asteroid belt ahead · Brake!"
-      : "⚠ Asteroid belt ahead · Press S to brake!";
-  if (predicted === "chicken") return "⚠ Chicken on your path!";
-  if (predicted === "planet") return "⚠ Impact ahead!";
-  if (inAtmosphere) return "⚠ Atmospheric drag";
-  return nearBelt ? "⚠ Near asteroid belt" : "";
+  if (predicted === "belt") return mobile ? warnings.touchBelt : warnings.belt;
+  if (predicted === "chicken") return warnings.chicken;
+  if (predicted === "spit") return warnings.spit;
+  if (predicted === "planet") return warnings.planet;
+  if (inAtmosphere) return warnings.drag;
+  return nearBelt ? warnings.near : "";
 }
 
 // Boundaries are measured from the planet's centre, independent of the forecast.
 export const zones = [
-  { label: "Too low", from: 0, risk: "danger" },
-  { label: "Low orbit", from: radius + 40, risk: "caution" },
-  { label: "Safe zone", from: radius + 85, risk: "safe" },
-  { label: "Outer orbit", from: radius + 200, risk: "caution" },
-  { label: "Near belt", from: warningRadius, risk: "danger" },
-];
+  { label: "low", from: 0, risk: "danger" },
+  { label: "inner", from: radius + 40, risk: "caution" },
+  { label: "safe", from: radius + 85, risk: "safe" },
+  { label: "outer", from: radius + 200, risk: "caution" },
+  { label: "belt", from: warningRadius, risk: "danger" },
+] as const;
 
 export function flightZone(distance: number) {
   for (let i = zones.length - 1; i > 0; i--) {
@@ -33,7 +35,7 @@ export function flightZone(distance: number) {
   return zones[0];
 }
 
-export function bindTelemetry(hud: HTMLElement) {
+export function bindTelemetry(hud: HTMLElement, labels: FlightCopy["zones"]) {
   const timer = hud.querySelector(".level-time")!;
   const panel = hud.querySelector<HTMLElement>(".flight-zone")!;
   const label = panel.querySelector("output")!;
@@ -49,7 +51,7 @@ export function bindTelemetry(hud: HTMLElement) {
     const zone = flightZone(distance);
     if (zone === previousZone) return;
     previousZone = zone;
-    label.textContent = zone.label;
+    label.textContent = labels[zone.label];
     panel.dataset.risk = zone.risk;
     segments.forEach((segment, i) =>
       segment.classList.toggle("active", zones[i] === zone),

@@ -2,7 +2,7 @@ import {
   advance,
   collide,
   resolveCollisions,
-  hitsVoyager,
+  overlaps,
   swipe,
   visibility,
   type Body,
@@ -15,9 +15,9 @@ function rock(props: Partial<Body> = {}): Body {
 
 it("detects repeated contacts without deflecting Voyager or reversing the rocks", () => {
   const probe = Object.freeze(rock({ vx: -12, radius: 20 }));
-  expect(hitsVoyager(rock({ x: 36 }), probe)).toBe(false);
+  expect(overlaps(rock({ x: 36 }), probe)).toBe(false);
   for (const x of [-35, 0, 35]) {
-    expect(hitsVoyager(Object.freeze(rock({ x })), probe)).toBe(true);
+    expect(overlaps(Object.freeze(rock({ x })), probe)).toBe(true);
   }
 });
 

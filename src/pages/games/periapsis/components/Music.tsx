@@ -1,8 +1,11 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import { readSetting, writeSetting } from "../game/storage";
+import type { Course } from "../game/course";
 import { FiVolume2, FiVolumeX } from "react-icons/fi";
 import squawk from "../assets/sounds/squawk.wav";
 import chickenImpact from "../assets/sounds/chicken-impact.wav";
+import spit from "../assets/sounds/ptooey.wav";
 import explosion from "../assets/sounds/explosion.wav";
 import nebulite from "../../../../assets/music/Nebulite - Back To Synthwave.mp3";
 import cassiopeia from "../../../../assets/music/Zambolino - Cassiopeia.mp3";
@@ -19,8 +22,9 @@ export function Music({
   chicken,
 }: {
   started: boolean;
-  chicken: boolean;
+  chicken: Course["chickens"];
 }) {
+  const { t } = useTranslation("periapsis");
   const player = useRef<HTMLAudioElement>(null);
   const [track, setTrack] = useState(0);
   const [muted, setMuted] = useState(
@@ -28,7 +32,7 @@ export function Music({
   );
   useEffect(() => {
     const audio = player.current!;
-    audio.volume = 0.55;
+    audio.volume = 0.25;
     function sync() {
       if (!started || muted || document.hidden) {
         audio.pause();
@@ -45,7 +49,7 @@ export function Music({
       audio.pause();
     };
   }, [started, muted, track]);
-  const label = muted ? "Unmute" : "Mute";
+  const label = t(muted ? "menu.unmute" : "menu.mute");
   return (
     <>
       <audio
@@ -59,6 +63,9 @@ export function Music({
         <>
           <audio data-squawk src={squawk} muted={muted} preload="auto" />
           <audio data-impact src={chickenImpact} muted={muted} preload="auto" />
+          {chicken === "spitfire" && (
+            <audio data-spit src={spit} muted={muted} preload="auto" />
+          )}
         </>
       )}
       <button

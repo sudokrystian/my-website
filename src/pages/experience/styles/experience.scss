@@ -113,7 +113,7 @@
     }
   }
 
-  .orbit-title {
+  .experience-sky {
     position: relative;
 
     &::before {
@@ -135,6 +135,13 @@
       &::before {
         top: 24%;
         width: 58%;
+      }
+    }
+
+    @media (max-width: 620px) {
+      &::before {
+        top: calc(100% - 78px);
+        width: 100%;
       }
     }
   }

@@ -1,0 +1,20 @@
+{
+  "metaTitle": "Contact",
+  "description": "Get in touch with Krystian via LinkedIn, WhatsApp, or Messenger.",
+  "heading": "Contact me",
+  "intro": "Have a question, an interesting project or just want to say hi?",
+  "reply": "I’ll get back to you as soon as I can.",
+  "phone": {
+    "status": "Signal established",
+    "alt": "Krystian smiling with a public telephone receiver in his hand",
+    "heading": "Advanced communication technology",
+    "caption": "Still works when the satellites are down.",
+    "location": "Krystian · Earth"
+  },
+  "transmission": {
+    "incoming": "Incoming transmission",
+    "decoding": "Decoding…",
+    "lost": "Signal lost",
+    "origin": "Origin unknown"
+  }
+}

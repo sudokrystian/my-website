@@ -25,19 +25,32 @@ html:has(.project-page) {
     width: min(88%, 1260px);
     margin-inline: auto;
     padding-top: clamp(24px, 2.5vw, 36px);
+  }
+
+  .black-hole {
+    position: absolute;
+    top: 0;
+    right: -3%;
+    width: 40%;
+    aspect-ratio: 2;
+    pointer-events: none;
 
     &::before {
       content: "";
       position: absolute;
       z-index: -1;
-      top: 0;
-      right: -3%;
-      width: 40%;
-      aspect-ratio: 2;
+      inset: 0;
       background: url("../assets/black-hole.webp") center / contain no-repeat;
       mix-blend-mode: screen;
       mask-image: radial-gradient(ellipse closest-side, black 64%, transparent);
-      pointer-events: none;
+    }
+
+    canvas {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
     }
   }
 
@@ -180,7 +193,7 @@ html:has(.project-page) {
   }
 
   @media (max-width: 900px) {
-    .project-content::before {
+    .black-hole {
       top: 24px;
     }
 
@@ -216,7 +229,7 @@ html:has(.project-page) {
     }
 
     // Let longer titles use the full line once they clear the artwork.
-    .project-content::before {
+    .black-hole {
       position: relative;
       inset: auto;
       float: right;

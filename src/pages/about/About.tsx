@@ -1,21 +1,54 @@
+import { useLayoutEffect } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import AboutMeBox from "./components/AboutMeBox";
 import AboutGallery from "./components/AboutGallery";
+import EarthOrbit from "./components/EarthOrbit";
 import AboutSkills from "./components/AboutSkills";
 import PageMeta from "../../components/page-meta/PageMeta";
 import "./styles/about.scss";
 import HobbiesSection from "./components/HobbiesSection";
-import {
-  type SummaryGroup,
-  experienceSummaries,
-  educationData,
-} from "../../shared/data/experienceData";
+import stibo from "../../assets/about/stibo.png";
+import via from "../../assets/experience/via.png";
+import cern from "../../assets/experience/cern.png";
+import holme from "../../assets/experience/holmegroup.png";
+import aarhus from "../../assets/about/maskinmesterskole.png";
+
+function Copy({ text }: { text: string }) {
+  return (
+    <Trans
+      ns="about"
+      defaults={text}
+      components={{
+        accent: <span className="about-highlight" />,
+        emoji: <span aria-hidden="true" />,
+        i: <i />,
+        b: <b />,
+      }}
+    />
+  );
+}
+
+function IntroList({ heading, items }: { heading: string; items: string[] }) {
+  return (
+    <div className="about-me-block">
+      <h2>{heading}</h2>
+      <ul className="about-list">
+        {items.map((item) => (
+          <li key={item}>
+            <Copy text={item} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 type EntryProps = {
   logo: string;
   title: string;
   subtitle: string;
   date: string;
-  groups: SummaryGroup[];
+  groups: { heading?: string; bullets: string[] }[];
 };
 
 function Entry({ logo, title, subtitle, date, groups }: EntryProps) {
@@ -32,7 +65,9 @@ function Entry({ logo, title, subtitle, date, groups }: EntryProps) {
           {heading && <h4>{heading}</h4>}
           <ul className="about-list">
             {bullets.map((bullet) => (
-              <li key={bullet}>{bullet}</li>
+              <li key={bullet}>
+                <Copy text={bullet} />
+              </li>
             ))}
           </ul>
         </div>
@@ -42,106 +77,71 @@ function Entry({ logo, title, subtitle, date, groups }: EntryProps) {
 }
 
 const About = () => {
+  const { t, i18n } = useTranslation("about");
+  useLayoutEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id)
+      document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+  }, [i18n.language]);
+  const experienceSummaries = [
+    {
+      company: "Stibo Systems",
+      logo: stibo,
+      ...t("stibo", { returnObjects: true }),
+    },
+    {
+      company: "CERN",
+      logo: cern,
+      date: "08/2020 – 09/2021",
+      ...t("cern", { returnObjects: true }),
+    },
+    {
+      company: "Holme Gruppen ASP",
+      logo: holme,
+      date: "04/2019 – 08/2020",
+      ...t("holme", { returnObjects: true }),
+    },
+  ];
+  const educationData = [
+    {
+      school: "VIA Horsens",
+      logo: via,
+      date: "2018 – 2022",
+      ...t("via", { returnObjects: true }),
+    },
+    {
+      school: "Erhvervsakademi Aarhus",
+      logo: aarhus,
+      date: "2016 – 2018",
+      ...t("aarhus", { returnObjects: true }),
+    },
+  ];
   return (
     <main className="about-div orbit-page">
-      <PageMeta
-        title="About"
-        description="Senior software engineer at Stibo Systems and former CERN developer. I work on search performance, cybersecurity, and AI-assisted engineering."
-      />
+      <PageMeta title={t("metaTitle")} description={t("description")} />
       <div className="about-intro about-orbit">
-        <h1 className="orbit-title">About me</h1>
+        <EarthOrbit />
+        <h1 className="orbit-title">{t("title")}</h1>
         <div className="about-me-block">
-          <h2>Who I am</h2>
-          <p>
-            Hi, I'm <span className="about-highlight">Krystian</span> — a senior
-            software engineer who loves making things <b>fast</b>,{" "}
-            <b>reliable</b>, and <b>easy to use</b>.{" "}
-            <span className="about-highlight">Java</span>,{" "}
-            <span className="about-highlight">Elasticsearch</span>,{" "}
-            <span className="about-highlight">Gradle</span>, and{" "}
-            <span className="about-highlight">React</span> are my bread and
-            butter. Since <span className="about-highlight">AI</span> came
-            along, I've lost count of how many tools are in my stack.
-          </p>
-          <p>
-            Tell me what you need and I'll be back tomorrow with a proof of
-            concept. Right after spending most of the day figuring out how to
-            make the algorithm scale from a thousand records to a million...{" "}
-            <span aria-hidden="true">🤖</span>
-          </p>
-        </div>
-
-        <div className="about-me-block">
-          <h2>What I do</h2>
-          <ul className="about-list">
-            <li>
-              <span className="about-highlight">Cybersecurity</span> — in the
-              age of AI, we've got more holes to patch than ever. To figure out
-              where they are, I put on my white hat and fire up{" "}
-              <span className="about-highlight">ARTEX</span>…
-            </li>
-            <li>
-              <span className="about-highlight">Search performance</span>{" "}
-              specialist — data structures,{" "}
-              <span className="about-highlight">Big O notation</span>, and
-              squeezing every last bit of performance out of massive
-              multi-tenant databases
-            </li>
-            <li>
-              <span className="about-highlight">Mentor</span> — I love helping
-              junior devs and sharing my passion for tech
-            </li>
-            <li>
-              <span className="about-highlight">
-                Bridge between backend, frontend, DevOps, and deployment teams
-              </span>{" "}
-              — I keep everyone on the same page and smooth out the rough edges
-            </li>
-            <li>
-              Hands-on with <span className="about-highlight">Linux</span> 🐧,
-              but happy to work with whatever platform and tools get the job
-              done
-            </li>
-          </ul>
+          {t("intro")
+            .split("\n\n")
+            .map((p) => (
+              <p key={p}>
+                <Copy text={p} />
+              </p>
+            ))}
         </div>
       </div>
       <AboutGallery />
       <div className="about-intro about-section-gap">
-        <div className="about-me-block">
-          <h2>What makes me different</h2>
-          <ul className="about-list">
-            <li>
-              I worked at <span className="about-highlight">CERN</span> 🧑‍🔬 on
-              custom Gradle tooling and Spring REST services
-            </li>
-            <li>
-              I've worked in scrappy startups and on large-scale enterprise
-              master data management (MDM) systems
-            </li>
-            <li>
-              I get as much of a kick out of speeding up a team's workflow as I
-              do out of speeding up a query
-            </li>
-          </ul>
-        </div>
-
-        <div className="about-me-block">
-          <h2>Beyond code</h2>
-          <ul className="about-list">
-            <li>Beer and whiskey tasting with colleagues 🍻🥃</li>
-            <li>Geeking out about AI, quantum computing, and new tech 🤖⚛️</li>
-            <li>
-              Always up for a debate on LLMs, performance, data, whiskey, and
-              beer! 😎
-            </li>
-          </ul>
-        </div>
+        <IntroList {...t("work", { returnObjects: true })} />
+        <IntroList {...t("different", { returnObjects: true })} />
+        <IntroList {...t("beyond", { returnObjects: true })} />
       </div>
-
       <AboutMeBox />
 
       <section id="experience-div" className="about-section">
-        <h2>Experience</h2>
+        <h2>{t("sections.experience")}</h2>
         {experienceSummaries.map(({ company, role, logo, date, groups }) => (
           <Entry
             key={company}
@@ -155,12 +155,12 @@ const About = () => {
       </section>
 
       <section id="skills-div" className="about-section">
-        <h2>Skills</h2>
+        <h2>{t("sections.skills")}</h2>
         <AboutSkills />
       </section>
 
       <section id="education-div" className="about-section">
-        <h2>Education</h2>
+        <h2>{t("sections.education")}</h2>
         <div className="education-grid">
           {educationData.map(({ school, title, logo, date, bullets }) => (
             <Entry
@@ -176,7 +176,7 @@ const About = () => {
       </section>
 
       <section id="hobbies-div" className="about-section">
-        <h2>Hobbies</h2>
+        <h2>{t("sections.hobbies")}</h2>
         <HobbiesSection />
       </section>
     </main>

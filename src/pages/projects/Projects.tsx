@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import { useLanguage } from "../../shared/language/language";
 import { useLayoutEffect, useRef } from "react";
 import { FaArrowRight } from "react-icons/fa";
 import { Link, useLocation } from "react-router-dom";
@@ -14,31 +16,33 @@ import belt5120 from "./assets/asteroid-belt-5120.webp";
 import ProjectAsteroids from "./components/ProjectAsteroids";
 import "./styles/projects.scss";
 
-const BooksBanner = () => (
-  <Link
-    id="books"
-    className="books-banner"
-    to="/books"
-    aria-labelledby="book-label books-title"
-  >
-    <div className="books-art">
-      <img src={cover} alt="Island of Peace book cover" />
-    </div>
-    <div className="books-preview">
-      <span id="book-label">My book</span>
-      <h2 id="books-title">Island of Peace</h2>
-      <p>
-        A noble girl and her servant uncover the secrets of a world divided by
-        magic.
-      </p>
-      <span className="book-action">
-        Discover the book <FaArrowRight aria-hidden="true" />
-      </span>
-    </div>
-  </Link>
-);
+const BooksBanner = () => {
+  const { url } = useLanguage();
+  const { t } = useTranslation("projects");
+  return (
+    <Link
+      id="books"
+      className="books-banner"
+      to={url("/books")}
+      aria-labelledby="book-label books-title"
+    >
+      <div className="books-art">
+        <img src={cover} alt={t("bookCover")} />
+      </div>
+      <div className="books-preview">
+        <span id="book-label">{t("bookLabel")}</span>
+        <h2 id="books-title">{t("bookTitle")}</h2>
+        <p>{t("bookSummary")}</p>
+        <span className="book-action">
+          {t("bookAction")} <FaArrowRight aria-hidden="true" />
+        </span>
+      </div>
+    </Link>
+  );
+};
 
 export default function Projects() {
+  const { t, i18n } = useTranslation("projects");
   const gallery = useRef<HTMLDivElement>(null);
   const { hash } = useLocation();
 
@@ -54,7 +58,7 @@ export default function Projects() {
       block: fits ? "center" : "start",
       behavior: "instant",
     });
-  }, [hash]);
+  }, [hash, i18n.language]);
 
   const cards = projects.map((project) => (
     <ProjectCard key={project.id} project={project} />
@@ -62,10 +66,7 @@ export default function Projects() {
 
   return (
     <main className="projects orbit-page">
-      <PageMeta
-        title="Projects"
-        description="Explore Krystian’s software projects, from games and web apps to REST APIs and embedded systems, and his fantasy novel Island of Peace."
-      />
+      <PageMeta title={t("title")} description={t("description")} />
       <ResponsiveBackground
         className="asteroid-belt"
         src={belt1920}
@@ -80,7 +81,7 @@ export default function Projects() {
       />
       <div className="projects-heading">
         <h1 className="orbit-title">
-          <span>Projects</span>
+          <span>{t("title")}</span>
         </h1>
         <ProjectAsteroids gallery={gallery} />
       </div>

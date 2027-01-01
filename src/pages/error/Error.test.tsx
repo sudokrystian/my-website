@@ -1,17 +1,18 @@
 import { render, screen } from "@testing-library/react";
+import { I18nextProvider } from "react-i18next";
+import { createI18n } from "../../i18n";
 import Error from "./Error";
 
-describe("Error", () => {
-  it("renders the error message", () => {
-    render(<Error />);
-    expect(
-      screen.getByText("Error, website doesn't exist"),
-    ).toBeInTheDocument();
-  });
-
-  it("renders as an h1 element", () => {
-    render(<Error />);
-    const heading = screen.getByRole("heading", { level: 1 });
-    expect(heading).toHaveTextContent("Error, website doesn't exist");
-  });
+it.each([
+  ["en", "Error, website doesn't exist"],
+  ["pl", "Nie znaleziono strony."],
+] as const)("renders the %s not-found heading", (language, message) => {
+  render(
+    <I18nextProvider i18n={createI18n(language)}>
+      <Error />
+    </I18nextProvider>,
+  );
+  expect(
+    screen.getByRole("heading", { level: 1, name: message }),
+  ).toBeVisible();
 });

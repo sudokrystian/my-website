@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { FaFacebookMessenger, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { FiArrowUpRight } from "react-icons/fi";
@@ -15,18 +16,16 @@ const channels = [
 
 type Channel = (typeof channels)[number]["name"];
 export default function Contact() {
+  const { t } = useTranslation("contact");
   const [hover, setHover] = useState<Channel>();
   const [focus, setFocus] = useState<Channel>();
   return (
     <main className="contact-page orbit-page">
-      <PageMeta
-        title="Contact"
-        description="Get in touch with Krystian via LinkedIn, WhatsApp, or Messenger."
-      />
+      <PageMeta title={t("metaTitle")} description={t("description")} />
       <Antenna channel={hover ?? focus} />
       <div className="contact-content">
-        <h1 className="orbit-title">Contact me</h1>
-        <p>Have a question, an interesting project or just want to say hi?</p>
+        <h1 className="orbit-title">{t("heading")}</h1>
+        <p>{t("intro")}</p>
         <ul className="contact-channels">
           {channels.map(({ name, icon: Icon }) => (
             <li key={name}>
@@ -51,7 +50,7 @@ export default function Contact() {
             </li>
           ))}
         </ul>
-        <p>I’ll get back to you as soon as I can.</p>
+        <p>{t("reply")}</p>
         <PhoneTerminal />
       </div>
     </main>

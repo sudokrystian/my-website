@@ -8,13 +8,14 @@ import {
   warningRadius,
   beltRadius,
 } from "./physics";
-import { bindTelemetry, flightWarning } from "./telemetry";
+import { bindTelemetry, flightWarning, type FlightCopy } from "./telemetry";
 import { drawBelt, drawStrike } from "../rendering/belt";
 import { drawExplosion, blastDuration } from "../rendering/explosion";
 import { advance, drawGate, type Course } from "./course";
 import { moon } from "../rendering/lunar";
 import { drawPlasma, fighter } from "../rendering/fighter";
 import { bindTouchControls } from "./touchControls";
+import type { bindFlightAudio } from "./flightAudio";
 import { jupiter } from "../rendering/jupiter";
 import { drawJuno } from "../rendering/juno";
 import { mars } from "../rendering/mars";
@@ -23,12 +24,13 @@ import { drawSaturnForeground, saturn } from "../rendering/saturn";
 import { uranus } from "../rendering/uranus";
 import { createChicken, jupiterDives } from "./chicken";
 
-export type FlightResult = "victory" | "chicken" | "planet" | "belt" | null;
+export type FlightResult =
+  "victory" | "chicken" | "spit" | "planet" | "belt" | null;
 export type FlightOutcome =
   [Exclude<FlightResult, "victory">] | ["victory", centiseconds: number];
 
 function renderPlanet(body: Course["body"]) {
-  if (import.meta.env.DEV && body === "Uranus") return uranus();
+  if (body === "Uranus") return uranus();
   if (body === "Saturn") return saturn();
   if (body === "Jupiter") return jupiter();
   if (body === "Mars") return mars();
@@ -40,7 +42,9 @@ export function fly(
   hud: HTMLElement,
   started: boolean,
   course: Course,
+  copy: FlightCopy,
   onResult: (...args: FlightOutcome) => void,
+  audio: ReturnType<typeof bindFlightAudio>,
 ) {
   const c = canvas.getContext("2d")!;
   const explosion = hud.querySelector<HTMLAudioElement>("[data-explosion]")!;
@@ -54,6 +58,7 @@ export function fly(
           impact,
           course.chickens,
           course.body === "Jupiter" ? jupiterDives(course) : undefined,
+          hud.querySelector<HTMLAudioElement>("[data-spit]"),
         )
       : null;
   const globe = renderPlanet(course.body);
@@ -113,6 +118,7 @@ export function fly(
     );
   }
   function clear() {
+    audio.jets(false);
     keys.clear();
     touch.clear();
     canvasPointer = null;
@@ -209,13 +215,14 @@ export function fly(
   hud.querySelector("[data-reset]")!.addEventListener("click", reset, opts);
   const toggle = hud.querySelector<HTMLButtonElement>("[data-pause]")!;
   toggle.addEventListener("click", pause, opts);
-  const updateTelemetry = bindTelemetry(hud);
+  const updateTelemetry = bindTelemetry(hud, copy.zones);
   const status = hud.querySelector("aside output")!;
   function draw(now: number) {
     const running = started && !paused && !ship.crashed && index < gates.length;
     const brake = pressed("KeyS");
     const burning =
       running && (canvasPointer !== null || pressed("KeyW") || brake);
+    audio.jets(!explosion.muted && (burning || (running && pendingTap)));
     const left = pressed("KeyA");
     const right = pressed("KeyD");
     if (running) elapsed += Math.min(0.1, (now - previous) / 1000);
@@ -257,14 +264,18 @@ export function fly(
         else onResult(impact);
       }
       if (chicken && !ship.crashed) {
-        if (chicken.hits(before, ship, halfWidth)) {
+        const spit = chicken.spitHits(before, ship);
+        if (spit || chicken.hits(before, ship, halfWidth)) {
           chicken.impact();
-          onResult("chicken");
+          onResult(spit ? "spit" : "chicken");
           ship.crashed = true;
-        } else chicken.tick();
+        } else chicken.tick(ship);
       }
       if (!ship.crashed) {
-        index = advance(course, index, before, ship);
+        const next = advance(course, index, before, ship);
+        if (next !== index && !explosion.muted)
+          audio.gate(next, next === gates.length);
+        index = next;
         if (index === gates.length) {
           chicken?.silence();
           onResult("victory", levelTime());
@@ -300,8 +311,7 @@ export function fly(
     c.translate(offsetX, offsetY);
     c.scale(scale, scale);
     // Keep Uranus's thin ringlets continuous at small display sizes.
-    if (import.meta.env.DEV && course.body === "Uranus")
-      c.imageSmoothingQuality = "medium";
+    if (course.body === "Uranus") c.imageSmoothingQuality = "medium";
     c.drawImage(globe, -2 * radius, -2 * radius, 4 * radius, 4 * radius);
     if (course.body === "Mars")
       drawCuriosity(c, radius, ticks * dt, reducedMotion.matches);
@@ -313,12 +323,18 @@ export function fly(
     c.beginPath();
     c.moveTo(ship.x, ship.y);
     const previousPosition = { x: 0, y: 0 };
-    let predicted: "planet" | "belt" | "chicken" | undefined;
+    let predicted: "planet" | "belt" | "chicken" | "spit" | undefined;
     for (let i = 0; i < 720 && !future.crashed; i++) {
       previousPosition.x = future.x;
       previousPosition.y = future.y;
       predicted = step(future);
-      if (!predicted && chicken?.hits(previousPosition, future, halfWidth, i)) {
+      if (!predicted && chicken?.spitHits(previousPosition, future, i)) {
+        predicted = "spit";
+        future.crashed = true;
+      } else if (
+        !predicted &&
+        chicken?.hits(previousPosition, future, halfWidth, i)
+      ) {
         predicted = "chicken";
         future.crashed = true;
       }
@@ -367,7 +383,13 @@ export function fly(
     if (mission.textContent !== progress) mission.textContent = progress;
     const alert =
       running && !ship.crashed && !won
-        ? flightWarning(predicted, approaching, mobile, depth > 0)
+        ? flightWarning(
+            copy.warnings,
+            predicted,
+            approaching,
+            mobile,
+            depth > 0,
+          ) || (chicken?.charging ? copy.warnings.charging : "")
         : "";
     warning.hidden = !alert;
     if (alert) {
@@ -376,25 +398,25 @@ export function fly(
       warning.classList.toggle("near-belt", approaching);
     }
     hint.hidden =
-      !course.hint || index !== 1 || ship.crashed || !warning.hidden;
-    if (!hint.hidden && course.hint) {
-      const text = mobile ? (course.touchHint ?? course.hint) : course.hint;
+      course.id !== "moon" || index !== 1 || ship.crashed || !warning.hidden;
+    if (!hint.hidden) {
+      const text = mobile ? copy.touchHint : copy.hint;
       if (hint.textContent !== text) hint.textContent = text;
     }
     const state = !started
-      ? "Ready"
+      ? copy.ready
       : won
-        ? "All gates cleared"
+        ? copy.cleared
         : ship.crashed
           ? mobile
-            ? "Impact"
-            : "Impact · R to retry"
+            ? copy.impact
+            : copy.retry
           : paused
-            ? "Paused"
+            ? copy.paused
             : "";
     if (status.textContent !== state) status.textContent = state;
     toggle.disabled = !started || ship.crashed || won;
-    const label = paused ? "Resume" : "Pause";
+    const label = paused ? copy.resume : copy.pause;
     if (toggle.title !== label) {
       toggle.title = label;
       toggle.setAttribute("aria-label", label);

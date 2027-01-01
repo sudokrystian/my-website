@@ -1,3 +1,5 @@
+import { I18nextProvider } from "react-i18next";
+import { createI18n, type Language } from "../../../i18n";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
@@ -6,13 +8,15 @@ import Project from "../Project";
 beforeEach(() => vi.stubGlobal("scrollTo", vi.fn()));
 afterEach(() => vi.unstubAllGlobals());
 
-function renderProject(id: string) {
+function renderProject(id: string, language: Language = "en") {
   render(
-    <MemoryRouter initialEntries={["/project/" + id]}>
-      <Routes>
-        <Route path="/project/:id" element={<Project />} />
-      </Routes>
-    </MemoryRouter>,
+    <I18nextProvider i18n={createI18n(language)}>
+      <MemoryRouter initialEntries={["/project/" + id]}>
+        <Routes>
+          <Route path="/project/:id" element={<Project />} />
+        </Routes>
+      </MemoryRouter>
+    </I18nextProvider>,
   );
 }
 
@@ -64,4 +68,18 @@ it("handles an unknown project ID", () => {
     screen.getByRole("link", { name: "Back to projects" }),
   ).toHaveAttribute("href", "/projects");
   expect(screen.getByText("Project not found.")).toBeInTheDocument();
+});
+
+it("preserves Polish links and the gallery anchor when browsing projects", () => {
+  renderProject("8", "pl");
+  expect(
+    screen.getByRole("heading", { level: 1, name: "Gra 2D w Unity" }),
+  ).toBeVisible();
+  expect(
+    screen.getByRole("link", { name: "Wróć do projektów" }),
+  ).toHaveAttribute("href", "/projects?lang=pl#project-8");
+  expect(screen.getByRole("link", { name: "Następny" })).toHaveAttribute(
+    "href",
+    "/project/4?lang=pl",
+  );
 });

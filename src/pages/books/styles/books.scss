@@ -8,6 +8,14 @@
   src: url("../assets/cinzel-latin.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: Cinzel;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../assets/cinzel-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+
 .books-page {
   --gold: #ffe1a3;
   --lavender: #d3baff;
@@ -32,8 +40,7 @@
     position: relative;
     min-height: clamp(320px, 32vw, 460px);
 
-    &::before {
-      content: "";
+    .castle-sky {
       position: absolute;
       z-index: -1;
       top: 0;
@@ -211,7 +218,7 @@
     .book-hero {
       min-height: 0;
 
-      &::before {
+      .castle-sky {
         width: min(135%, 610px);
         right: max(-20%, -95px);
         background-image: radial-gradient(ellipse 180px 85px at 30% 10%, #070f21d9, transparent), url("../assets/the-rift.webp");

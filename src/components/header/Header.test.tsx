@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import Header from "./Header";
+import LanguageProvider from "../../shared/language/LanguageProvider";
 
 vi.mock("../../assets/x.svg?react", () => ({
   default: (props: React.SVGProps<SVGSVGElement>) => (
@@ -20,7 +21,9 @@ vi.mock("../../assets/logo/SK_LOGO-02.svg", () => ({
 const renderHeader = (path = "/") =>
   render(
     <MemoryRouter initialEntries={[path]}>
-      <Header />
+      <LanguageProvider>
+        <Header />
+      </LanguageProvider>
     </MemoryRouter>,
   );
 

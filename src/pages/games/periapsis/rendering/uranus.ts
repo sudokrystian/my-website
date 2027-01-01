@@ -1,3 +1,5 @@
+import uranusSurface from "../assets/images/uranus.webp";
+
 let cached: HTMLCanvasElement | undefined;
 
 export function uranus() {
@@ -34,22 +36,11 @@ export function uranus() {
   c.arc(0, 0, radius, 0, 2 * Math.PI);
   c.fill();
 
-  // Keep the preview asset out of production until level 5 joins the campaign.
-  if (import.meta.env.DEV) {
-    void import("../assets/images/uranus.webp").then(({ default: url }) => {
-      const surface = new Image();
-      surface.onload = () => {
-        c.drawImage(
-          surface,
-          -2 * radius,
-          -2 * radius,
-          canvas.width,
-          canvas.height,
-        );
-      };
-      surface.src = url;
-    });
-  }
+  const surface = new Image();
+  surface.onload = () => {
+    c.drawImage(surface, -2 * radius, -2 * radius, canvas.width, canvas.height);
+  };
+  surface.src = uranusSurface;
   cached = canvas;
   return canvas;
 }

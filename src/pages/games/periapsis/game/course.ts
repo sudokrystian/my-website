@@ -2,7 +2,7 @@ import { gravityScale } from "./planetaryGravity";
 import type { Atmosphere } from "./physics";
 
 export const firstFlight = {
-  name: "First Flight",
+  id: "moon" as const,
   body: "the Moon",
   gravityScale: gravityScale.moon,
   insertionSpeed: 1,
@@ -11,11 +11,9 @@ export const firstFlight = {
     { x: 0, y: -245 },
     { x: -187, y: 0 },
   ],
-  hint: "Tap S or briefly thrust toward the moon to bend your path.",
-  touchHint: "Tap Brake to bend your path toward the Moon.",
 };
 export const martianOrbit = {
-  name: "Martian Orbit",
+  id: "mars" as const,
   body: "Mars",
   gravityScale: gravityScale.mars,
   insertionSpeed: 0.97,
@@ -27,7 +25,7 @@ export const martianOrbit = {
   ],
 };
 export const poultryInMotion = {
-  name: "Poultry in Motion",
+  id: "jupiter" as const,
   body: "Jupiter",
   gravityScale: gravityScale.jupiter,
   insertionSpeed: 0.85,
@@ -42,7 +40,7 @@ export const poultryInMotion = {
   ],
 };
 export const lordOfTheWings = {
-  name: "Lord of the Wings",
+  id: "saturn" as const,
   body: "Saturn",
   gravityScale: gravityScale.saturn,
   insertionSpeed: 0.94,
@@ -56,11 +54,28 @@ export const lordOfTheWings = {
     { x: 240, y: -102 }, // Follow the ring axis beyond the right tip.
   ],
 };
-export type Course = typeof martianOrbit & {
+export const theGoldenGoose = {
+  id: "uranus" as const,
+  body: "Uranus",
+  gravityScale: gravityScale.uranus,
+  insertionSpeed: 0.96,
+  chickens: "spitfire" as const,
+  gateRadius: 34,
+  gates: [
+    { x: 196, y: -141 },
+    { x: -141, y: 15 },
+    { x: 26, y: 151 },
+    { x: 65, y: -289 },
+    { x: -209, y: -145 },
+    { x: -160, y: 171 },
+    { x: 145, y: 230 },
+    { x: 279, y: -80 },
+  ],
+};
+export type Course = Omit<typeof martianOrbit, "id"> & {
+  id: "moon" | "mars" | "jupiter" | "saturn" | "uranus";
   atmosphere?: Atmosphere;
-  chickens?: "crossing" | "flock";
-  hint?: string;
-  touchHint?: string;
+  chickens?: "crossing" | "flock" | "spitfire";
 };
 
 export const courses: Course[] = [
@@ -68,18 +83,7 @@ export const courses: Course[] = [
   martianOrbit,
   poultryInMotion,
   lordOfTheWings,
-  // Borrow the Mars layout for the artwork review.
-  ...(import.meta.env.DEV
-    ? [
-        {
-          ...martianOrbit,
-          name: "Uranus",
-          body: "Uranus",
-          gravityScale: gravityScale.uranus,
-          insertionSpeed: 1,
-        },
-      ]
-    : []),
+  theGoldenGoose,
 ];
 
 export function advance(

@@ -1,0 +1,135 @@
+{
+  "title": "Thrust Away!",
+  "description": "Pilot a spacecraft through checkpoints in orbit around the Moon, Mars, Jupiter, Saturn and Uranus.",
+  "orbit": "Spacecraft orbiting {{body}}",
+  "levels": {
+    "moon": {
+      "name": "First Flight",
+      "orbit": "the Moon",
+      "collision": "the Moon",
+      "gravity": "Moon baseline"
+    },
+    "mars": {
+      "name": "Martian Orbit",
+      "orbit": "Mars",
+      "collision": "Mars",
+      "gravity": "Mars vs Moon"
+    },
+    "jupiter": {
+      "name": "First Contact",
+      "orbit": "Jupiter",
+      "collision": "Jupiter",
+      "gravity": "Jupiter vs Moon"
+    },
+    "saturn": {
+      "name": "Lord of the Wings",
+      "orbit": "Saturn",
+      "collision": "Saturn",
+      "gravity": "Saturn vs Moon"
+    },
+    "uranus": {
+      "name": "GMO Chickens",
+      "orbit": "Uranus",
+      "collision": "Uranus",
+      "gravity": "Uranus vs Moon"
+    }
+  },
+  "menu": {
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "restart": "Restart",
+    "exit": "Exit",
+    "select": "Launch a level",
+    "dev": "Dev · Level select"
+  },
+  "briefing": {
+    "alert": "Space chickens are invading!",
+    "goal": "Escape the Solar System!",
+    "gates": "Coast through the first checkpoint, then aim for the second and fire up your thrusters.",
+    "avoid": "Avoid the Moon and asteroids. A red trajectory warns of an imminent collision.",
+    "mouse": "Aim with your mouse.\nHold the left mouse button to thrust.",
+    "touch": "Touch the screen to thrust.\nDrag your finger to steer.",
+    "keyboard": "You can also use your keyboard if you want to make life harder…",
+    "buttons": "You can also use the buttons below if you want to make life harder…",
+    "launch": "Press any key or click to launch",
+    "tap": "Tap to launch"
+  },
+  "controls": {
+    "turn": "Turn",
+    "left": "Turn left",
+    "right": "Turn right",
+    "thrust": "Thrust",
+    "brake": "Brake",
+    "hold": "Hold to thrust",
+    "direction": "toward pointer",
+    "keys": "A / D turn · W thrust · S brake",
+    "shortcuts": "Scroll to zoom · P pause · R restart"
+  },
+  "hud": {
+    "gates": "Checkpoints",
+    "instruments": "Flight instruments",
+    "time": "Flight time",
+    "level": "Level {{number}}",
+    "zone": "Flight zone",
+    "gravity": "Gravity",
+    "relative": "Game gravity relative to the Moon"
+  },
+  "flight": {
+    "pause": "Pause",
+    "resume": "Resume",
+    "ready": "Ready",
+    "cleared": "All checkpoints cleared",
+    "impact": "Impact",
+    "retry": "Impact · R to retry",
+    "paused": "Paused",
+    "hint": "Tap S or briefly thrust toward the Moon to bend your path.",
+    "touchHint": "Tap Brake to bend your path toward the Moon.",
+    "zones": {
+      "low": "Too low",
+      "inner": "Low orbit",
+      "safe": "Safe zone",
+      "outer": "Risky",
+      "belt": "Asteroids"
+    },
+    "warnings": {
+      "belt": "⚠ Asteroid belt ahead · Press S to brake!",
+      "touchBelt": "⚠ Asteroid belt ahead · Brake!",
+      "chicken": "⚠ Chicken on your path!",
+      "charging": "Captain Spitfire is about to spit!",
+      "spit": "⚠ Incoming spit! Dodge!",
+      "planet": "⚠ Impact ahead!",
+      "drag": "⚠ Atmospheric drag",
+      "near": "⚠ Near asteroid belt"
+    }
+  },
+  "failure": {
+    "title": "Mission failed!",
+    "belt": "You escaped gravity! Unfortunately, you also discovered the asteroid belt.",
+    "planet": "Your insurance doesn’t cover crashing into {{body}}. Gravity wins again!",
+    "chicken": "You caught a deadly case of space chicken flu!",
+    "spit": "You survived the vacuum of space, only to be defeated by llama saliva. What a way to go.",
+    "retry": "Try again"
+  },
+  "victory": {
+    "complete": "Mission complete!",
+    "win": "Victory!",
+    "totalTime": "Total time",
+    "practice": "Nice flying, pilot! All checkpoints cleared.",
+    "time": "{{name}} · {{time}} · Total {{total}}",
+    "jupiter": "You’re entering Jupiter’s gravity well!",
+    "drag": "Jupiter has the strongest gravity of any planet in the Solar System. Fly too low and atmospheric drag will slow you down, making it harder to escape Jupiter’s pull!",
+    "nextStop": "Next stop — {{name}}",
+    "uranus": "Uranus is about 3 billion kilometers from Earth and even farther from the chickens’ home planet.",
+    "experiments": "This forgotten corner of space is a convenient place to dump failed experiments…",
+    "flock": "Saturn’s gravity is weaker, but its rings are crawling with space chickens. Watch their flight paths and time your maneuvers carefully.",
+    "rings": "The rings are harmless. The chickens are not.",
+    "next": "Onward to {{name}} →",
+    "again": "New run"
+  },
+  "scores": {
+    "best": "Your best flight so far!",
+    "title": "Best runs",
+    "levels_one": "{{count}} level",
+    "levels_other": "{{count}} levels"
+  }
+}

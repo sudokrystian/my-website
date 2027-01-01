@@ -3,8 +3,16 @@ import {
   firstFlight,
   lordOfTheWings,
   martianOrbit,
+  theGoldenGoose,
 } from "../game/course";
-import { launch, radius, step, warningRadius } from "../game/physics";
+import {
+  dt,
+  fullThrust,
+  launch,
+  radius,
+  step,
+  warningRadius,
+} from "../game/physics";
 import {
   chickenPosition,
   crossing,
@@ -12,7 +20,7 @@ import {
   createChicken,
 } from "../game/chicken";
 
-it("continues from Jupiter to Saturn in the production campaign", async () => {
+it("continues from Saturn to Uranus in the production campaign", async () => {
   vi.stubEnv("DEV", false);
   try {
     vi.resetModules();
@@ -22,6 +30,7 @@ it("continues from Jupiter to Saturn in the production campaign", async () => {
       "Mars",
       "Jupiter",
       "Saturn",
+      "Uranus",
     ]);
   } finally {
     vi.unstubAllEnvs();
@@ -199,6 +208,53 @@ it.each([55, 60, 65])(
     }
   },
 );
+describe("The Golden Goose", () => {
+  function flyRoute(brake: number, climb: number, correction: number) {
+    const squawk = new Audio();
+    const impact = new Audio();
+    squawk.pause = impact.pause = vi.fn();
+    squawk.muted = true;
+    const captain = createChicken(squawk, impact, theGoldenGoose.chickens);
+    const ship = launch(
+      theGoldenGoose.gravityScale,
+      theGoldenGoose.insertionSpeed,
+    );
+    const gates: number[] = [];
+    let peak = 0;
+    for (let tick = 0; tick < 25 / dt && gates.length < 8; tick++) {
+      const before = { ...ship };
+      // Brake into the inner pass, thrust right on the climb, then left near gate 4.
+      const braking =
+        tick >= 150 && tick < 150 + brake
+          ? -fullThrust / Math.hypot(ship.vx, ship.vy)
+          : 0;
+      const right = tick >= 670 && tick < 670 + climb ? fullThrust : 0;
+      const left = tick >= 1110 && tick < 1110 + correction ? fullThrust : 0;
+      step(ship, ship.vx * braking + right - left, ship.vy * braking);
+      if (captain.hits(before, ship, 320) || captain.spitHits(before, ship))
+        break;
+      captain.tick(ship);
+      peak = Math.max(peak, Math.hypot(ship.x, ship.y));
+      if (advance(theGoldenGoose, gates.length, before, ship) > gates.length)
+        gates.push(tick + 1);
+    }
+    expect(ship.crashed).toBe(false);
+    expect(peak).toBeLessThan(warningRadius);
+    return gates;
+  }
+
+  it("needs a dive after gate 1 and a correction at gate 4", () => {
+    expect(flyRoute(0, 0, 0)).toHaveLength(1);
+    expect(flyRoute(24, 24, 0)).toHaveLength(4);
+  });
+
+  it("clears both orbits with three short burns and no booster", () => {
+    expect(flyRoute(24, 24, 24)).toEqual([
+      94, 462, 582, 1138, 1416, 1651, 1873, 2201,
+    ]);
+  });
+});
+
 it("only counts the active gate and detects crossing between ticks", () => {
   expect(
     advance(martianOrbit, 0, martianOrbit.gates[1], martianOrbit.gates[1]),
