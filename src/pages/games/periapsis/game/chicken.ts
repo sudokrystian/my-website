@@ -1,6 +1,8 @@
 import { dt, launch, radius, step } from "./physics";
 import type { Course } from "./course";
 import { drawFeathers } from "../rendering/feathers";
+import { captainFrame, drawCharge, drawSpit } from "../rendering/spitfire";
+import { fireTick, puffStart, shoot, spitRadius, type Shot } from "./spitfire";
 import {
   createChickenSprite,
   frames,
@@ -19,7 +21,6 @@ const diveInterval = flockTicks / 2;
 const timeSinceImpact = (tick: number) =>
   (tick % diveInterval) - diveStart - diveTicks;
 const crossingSpeed = 220;
-const halfPath = (crossingSpeed * flightTicks * dt) / 2;
 const courseEdge = 280;
 const lanes = [-234, 178];
 const size = 90;
@@ -75,7 +76,9 @@ export function tickChicken(state: ReturnType<typeof crossing>) {
   if (state.tick === (state.pattern === "flock" ? flockTicks : cycleTicks)) {
     Object.assign(state, crossing(state.pass + 1, state.pattern, state.dives));
   }
-  return state.tick === state.callAt;
+  return state.pattern === "spitfire"
+    ? state.tick === puffStart
+    : state.tick === state.callAt;
 }
 
 type Point = { x: number; y: number };
@@ -113,12 +116,21 @@ export function chickenPosition(
   }
   // Narrow screens crop the flight instead of compressing its first and last
   // seconds. Extra-wide views need a smooth extension beyond the gates.
-  const x = (progress * 2 - 1) * halfPath;
+  // Keep the entire wind-up visible on narrow screens.
+  const captain = state.pattern === "spitfire";
+  const halfPath = ((captain ? 150 : crossingSpeed) * flightTicks * dt) / 2;
+  const x = (captain ? 1 - progress * 2 : progress * 2 - 1) * halfPath;
   const edge = Math.max(0, Math.abs(x) - courseEdge) / (halfPath - courseEdge);
   const extra = Math.max(0, halfWidth + size / 2 - halfPath);
   return {
     x: x + Math.sign(x) * extra * edge ** 2,
-    y: flock ? -126 : lanes[pass % lanes.length],
+    y: captain
+      ? pass % 2
+        ? 150
+        : -180
+      : flock
+        ? -126
+        : lanes[pass % lanes.length],
     progress,
   };
 }
@@ -140,6 +152,7 @@ export function hitsChicken(
   to: Point,
   start: Point | null,
   end: Point | null,
+  collisionRadius = hitRadius,
 ) {
   if (!start || !end) return false;
   const x = from.x - start.x,
@@ -150,7 +163,7 @@ export function hitsChicken(
   const t = length2
     ? Math.max(0, Math.min(1, -(x * dx + y * dy) / length2))
     : 0;
-  return Math.hypot(x + t * dx, y + t * dy) <= hitRadius;
+  return Math.hypot(x + t * dx, y + t * dy) <= collisionRadius;
 }
 export function createChicken(
   squawk: HTMLAudioElement,
@@ -158,7 +171,10 @@ export function createChicken(
   pattern: Course["chickens"] = "crossing",
   dives?: Dives,
 ) {
-  const { drawSprite } = createChickenSprite(size);
+  const captain = pattern === "spitfire";
+  let shot: Shot | undefined;
+  let aim = 0;
+  const { drawSprite } = createChickenSprite(captain ? 108 : size, captain);
   let state = crossing(0, pattern, dives);
   const flock = pattern === "flock";
   function drawBird(
@@ -222,8 +238,10 @@ export function createChicken(
     reset() {
       silence();
       state = crossing(0, pattern, dives);
+      shot = undefined;
+      aim = 0;
     },
-    // Both the dotted trajectory and live flight check the same two paths.
+    // Both the dotted trajectory and live flight check the same paths.
     hits(from: Point, to: Point, halfWidth: number, ahead = 0) {
       if (
         hitsChicken(
@@ -240,8 +258,38 @@ export function createChicken(
         hitsChicken(from, to, divePosition(tick), divePosition(tick + 1))
       );
     },
-    tick() {
+    spitHits(from: Point, to: Point, ahead = 0) {
+      if (!shot) return false;
+      const age = state.tick - fireTick + ahead;
+      if (age + 1 >= shot.path.length) return false;
+      return hitsChicken(
+        from,
+        to,
+        shot.path[age],
+        shot.path[age + 1],
+        spitRadius + 10,
+      );
+    },
+    get charging() {
+      return captain && state.tick >= puffStart && state.tick < fireTick;
+    },
+    tick(ship?: Point) {
       if (tickChicken(state)) play(squawk);
+      if (captain) {
+        if (state.tick === 0) {
+          shot = undefined;
+          aim = 0;
+        }
+        if (ship && state.tick >= puffStart && state.tick <= fireTick) {
+          const point = chickenPosition(state, 0)!;
+          const target = Math.atan2(point.y - ship.y, point.x - ship.x);
+          const delta = target - aim;
+          const turn = Math.atan2(Math.sin(delta), Math.cos(delta));
+          aim += turn * (state.tick === fireTick ? 1 : 0.15);
+          if (state.tick === fireTick) shot = shoot(point, ship);
+        } else if (state.tick > fireTick + 12) aim *= 0.93;
+        return;
+      }
       if (flock && timeSinceImpact(state.tick) === 0) play(impact);
       const path = dives?.[state.pass];
       if (path && state.tick === approachTicks + path.length - 1) play(impact);
@@ -251,6 +299,21 @@ export function createChicken(
       halfWidth: number,
       reducedMotion = false,
     ) {
+      if (captain) {
+        const point = chickenPosition(state, halfWidth);
+        if (point) {
+          drawCharge(c, point.x, point.y, state.tick);
+          drawSprite(
+            c,
+            point,
+            aim,
+            false,
+            captainFrame(state.tick, reducedMotion),
+          );
+        }
+        if (shot) drawSpit(c, shot, state.tick, reducedMotion);
+        return;
+      }
       const path = dives?.[state.pass];
       if (path && state.tick >= approachTicks) {
         drawFall(c, path, state.tick - approachTicks, reducedMotion);

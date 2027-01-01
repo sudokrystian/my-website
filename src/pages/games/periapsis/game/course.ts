@@ -2,7 +2,7 @@ import { gravityScale } from "./planetaryGravity";
 import type { Atmosphere } from "./physics";
 
 export const firstFlight = {
-  name: "First Flight",
+  id: "moon" as const,
   body: "the Moon",
   gravityScale: gravityScale.moon,
   insertionSpeed: 1,
@@ -11,11 +11,9 @@ export const firstFlight = {
     { x: 0, y: -245 },
     { x: -187, y: 0 },
   ],
-  hint: "Tap S or briefly thrust toward the moon to bend your path.",
-  touchHint: "Tap Brake to bend your path toward the Moon.",
 };
 export const martianOrbit = {
-  name: "Martian Orbit",
+  id: "mars" as const,
   body: "Mars",
   gravityScale: gravityScale.mars,
   insertionSpeed: 0.97,
@@ -27,7 +25,7 @@ export const martianOrbit = {
   ],
 };
 export const poultryInMotion = {
-  name: "Poultry in Motion",
+  id: "jupiter" as const,
   body: "Jupiter",
   gravityScale: gravityScale.jupiter,
   insertionSpeed: 0.85,
@@ -42,7 +40,7 @@ export const poultryInMotion = {
   ],
 };
 export const lordOfTheWings = {
-  name: "Lord of the Wings",
+  id: "saturn" as const,
   body: "Saturn",
   gravityScale: gravityScale.saturn,
   insertionSpeed: 0.94,
@@ -57,10 +55,11 @@ export const lordOfTheWings = {
   ],
 };
 export const theGoldenGoose = {
-  name: "The Golden Goose",
+  id: "uranus" as const,
   body: "Uranus",
   gravityScale: gravityScale.uranus,
   insertionSpeed: 0.96,
+  chickens: "spitfire" as const,
   gateRadius: 34,
   gates: [
     { x: 196, y: -141 },
@@ -73,11 +72,10 @@ export const theGoldenGoose = {
     { x: 279, y: -80 },
   ],
 };
-export type Course = typeof martianOrbit & {
+export type Course = Omit<typeof martianOrbit, "id"> & {
+  id: "moon" | "mars" | "jupiter" | "saturn" | "uranus";
   atmosphere?: Atmosphere;
-  chickens?: "crossing" | "flock";
-  hint?: string;
-  touchHint?: string;
+  chickens?: "crossing" | "flock" | "spitfire";
 };
 
 export const courses: Course[] = [

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useLanguage } from "../../../shared/language/language";
 import { zones } from "./game/telemetry";
 import { courses } from "./game/course";
@@ -30,6 +31,7 @@ import {
   Suspense,
   useEffect,
   useEffectEvent,
+  useMemo,
   useRef,
   useState,
 } from "react";
@@ -56,6 +58,8 @@ const DevLevelPicker = import.meta.env.DEV
 
 export default function Periapsis() {
   const { url } = useLanguage();
+  const { t, i18n } = useTranslation("periapsis");
+  const flight = useMemo(() => t("flight", { returnObjects: true }), [t]);
   const canvas = useRef<HTMLCanvasElement>(null);
   const hud = useRef<HTMLDivElement>(null);
   const restart = useRef<HTMLButtonElement>(null);
@@ -63,7 +67,8 @@ export default function Periapsis() {
   const [result, setResult] = useState<FlightResult>(null);
   const course = courses[level];
   const next = courses[level + 1];
-  const title = "0" + (level + 1) + " · " + course.name;
+  const current = t(`levels.${course.id}`, { returnObjects: true });
+  const title = "0" + (level + 1) + " · " + current.name;
   const [started, setStarted] = useState(false);
   const [scores, setScores] = useState(loadScores);
   const [run, setRun] = useState<Run | null>(null);
@@ -106,17 +111,14 @@ export default function Periapsis() {
   }, [started]);
   useEffect(
     () =>
-      fly(canvas.current!, hud.current!, started, course, (...args) =>
+      fly(canvas.current!, hud.current!, started, course, flight, (...args) =>
         finish(...args),
       ),
-    [started, course],
+    [started, course, flight],
   );
   return (
-    <main lang="en" className="periapsis" ref={hud}>
-      <PageMeta
-        title="Thrust Away!"
-        description="Pilot a spacecraft through orbital gates around the Moon, Mars, Jupiter and Saturn."
-      />
+    <main lang={i18n.language} className="periapsis" ref={hud}>
+      <PageMeta title="Thrust Away!" description={t("description")} />
       <ResponsiveBackground
         className="flight-sky"
         src={sky1920}
@@ -134,7 +136,7 @@ export default function Periapsis() {
           srcSet={`${portrait900} 900w, ${portrait1440} 1440w`}
         />
       </ResponsiveBackground>
-      <canvas ref={canvas} aria-label={`Spacecraft orbiting ${course.body}`} />
+      <canvas ref={canvas} aria-label={t("orbit", { body: current.orbit })} />
       <div className="flight-frame" aria-hidden="true" />
       <header>
         <div>
@@ -146,21 +148,25 @@ export default function Periapsis() {
           <button data-pause disabled={!started}>
             <FiPause />
             <FiPlay />
-            <span>Pause</span>
+            <span>{t("flight.pause")}</span>
           </button>
           <button
             ref={restart}
             data-reset
             disabled={!started}
-            aria-label="Restart"
-            title="Restart"
+            aria-label={t("menu.restart")}
+            title={t("menu.restart")}
           >
             <FiRotateCcw />
-            <span>Restart</span>
+            <span>{t("menu.restart")}</span>
           </button>
-          <Link to={url("/games")} aria-label="Exit" title="Exit">
+          <Link
+            to={url("/games")}
+            aria-label={t("menu.exit")}
+            title={t("menu.exit")}
+          >
             <FiLogOut />
-            <span>Exit</span>
+            <span>{t("menu.exit")}</span>
           </Link>
         </nav>
       </header>
@@ -172,30 +178,20 @@ export default function Periapsis() {
               <FaRocket />
               <FaStar />
             </span>
-            <span className="invasion-alert">Aliens are invading!</span>
-            <strong>Escape the Solar System!</strong>
-            <span className="objective">
-              Coast through gate 1, then aim for gate 2.
-            </span>
-            <span className="objective">
-              Avoid {course.body}. A red path means impact.
-            </span>
+            <span className="invasion-alert">{t("briefing.alert")}</span>
+            <strong>{t("briefing.goal")}</strong>
+            <span className="objective">{t("briefing.gates")}</span>
+            <span className="objective">{t("briefing.avoid")}</span>
             <span className="flight-guide">
               <span className="launch-default">
-                <FiMousePointer /> Aim with the mouse. Click and hold to thrust.
+                <FiMousePointer /> {t("briefing.mouse")}
               </span>
               <span className="launch-touch">
-                <FiSmartphone /> Hold and drag to steer and thrust.
+                <FiSmartphone /> {t("briefing.touch")}
               </span>
               <span className="control-alternative">
-                <span className="launch-default">
-                  You can also use your keyboard if you want to make it
-                  harder...
-                </span>
-                <span className="launch-touch">
-                  You can also use the buttons at the bottom if you want to make
-                  it harder...
-                </span>
+                <span className="launch-default">{t("briefing.keyboard")}</span>
+                <span className="launch-touch">{t("briefing.buttons")}</span>
               </span>
               <span className="control-row">
                 <span>
@@ -205,31 +201,29 @@ export default function Periapsis() {
                   <span className="launch-touch">
                     <FiRotateCcw /> <FiRotateCw />
                   </span>
-                  Turn
+                  {t("controls.turn")}
                 </span>
                 <span>
                   <kbd className="launch-default">W</kbd>
                   <span className="launch-touch">
                     <FaRocket />
                   </span>
-                  Thrust
+                  {t("controls.thrust")}
                 </span>
                 <span>
                   <kbd className="launch-default">S</kbd>
                   <span className="launch-touch">
                     <FiChevronsDown />
                   </span>
-                  Brake
+                  {t("controls.brake")}
                 </span>
               </span>
             </span>
             <Scoreboard scores={scores} />
             <b>
               <FiPlay />
-              <span className="launch-default">
-                Press any key or tap to launch
-              </span>
-              <span className="launch-touch">Tap to launch</span>
+              <span className="launch-default">{t("briefing.launch")}</span>
+              <span className="launch-touch">{t("briefing.tap")}</span>
             </b>
           </span>
         </button>
@@ -246,10 +240,8 @@ export default function Periapsis() {
         </Suspense>
       )}
       <div className="mission" hidden={!started}>
-        Gates · <strong>0 / {course.gates.length}</strong>
-        <span className="course-hint" hidden>
-          {course.hint}
-        </span>
+        {t("hud.gates")} · <strong>0 / {course.gates.length}</strong>
+        <span className="course-hint" hidden />
         <span className="flight-alert" role="alert" hidden />
       </div>
       {result && result !== "victory" && (
@@ -260,23 +252,25 @@ export default function Periapsis() {
               <img className="meteor" src={meteor} alt="" />
             )}
             <img
-              src={result === "chicken" ? chickenFlu : explodingShip}
+              src={
+                result === "chicken" || result === "spit"
+                  ? chickenFlu
+                  : explodingShip
+              }
               alt=""
             />
             <FaStar />
           </div>
           <div role="status">
-            <h2>Mission failed!</h2>
+            <h2>{t("failure.title")}</h2>
             <p>
-              {result === "belt"
-                ? "You successfully escaped gravity. Unfortunately, you also discovered the asteroid belt."
-                : result === "planet"
-                  ? `I don't think your insurance covered crashing into ${course.body}. Gravity wins again!`
-                  : "You caught a deadly case of space chicken flu!"}
+              {result === "planet"
+                ? t("failure.planet", { body: current.collision })
+                : t(`failure.${result}`)}
             </p>
           </div>
           <button onClick={() => restart.current?.click()}>
-            <FiRotateCcw /> Try again
+            <FiRotateCcw /> {t("failure.retry")}
           </button>
         </div>
       )}
@@ -288,11 +282,15 @@ export default function Periapsis() {
             <FaStar />
           </div>
           <div role="status">
-            <h2>{next ? "Mission complete!" : "Victory!"}</h2>
+            <h2>{t(next ? "victory.complete" : "victory.win")}</h2>
             <p>
               {unranked || !run
-                ? "Nice flying, pilot! Every gate cleared."
-                : `${course.name} · ${formatTime(run.times[level])} · Total ${formatTime(total(run))}`}
+                ? t("victory.practice")
+                : t("victory.time", {
+                    name: current.name,
+                    time: formatTime(run.times[level]),
+                    total: formatTime(total(run)),
+                  })}
             </p>
           </div>
           {!unranked && <Scoreboard scores={scores} current={run} />}
@@ -300,27 +298,20 @@ export default function Periapsis() {
             <div className="planet-warning" role="note">
               <h3>
                 <FiAlertTriangle aria-hidden="true" />
-                Entering Jupiter’s gravity well
+                {t("victory.jupiter")}
               </h3>
-              <p>
-                Jupiter has the strongest gravity of any planet. Fly too low and
-                atmospheric drag will DRAG YOU IN.
-              </p>
+              <p>{t("victory.drag")}</p>
             </div>
           )}
           {next?.body === "Saturn" && (
             <div className="planet-warning" role="note">
               <h3>
                 <span aria-hidden="true">🪐</span>
-                Next stop — {next.name}
+                {t("victory.saturn", { name: t(`levels.${next.id}.name`) })}
               </h3>
+              <p>{t("victory.flock")}</p>
               <p>
-                Saturn’s gravity is weaker, but its rings are crawling with
-                space chickens. Watch their flight paths and time your maneuvers
-                carefully.
-              </p>
-              <p>
-                <em>The rings are harmless. The chickens are not.</em>
+                <em>{t("victory.rings")}</em>
               </p>
             </div>
           )}
@@ -337,10 +328,10 @@ export default function Periapsis() {
             }}
           >
             {next ? (
-              <>Next · {next.name} →</>
+              <>{t("victory.next", { name: t(`levels.${next.id}.name`) })}</>
             ) : (
               <>
-                <FiRotateCcw /> New run
+                <FiRotateCcw /> {t("victory.again")}
               </>
             )}
           </button>
@@ -350,33 +341,35 @@ export default function Periapsis() {
         <output />
       </aside>
       <div className="touch-controls" hidden={!started || !!result}>
-        <button data-control="KeyA" aria-label="Turn left">
+        <button data-control="KeyA" aria-label={t("controls.left")}>
           <FiRotateCcw />
         </button>
-        <button data-control="KeyD" aria-label="Turn right">
+        <button data-control="KeyD" aria-label={t("controls.right")}>
           <FiRotateCw />
         </button>
         <button data-control="KeyS">
-          <FiChevronsDown /> Brake
+          <FiChevronsDown /> {t("controls.brake")}
         </button>
         <button data-control="KeyW">
-          <FaRocket /> Thrust
+          <FaRocket /> {t("controls.thrust")}
         </button>
       </div>
       <footer>
-        <section className="telemetry" aria-label="Flight instruments">
+        <section className="telemetry" aria-label={t("hud.instruments")}>
           <div>
             <span className="instrument">
-              <FiClock aria-hidden="true" /> Flight time
+              <FiClock aria-hidden="true" /> {t("hud.time")}
             </span>
             <output className="level-time" aria-live="off">
               0:00.00
             </output>
-            <span className="reading">Level {level + 1}</span>
+            <span className="reading">
+              {t("hud.level", { number: level + 1 })}
+            </span>
           </div>
           <div className="flight-zone">
             <span className="instrument">
-              <FiLayers aria-hidden="true" /> Flight zone
+              <FiLayers aria-hidden="true" /> {t("hud.zone")}
             </span>
             <output />
             <span className="zone-meter reading" aria-hidden="true">
@@ -388,25 +381,25 @@ export default function Periapsis() {
           <div>
             <span className="instrument">
               <FiTarget aria-hidden="true" />
-              Gravity
+              {t("hud.gravity")}
             </span>
             <span className="measurement">
-              <output aria-label="Game gravity relative to the Moon">
-                {course.gravityScale.toFixed(2)}×
+              <output aria-label={t("hud.relative")}>
+                {course.gravityScale.toLocaleString(i18n.language, {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                })}
+                ×
               </output>
             </span>
-            <span className="reading">
-              {course.body === "the Moon"
-                ? "Moon baseline"
-                : `${course.body} vs Moon`}
-            </span>
+            <span className="reading">{current.gravity}</span>
           </div>
         </section>
         <div className="guide">
-          <b>Hold to thrust</b> toward pointer
-          <br /> A / D turn · W thrust · S brake
+          <b>{t("controls.hold")}</b> {t("controls.direction")}
+          <br /> {t("controls.keys")}
           <br />
-          Scroll to zoom · P pause · R restart
+          {t("controls.shortcuts")}
         </div>
       </footer>
     </main>

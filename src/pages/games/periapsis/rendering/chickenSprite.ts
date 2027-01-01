@@ -4,9 +4,17 @@ const columns = 8;
 export const frames = 48;
 export const wingbeatSeconds = 0.8;
 
-export function createChickenSprite(size: number) {
+export function createChickenSprite(size: number, captain = false) {
   const image = new Image();
-  image.src = sprite;
+  if (import.meta.env.DEV && captain) {
+    void import("../assets/images/captain-spitfire.webp").then(
+      ({ default: url }) => {
+        image.src = url;
+      },
+    );
+  } else {
+    image.src = sprite;
+  }
   function drawSprite(
     c: CanvasRenderingContext2D,
     point: { x: number; y: number },

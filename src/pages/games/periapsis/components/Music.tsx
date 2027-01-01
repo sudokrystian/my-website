@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import { readSetting, writeSetting } from "../game/storage";
 import { FiVolume2, FiVolumeX } from "react-icons/fi";
@@ -21,6 +22,7 @@ export function Music({
   started: boolean;
   chicken: boolean;
 }) {
+  const { t } = useTranslation("periapsis");
   const player = useRef<HTMLAudioElement>(null);
   const [track, setTrack] = useState(0);
   const [muted, setMuted] = useState(
@@ -45,7 +47,7 @@ export function Music({
       audio.pause();
     };
   }, [started, muted, track]);
-  const label = muted ? "Unmute" : "Mute";
+  const label = t(muted ? "menu.unmute" : "menu.mute");
   return (
     <>
       <audio

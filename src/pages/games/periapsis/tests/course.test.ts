@@ -209,6 +209,11 @@ it.each([55, 60, 65])(
 );
 describe("The Golden Goose", () => {
   function flyRoute(brake: number, climb: number, correction: number) {
+    const squawk = new Audio();
+    const impact = new Audio();
+    squawk.pause = impact.pause = vi.fn();
+    squawk.muted = true;
+    const captain = createChicken(squawk, impact, theGoldenGoose.chickens);
     const ship = launch(
       theGoldenGoose.gravityScale,
       theGoldenGoose.insertionSpeed,
@@ -225,6 +230,9 @@ describe("The Golden Goose", () => {
       const right = tick >= 670 && tick < 670 + climb ? fullThrust : 0;
       const left = tick >= 1110 && tick < 1110 + correction ? fullThrust : 0;
       step(ship, ship.vx * braking + right - left, ship.vy * braking);
+      if (captain.hits(before, ship, 320) || captain.spitHits(before, ship))
+        break;
+      captain.tick(ship);
       peak = Math.max(peak, Math.hypot(ship.x, ship.y));
       if (advance(theGoldenGoose, gates.length, before, ship) > gates.length)
         gates.push(tick + 1);

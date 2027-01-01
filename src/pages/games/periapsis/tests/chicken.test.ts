@@ -1,3 +1,4 @@
+import { shoot } from "../game/spitfire";
 import {
   chickenPosition,
   createChicken,
@@ -45,6 +46,53 @@ it("loops the wingbeat on flight ticks and holds the first pose for reduced moti
   }
 });
 
+describe("Captain Spitfire", () => {
+  it("crosses straight, leaves for three seconds and returns below Uranus", () => {
+    const bird = crossing(0, "spitfire");
+    const at = (seconds: number, width = 320) =>
+      chickenPosition(bird, width, Math.round(seconds / dt));
+    expect(at(0)!.x).toBeGreaterThan(320);
+    expect(at(2.4)).toEqual(at(2.4, 1400));
+    expect(at(2.4)!.y).toBe(at(5)!.y);
+    expect(at(4)!.x).toBeLessThan(at(3)!.x);
+    expect(at(8)).toBeNull();
+    expect(at(10.99)).toBeNull();
+    expect(at(11)!.y).toBeGreaterThan(0);
+    expect(at(22)).toEqual(at(0));
+  });
+
+  it("warns for 1.5 s, fires straight, allows a dodge and clears shots on reset", () => {
+    const squawk = new Audio();
+    const impact = new Audio();
+    squawk.pause = impact.pause = vi.fn();
+    squawk.muted = true;
+    const captain = createChicken(squawk, impact, "spitfire");
+    const target = { x: -180, y: -180 };
+    const dodge = { x: -180, y: -120 };
+    for (let i = 1; i < Math.round(2.4 / dt); i++) captain.tick(target);
+    expect(captain.charging).toBe(false);
+    for (let i = 0; i < 1.5 / dt; i++) {
+      captain.tick(target);
+      expect(captain.charging).toBe(true);
+      expect(captain.spitHits(target, target, 59)).toBe(false);
+    }
+    captain.tick(target);
+    expect(captain.charging).toBe(false);
+    expect(captain.spitHits(target, target, 59)).toBe(true);
+    for (let i = 0; i < 59; i++) captain.tick(dodge);
+    expect(captain.spitHits(target, target)).toBe(true);
+    expect(captain.spitHits(dodge, dodge)).toBe(false);
+    captain.reset();
+    expect(captain.spitHits(target, target)).toBe(false);
+    expect(captain.charging).toBe(false);
+  });
+
+  it("stops a shot at Uranus instead of firing through it", () => {
+    const shot = shoot({ x: 0, y: -180 }, { x: 0, y: 180 });
+    expect(shot.splash).toBe(true);
+    expect(shot.path.at(-1)!.y).toBeLessThan(-85);
+  });
+});
 describe("Jupiter dives", () => {
   function setup() {
     const impact = new Audio();

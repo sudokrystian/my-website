@@ -1,0 +1,131 @@
+{
+  "description": "Pilot a spacecraft through orbital gates around the Moon, Mars, Jupiter and Saturn.",
+  "orbit": "Spacecraft orbiting {{body}}",
+  "levels": {
+    "moon": {
+      "name": "First Flight",
+      "orbit": "the Moon",
+      "collision": "the Moon",
+      "gravity": "Moon baseline"
+    },
+    "mars": {
+      "name": "Martian Orbit",
+      "orbit": "Mars",
+      "collision": "Mars",
+      "gravity": "Mars vs Moon"
+    },
+    "jupiter": {
+      "name": "Poultry in Motion",
+      "orbit": "Jupiter",
+      "collision": "Jupiter",
+      "gravity": "Jupiter vs Moon"
+    },
+    "saturn": {
+      "name": "Lord of the Wings",
+      "orbit": "Saturn",
+      "collision": "Saturn",
+      "gravity": "Saturn vs Moon"
+    },
+    "uranus": {
+      "name": "The Golden Goose",
+      "orbit": "Uranus",
+      "collision": "Uranus",
+      "gravity": "Uranus vs Moon"
+    }
+  },
+  "menu": {
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "restart": "Restart",
+    "exit": "Exit",
+    "select": "Launch a level",
+    "dev": "Dev · Level select"
+  },
+  "briefing": {
+    "alert": "Aliens are invading!",
+    "goal": "Escape the Solar System!",
+    "gates": "Coast through gate 1, then aim for gate 2.",
+    "avoid": "Avoid the Moon. A red path means impact.",
+    "mouse": "Aim with the mouse. Click and hold to thrust.",
+    "touch": "Hold and drag to steer and thrust.",
+    "keyboard": "You can also use your keyboard if you want to make it harder...",
+    "buttons": "You can also use the buttons at the bottom if you want to make it harder...",
+    "launch": "Press any key or tap to launch",
+    "tap": "Tap to launch"
+  },
+  "controls": {
+    "turn": "Turn",
+    "left": "Turn left",
+    "right": "Turn right",
+    "thrust": "Thrust",
+    "brake": "Brake",
+    "hold": "Hold to thrust",
+    "direction": "toward pointer",
+    "keys": "A / D turn · W thrust · S brake",
+    "shortcuts": "Scroll to zoom · P pause · R restart"
+  },
+  "hud": {
+    "gates": "Gates",
+    "instruments": "Flight instruments",
+    "time": "Flight time",
+    "level": "Level {{number}}",
+    "zone": "Flight zone",
+    "gravity": "Gravity",
+    "relative": "Game gravity relative to the Moon"
+  },
+  "flight": {
+    "pause": "Pause",
+    "resume": "Resume",
+    "ready": "Ready",
+    "cleared": "All gates cleared",
+    "impact": "Impact",
+    "retry": "Impact · R to retry",
+    "paused": "Paused",
+    "hint": "Tap S or briefly thrust toward the moon to bend your path.",
+    "touchHint": "Tap Brake to bend your path toward the Moon.",
+    "zones": {
+      "low": "Too low",
+      "inner": "Low orbit",
+      "safe": "Safe zone",
+      "outer": "Outer orbit",
+      "belt": "Near belt"
+    },
+    "warnings": {
+      "belt": "⚠ Asteroid belt ahead · Press S to brake!",
+      "touchBelt": "⚠ Asteroid belt ahead · Brake!",
+      "chicken": "⚠ Chicken on your path!",
+      "charging": "Captain Spitfire is about to spit!",
+      "spit": "⚠ Incoming spit! Dodge!",
+      "planet": "⚠ Impact ahead!",
+      "drag": "⚠ Atmospheric drag",
+      "near": "⚠ Near asteroid belt"
+    }
+  },
+  "failure": {
+    "title": "Mission failed!",
+    "belt": "You successfully escaped gravity. Unfortunately, you also discovered the asteroid belt.",
+    "planet": "I don't think your insurance covered crashing into {{body}}. Gravity wins again!",
+    "chicken": "You caught a deadly case of space chicken flu!",
+    "spit": "You survived the vacuum of space, only to be defeated by llama saliva. What a way to go.",
+    "retry": "Try again"
+  },
+  "victory": {
+    "complete": "Mission complete!",
+    "win": "Victory!",
+    "practice": "Nice flying, pilot! Every gate cleared.",
+    "time": "{{name}} · {{time}} · Total {{total}}",
+    "jupiter": "Entering Jupiter’s gravity well",
+    "drag": "Jupiter has the strongest gravity of any planet. Fly too low and atmospheric drag will DRAG YOU IN.",
+    "saturn": "Next stop — {{name}}",
+    "flock": "Saturn’s gravity is weaker, but its rings are crawling with space chickens. Watch their flight paths and time your maneuvers carefully.",
+    "rings": "The rings are harmless. The chickens are not.",
+    "next": "Next · {{name}} →",
+    "again": "New run"
+  },
+  "scores": {
+    "best": "Your best flight so far!",
+    "title": "Best runs",
+    "levels_one": "{{count}} level",
+    "levels_other": "{{count}} levels"
+  }
+}

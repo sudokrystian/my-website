@@ -13,6 +13,8 @@ import gamesEn from "./locales/en/games.json";
 import gamesPl from "./locales/pl/games.json";
 import homeEn from "./locales/en/home.json";
 import homePl from "./locales/pl/home.json";
+import periapsisEn from "./locales/en/periapsis.json";
+import periapsisPl from "./locales/pl/periapsis.json";
 import projectsEn from "./locales/en/projects.json";
 import projectsPl from "./locales/pl/projects.json";
 
@@ -25,6 +27,7 @@ export const resources = {
     projects: projectsEn,
     books: booksEn,
     games: gamesEn,
+    periapsis: periapsisEn,
     contact: contactEn,
   },
   pl: {
@@ -35,6 +38,7 @@ export const resources = {
     projects: projectsPl,
     books: booksPl,
     games: gamesPl,
+    periapsis: periapsisPl,
     contact: contactPl,
   },
 };

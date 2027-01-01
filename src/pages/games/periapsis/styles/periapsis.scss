@@ -563,7 +563,24 @@
     }
     @media (max-height: 340px) {
       padding-block: 4px;
+      &.victory:has(.planet-warning) {
+        .scoreboard,
+        .planet-warning {
+          margin-top: 3px;
+        }
+        .planet-warning {
+          padding-block: 4px;
+        }
+        button {
+          margin-block: 5px;
+        }
+      }
       &.briefing-card {
+        .flight-guide {
+          margin-top: 3px;
+          gap: 0.2em;
+          padding-block: 0.2em;
+        }
         strong {
           margin-block: 0;
         }

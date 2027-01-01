@@ -1,0 +1,133 @@
+{
+  "description": "Pilotuj statek kosmiczny i przelatuj przez bramki na orbicie Księżyca, Marsa, Jowisza i Saturna.",
+  "orbit": "Statek na orbicie {{body}}",
+  "levels": {
+    "moon": {
+      "name": "Pierwszy lot",
+      "orbit": "Księżyca",
+      "collision": "Księżycem",
+      "gravity": "Księżyc"
+    },
+    "mars": {
+      "name": "Orbita Marsa",
+      "orbit": "Marsa",
+      "collision": "Marsem",
+      "gravity": "Mars / Księżyc"
+    },
+    "jupiter": {
+      "name": "Drób w locie",
+      "orbit": "Jowisza",
+      "collision": "Jowiszem",
+      "gravity": "Jowisz / Księżyc"
+    },
+    "saturn": {
+      "name": "Władca skrzydeł",
+      "orbit": "Saturna",
+      "collision": "Saturnem",
+      "gravity": "Saturn / Księżyc"
+    },
+    "uranus": {
+      "name": "Złota gęś",
+      "orbit": "Urana",
+      "collision": "Uranem",
+      "gravity": "Uran / Księżyc"
+    }
+  },
+  "menu": {
+    "mute": "Wycisz",
+    "unmute": "Włącz dźwięk",
+    "restart": "Od nowa",
+    "exit": "Wyjdź",
+    "select": "Uruchom poziom",
+    "dev": "Dev · Wybór poziomu"
+  },
+  "briefing": {
+    "alert": "Kosmici atakują!",
+    "goal": "Ucieknij z Układu Słonecznego!",
+    "gates": "Bramkę 1 zaliczysz siłą rozpędu. Potem celuj w drugą.",
+    "avoid": "Omijaj Księżyc. Czerwona linia oznacza zderzenie.",
+    "mouse": "Celuj myszką. Przytrzymaj lewy przycisk, żeby dodać gazu.",
+    "touch": "Przytrzymaj, żeby dodać gazu. Przeciągaj, żeby skręcać.",
+    "keyboard": "Jeśli chcesz sobie utrudnić życie, możesz też użyć klawiatury…",
+    "buttons": "Jeśli chcesz sobie utrudnić życie, możesz też użyć przycisków na dole…",
+    "launch": "Start – kliknij lub naciśnij dowolny klawisz",
+    "tap": "Dotknij, żeby wystartować"
+  },
+  "controls": {
+    "turn": "Skręt",
+    "left": "Skręć w lewo",
+    "right": "Skręć w prawo",
+    "thrust": "Gaz",
+    "brake": "Hamuj",
+    "hold": "Przytrzymaj przycisk myszy",
+    "direction": "i leć w stronę kursora",
+    "keys": "A / D skręt · W gaz · S hamulec",
+    "shortcuts": "Kółko myszy – zoom · P pauza · R od nowa"
+  },
+  "hud": {
+    "gates": "Bramki",
+    "instruments": "Przyrządy pokładowe",
+    "time": "Czas lotu",
+    "level": "Poziom {{number}}",
+    "zone": "Strefa lotu",
+    "gravity": "Grawitacja",
+    "relative": "Grawitacja w grze względem Księżyca"
+  },
+  "flight": {
+    "pause": "Pauza",
+    "resume": "Wznów",
+    "ready": "Gotowość",
+    "cleared": "Wszystkie bramki zaliczone",
+    "impact": "Zderzenie",
+    "retry": "Zderzenie · R – od nowa",
+    "paused": "Pauza",
+    "hint": "Naciśnij na chwilę S lub dodaj gazu w stronę Księżyca, żeby zmienić tor lotu.",
+    "touchHint": "Dotknij „Hamuj”, żeby skręcić w stronę Księżyca.",
+    "zones": {
+      "low": "Za nisko",
+      "inner": "Niska orbita",
+      "safe": "Bezpiecznie",
+      "outer": "Wysoko",
+      "belt": "Blisko pasa"
+    },
+    "warnings": {
+      "belt": "⚠ Przed tobą pas planetoid! Hamuj klawiszem S!",
+      "touchBelt": "⚠ Pas planetoid! Hamuj!",
+      "chicken": "⚠ Kurczak na kursie!",
+      "charging": "Kapitan Spitfire zaraz splunie!",
+      "spit": "⚠ Leci ślina! Unik!",
+      "planet": "⚠ Grozi ci zderzenie!",
+      "drag": "⚠ Opór atmosfery",
+      "near": "⚠ Blisko pasa planetoid"
+    }
+  },
+  "failure": {
+    "title": "Misja nieudana!",
+    "belt": "Grawitacja pokonana! Niestety, przy okazji udało ci się odkryć pas planetoid.",
+    "planet": "Twoja polisa chyba nie obejmuje zderzenia z {{body}}. Grawitacja znów wygrywa!",
+    "chicken": "Dopadła cię zabójcza odmiana kosmicznej ptasiej grypy!",
+    "spit": "Próżnia kosmiczna cię nie pokonała, a ślina lamy tak. Co za koniec!",
+    "retry": "Spróbuj ponownie"
+  },
+  "victory": {
+    "complete": "Misja wykonana!",
+    "win": "Zwycięstwo!",
+    "practice": "Świetny lot, pilocie! Wszystkie bramki zaliczone.",
+    "time": "{{name}} · {{time}} · Łącznie {{total}}",
+    "jupiter": "Wchodzisz w pole grawitacyjne Jowisza",
+    "drag": "Jowisz ma najsilniejszą grawitację ze wszystkich planet. Jeśli zejdziesz za nisko, opór atmosfery cię wyhamuje, a Jowisz CIĘ WCIĄGNIE!",
+    "saturn": "Następny przystanek — {{name}}",
+    "flock": "Saturn przyciąga słabiej, ale wśród pierścieni roi się od kurczaków. Obserwuj ich lot i wyczuj moment na manewr.",
+    "rings": "Pierścienie są niegroźne. Kurczaki wręcz przeciwnie.",
+    "next": "Dalej · {{name}} →",
+    "again": "Nowy lot"
+  },
+  "scores": {
+    "best": "Twój najlepszy lot!",
+    "title": "Najlepsze loty",
+    "levels_one": "{{count}} poziom",
+    "levels_few": "{{count}} poziomy",
+    "levels_many": "{{count}} poziomów",
+    "levels_other": "{{count}} poziomu"
+  }
+}

@@ -59,9 +59,9 @@ Reward precise steering and timing. A stable orbit lets players recover from a m
 The Blender preview is approved. Keep the rings harmless. Review each step before starting the next.
 
 1. Keep the eight gates, 1.22× gravity and 0.96× circular insertion speed. The unboosted course feels smooth. Add difficulty through dodging projectiles ahead of the alien boss fight.
-2. Animate Captain Spitfire, the llama-chicken from the **Llamlette** concept, in Blender. Review flight, puffed cheeks, spit and recovery before adding a repeatable pass across the outer orbit.
-3. Test two or three shots per run. Telegraph each for 1.5 s with inflating cheeks, lock the aim before firing and send the glowing green spit straight ahead with a wet “PTOOOEY”. Leave room to dodge on touch and keyboard. Splash on planetary impact. Consider friendly fire with feathers and slime.
-4. A hit ends the flight. Try “You survived the vacuum of space, only to be defeated by llama saliva. What a way to go.” Brief players on Saturn's victory banner once the hazards are settled.
+2. Keep Captain Spitfire's Blender flight, puff and recovery on Uranus. Fly right to left, alternating above and below the planet with a three-second gap. Fire once per pass after 1.5 seconds of warning.
+3. Playtest the shots at 3.9 s and 14.9 s. The spit locks onto the ship's position at release, travels straight and splashes on planetary impact. Check dodging on touch and keyboard. Try a wet “PTOOOEY” sound later and consider friendly fire with feathers and slime.
+4. A hit ends the flight with the llama saliva message. Brief players on Saturn's victory banner once the hazards are settled.
 5. If playtests warrant an emergency dodge, introduce General Nugget with gold plumage, a reflective visor and a distinctive squawk. Try a diagonal pass at 5–9 s with three single-use lightning bolts. Touching the bird remains lethal. Review pickup feedback before adding thrust.
 6. Try one optional charge for dodging or recovering a missed gate. Space or a dedicated touch button fires a 0.10 s burst at 2× thrust along the ship's heading, with blue-white exhaust, a short trail and a sound cue. Revisit the orbital chicken and more demanding booster maneuvers on Neptune.
 
@@ -73,6 +73,10 @@ All eight gates have radius 34. Brake into the inner pass, climb to the high gat
 | Time (s) | 0.78 | 3.85 | 4.85 | 9.48 | 11.80 | 13.76 | 15.61 | 18.34 |
 
 The reference flight uses three 0.20 s burns and peaks at 315.6 units from the center, inside the 320-unit warning boundary. Coasting clears only gate 1. Skipping the last burn leaves the ship at four gates after 25 seconds. Shortening the climb and correction to 23 and 21 ticks gives a 17.73 s finish. Recheck the 18-second target once the chickens and booster are in play.
+
+### Neptune — orbital patrol
+
+Bring back the tested clockwise patrol here to raise the difficulty. Start at 235° on an ellipse with radii 294 and 277, one lap every 16 seconds. Turn the bird along the tangent, repeat the path on restart and use the same positions for live hits and the flight forecast. Playtest the returning threat before combining it with projectiles.
 
 **Campaign idea for review** — six Solar System levels followed by a final boss in open space beyond the Solar System.
 
