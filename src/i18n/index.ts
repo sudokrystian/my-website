@@ -1,3 +1,5 @@
+import aboutEn from "./locales/en/about.json";
+import aboutPl from "./locales/pl/about.json";
 import { createInstance } from "i18next";
 import commonEn from "./locales/en/common.json";
 import commonPl from "./locales/pl/common.json";
@@ -5,8 +7,8 @@ import homeEn from "./locales/en/home.json";
 import homePl from "./locales/pl/home.json";
 
 export const resources = {
-  en: { common: commonEn, home: homeEn },
-  pl: { common: commonPl, home: homePl },
+  en: { common: commonEn, home: homeEn, about: aboutEn },
+  pl: { common: commonPl, home: homePl, about: aboutPl },
 };
 
 export type Language = keyof typeof resources;

@@ -1,4 +1,11 @@
-import { useEffect, useCallback, useState, type RefObject } from "react";
+import {
+  useEffect,
+  useCallback,
+  useRef,
+  useState,
+  type RefObject,
+  type ReactNode,
+} from "react";
 import { useTranslation } from "react-i18next";
 import "./asteroid.scss";
 
@@ -7,22 +14,32 @@ export type Field = Map<HTMLDivElement, () => void>;
 export default function Asteroid({
   number,
   field,
+  absorbImpact,
+  children,
   respawnMs = 3500,
 }: {
   number: number;
   respawnMs?: number;
   field: RefObject<Field>;
+  absorbImpact?: (element: HTMLDivElement) => boolean;
+  children?: ReactNode;
 }) {
   const { t } = useTranslation("common");
   const [broken, setBroken] = useState(false);
-  const breakRock = useCallback(() => setBroken(true), []);
+  const node = useRef<HTMLDivElement | null>(null);
+  const breakRock = useCallback(() => {
+    if (node.current && absorbImpact?.(node.current)) return;
+    setBroken(true);
+  }, [absorbImpact]);
   const register = useCallback(
     (element: HTMLDivElement | null) => {
       if (!element) return;
       const active = field.current;
+      node.current = element;
       active.set(element, breakRock);
       return () => {
         active.delete(element);
+        node.current = null;
       };
     },
     [field, breakRock],
@@ -49,7 +66,9 @@ export default function Asteroid({
             ))}
           </span>
         ) : (
-          <span className="rock" aria-hidden="true" />
+          <span className="rock" aria-hidden="true">
+            {children}
+          </span>
         )}
       </button>
     </div>

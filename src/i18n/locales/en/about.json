@@ -1,0 +1,174 @@
+{
+  "metaTitle": "About",
+  "description": "Senior software engineer at Stibo Systems and former CERN developer. I work on search performance, cybersecurity, and AI-assisted engineering.",
+  "title": "About me",
+  "intro": "Hi, I'm <accent>Krystian</accent> — a senior software engineer who loves making things <b>fast</b>, <b>reliable</b>, and <b>easy to use</b>. <accent>Java</accent>, <accent>Elasticsearch</accent>, <accent>Gradle</accent>, and <accent>React</accent> are my bread and butter. Since <accent>AI</accent> came along, I've lost count of how many tools are in my stack.\n\nTell me what you need and I'll be back tomorrow with a proof of concept. Right after spending most of the day figuring out how to make the algorithm scale from a thousand records to a million... <emoji>🤖</emoji>",
+  "work": {
+    "heading": "What I do",
+    "items": [
+      "<accent>Cybersecurity</accent> — in the age of AI, we've got more holes to patch than ever. To figure out where they are, I put on my white hat and fire up <accent>ARTEX</accent>…",
+      "<accent>Search performance</accent> specialist — data structures, <accent>Big O notation</accent>, and squeezing every last bit of performance out of massive multi-tenant databases",
+      "<accent>Mentor</accent> — I love helping junior devs and sharing my passion for tech",
+      "<accent>Bridge between backend, frontend, DevOps, and deployment teams</accent> — I keep everyone on the same page and smooth out the rough edges",
+      "Hands-on with <accent>Linux</accent> 🐧, but happy to work with whatever platform and tools get the job done"
+    ]
+  },
+  "different": {
+    "heading": "What makes me different",
+    "items": [
+      "I worked at <accent>CERN</accent> 🧑‍🔬 on custom Gradle tooling and Spring REST services",
+      "I've worked in scrappy startups and on large-scale enterprise master data management (MDM) systems",
+      "I get as much of a kick out of speeding up a team's workflow as I do out of speeding up a query"
+    ]
+  },
+  "beyond": {
+    "heading": "Beyond code",
+    "items": [
+      "Beer and whiskey tasting with colleagues 🍻🥃",
+      "Geeking out about AI, quantum computing, and new tech 🤖⚛️",
+      "Always up for a debate on LLMs, performance, data, whiskey, and beer! 😎"
+    ]
+  },
+  "stibo": {
+    "role": "Senior Full-Stack Software Engineer · System Design",
+    "groups": [
+      {
+        "heading": "AI-Assisted Engineering",
+        "bullets": [
+          "I use ARTEX to poke holes in our test systems, then patch them before someone else finds them.",
+          "My security work ranges from unsafe frontend routing and risky JavaScript execution on the Java backend to Azure certificates and Keycloak.",
+          "I orchestrate coding agents and write reusable skills, rules, and project instructions in files like CLAUDE.md. I want the next person (or robot) working on my components to know how and why they work."
+        ]
+      },
+      {
+        "heading": "Engineering Foundations",
+        "bullets": [
+          "I build and optimize search systems with Java, Elasticsearch, and React.",
+          "I mentor junior developers and design software architecture.",
+          "I bring backend, DevOps, and deployment teams together across projects."
+        ]
+      }
+    ],
+    "date": "08/2022 – now"
+  },
+  "cern": {
+    "role": "DevOps, System Design",
+    "groups": [
+      {
+        "bullets": [
+          "Author of a new version of CBNG — custom Gradle build tool",
+          "Co-author of Controls Artifact Service — Spring REST service",
+          "Support for Java, Groovy, Kotlin, Bash scripts in legacy applications"
+        ]
+      }
+    ]
+  },
+  "holme": {
+    "role": "Full Stack Web Developer, System Design",
+    "groups": [
+      {
+        "bullets": [
+          "Maintenance and further development of old systems (PHP 5.3)",
+          "Creating automated systems for loans and RKI verification",
+          "Writing custom plugins for WordPress and PrestaShop with PHP 7",
+          "Designing and implementing new websites"
+        ]
+      }
+    ]
+  },
+  "via": {
+    "title": "ICT Software Engineering",
+    "bullets": [
+      "System architecture",
+      "Agile driven development",
+      "Full-stack Software Engineering"
+    ]
+  },
+  "aarhus": {
+    "title": "Automotive Technology",
+    "bullets": ["ECU programming", "Physics and Mathematics", "Engine design"]
+  },
+  "sections": {
+    "experience": "Experience",
+    "skills": "Skills",
+    "education": "Education",
+    "hobbies": "Hobbies"
+  },
+  "gallery": {
+    "kluska": {
+      "alt": "Krystian relaxing with an orange cat",
+      "caption": "My favorite Project Manager"
+    },
+    "sea": {
+      "alt": "Krystian with arms outstretched above a sunlit bay",
+      "caption": "One day after the release"
+    },
+    "beer": {
+      "alt": "Krystian standing beside a giant wooden barrel",
+      "caption": "One hour after the release"
+    },
+    "iceland": {
+      "alt": "Krystian leaning sideways on the coast of Iceland",
+      "caption": "When your junior accidentally commits to production on Friday at 5 PM"
+    },
+    "cave": {
+      "alt": "Krystian giving two thumbs up in a cave",
+      "caption": "Which backend developer doesn't love his cave?"
+    },
+    "name": "Personal photos",
+    "carousel": "carousel",
+    "failed": "Photo unavailable",
+    "loading": "Loading photo…",
+    "previous": "Previous picture",
+    "next": "Next picture",
+    "position": "Photo {{number}} of {{total}}",
+    "show": "Show photo {{number}}"
+  },
+  "hobbies": {
+    "music": {
+      "label": "Music",
+      "caption": "Ukulele addict"
+    },
+    "gaming": {
+      "label": "Gaming",
+      "caption": "RPG and Strategy"
+    },
+    "hiking": {
+      "label": "Hiking",
+      "caption": "The higher, the better"
+    },
+    "reading": {
+      "label": "Reading",
+      "caption": "Fantasy Escapism"
+    },
+    "coding": {
+      "label": "Coding",
+      "caption": "Side projects forever"
+    },
+    "travel": {
+      "label": "Travel",
+      "caption": "World nomad"
+    },
+    "consciousness": {
+      "label": "Consciousness",
+      "caption": "Philosophy and Psychology"
+    },
+    "nerd": {
+      "label": "Nerd",
+      "caption": "D&D and board games"
+    },
+    "complete": "All constellations lit!",
+    "prompt": "Light up the constellations"
+  },
+  "skills": {
+    "languages": "Languages",
+    "ai": "AI-assisted engineering",
+    "backend": "Backend & data",
+    "web": "Web & apps",
+    "systems": "Systems & tools",
+    "cloud": "Cloud & DevOps",
+    "security": "Security",
+    "ml": "Machine learning"
+  },
+  "navigation": "About sections"
+}

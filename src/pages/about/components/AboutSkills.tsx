@@ -1,10 +1,10 @@
-import { useLanguage } from "../../../shared/language/language";
+import { useTranslation } from "react-i18next";
 import TechnologyBadge from "../../../components/technology-badge/TechnologyBadge";
 import type { Skill } from "../../../shared/technologies/technologyBadges";
 import { techIcons } from "../../../shared/technologies/techIcons";
 
-const groups: Record<string, Skill[]> = {
-  Languages: [
+const groups = {
+  languages: [
     "Java",
     "Kotlin",
     "Groovy",
@@ -14,7 +14,7 @@ const groups: Record<string, Skill[]> = {
     "JavaScript",
     "TypeScript",
   ],
-  "AI-assisted engineering": [
+  ai: [
     "Claude Code",
     "Codex",
     "MCP",
@@ -22,7 +22,7 @@ const groups: Record<string, Skill[]> = {
     "Reusable agent skills",
     "Project rules",
   ],
-  "Backend & data": [
+  backend: [
     "Spring",
     "Elasticsearch",
     "JPA",
@@ -32,7 +32,7 @@ const groups: Record<string, Skill[]> = {
     "Django",
     "SOAP",
   ],
-  "Web & apps": [
+  web: [
     "React",
     "Angular",
     "JQuery",
@@ -43,15 +43,8 @@ const groups: Record<string, Skill[]> = {
     "Android",
     "Unity",
   ],
-  "Systems & tools": [
-    "Linux",
-    "FreeRTOS",
-    "bash",
-    "Shell scripts",
-    "GIT",
-    "Gradle",
-  ],
-  "Cloud & DevOps": [
+  systems: ["Linux", "FreeRTOS", "bash", "Shell scripts", "GIT", "Gradle"],
+  cloud: [
     "Jenkins",
     "Azure Cloud",
     "Google Cloud",
@@ -59,29 +52,19 @@ const groups: Record<string, Skill[]> = {
     "Prometheus",
     "Nginx",
   ],
-  Security: ["ARTEX", "Hermes", "Keycloak", "JWT", "Azure certificates"],
-  "Machine learning": ["Machine learning", "Neural network", "tensorflow"],
-};
+  security: ["ARTEX", "Hermes", "Keycloak", "JWT", "Azure certificates"],
+  ml: ["Machine learning", "Neural network", "tensorflow"],
+} satisfies Record<string, Skill[]>;
 
-const polishGroups: Record<string, string> = {
-  Languages: "Języki programowania",
-  "AI-assisted engineering": "Programowanie z AI",
-  "Backend & data": "Backend i dane",
-  "Web & apps": "Strony i aplikacje",
-  "Systems & tools": "Systemy i narzędzia",
-  "Cloud & DevOps": "Chmura i DevOps",
-  Security: "Bezpieczeństwo",
-  "Machine learning": "Uczenie maszynowe",
-};
 export default function AboutSkills() {
-  const { pl } = useLanguage();
+  const { t } = useTranslation("about");
   return (
     <div className="about-skills">
-      {Object.entries(groups).map(([group, skills]) => (
+      {(Object.keys(groups) as Array<keyof typeof groups>).map((group) => (
         <div className="skill-group" key={group}>
-          <h3>{pl ? (polishGroups[group] ?? group) : group}</h3>
+          <h3>{t(`skills.${group}`)}</h3>
           <ul className="technology-list">
-            {skills.map((key) => (
+            {groups[group].map((key) => (
               <TechnologyBadge
                 key={key}
                 technology={key}

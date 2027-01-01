@@ -35,3 +35,10 @@ it("catches fast swipes before they pass through the edge", () => {
   const body = { ...rock(), x: -23, vx: 220 };
   expect(cardGravity(body, card, 100, 0.05)).toBe(true);
 });
+
+it("catches a growing fossil at the edge and lets it rebound", () => {
+  const body = { ...rock(), x: -18, radius: 30 };
+  expect(cardGravity(body, card, 100, 0.01, true)).toBe(true);
+  body.vx *= -1;
+  expect(cardGravity(body, card, 100, 0.01, true)).toBe(false);
+});

@@ -1,12 +1,32 @@
 import type { Field } from "../../../shared/asteroids/Asteroid";
 import {
   advance,
+  overlaps,
   resolveCollisions,
   swipe,
   visibility,
   type Body,
 } from "../../../shared/asteroids/asteroidPhysics";
 import { cardGravity } from "./cardGravity";
+
+export function revealFossil(element: HTMLElement) {
+  if (
+    element.dataset.core !== "fossil" ||
+    element.hasAttribute("data-revealed")
+  )
+    return false;
+  element.setAttribute("data-revealed", "");
+  return true;
+}
+
+// Choose once per asteroid, including its initial flight. Resizing keeps its core.
+export function assignCore(element: HTMLElement, roll = Math.random()) {
+  element.removeAttribute("data-revealed");
+  if (roll < 0.15) element.dataset.core = "cyan";
+  else if (roll < 0.3) element.dataset.core = "violet";
+  else if (roll < 0.4) element.dataset.core = "fossil";
+  else delete element.dataset.core;
+}
 
 export function startProjectField(
   field: Field,
@@ -22,7 +42,12 @@ export function startProjectField(
     body: { x: 0, y: 0, vx: 0, vy: 0, radius: 0 },
     active: false,
     broken: false,
+    revealed: false,
+    separating: false,
   })).slice(0, compact ? 2 : 6);
+
+  for (const { element } of rocks)
+    if (!element.hasAttribute("data-revealed")) assignCore(element);
 
   let area = { width: 0, height: 0 };
   let origin = { x: 0, y: 0 };
@@ -117,19 +142,35 @@ export function startProjectField(
         continue;
       }
       if (rock.broken) {
+        assignCore(element);
+        rock.revealed = false;
+        rock.separating = false;
+        body.radius = button.firstElementChild!.clientWidth * 0.4;
         launch(body, i, false);
         rock.broken = false;
+      }
+      if (!rock.revealed && element.hasAttribute("data-revealed")) {
+        rock.revealed = true;
+        rock.separating = true;
+        body.radius = button.firstElementChild!.clientWidth * 0.4;
       }
       if (button === document.activeElement && button.matches(":focus-visible"))
         continue;
       rock.active = true;
       for (const card of cards) {
         if (
-          cardGravity(body, card.bounds, scroll, dt) &&
+          cardGravity(body, card.bounds, scroll, dt, rock.revealed) &&
           scroll === previousScroll
         ) {
           rock.shatter();
           rock.active = false;
+          if (!rock.revealed && element.hasAttribute("data-revealed")) {
+            // Send the exposed fossil back into open space along its approach.
+            const speed = Math.hypot(body.vx, body.vy);
+            const rebound = Math.max(50, speed) / speed;
+            body.vx *= -rebound;
+            body.vy *= -rebound;
+          }
           card.element.animate(
             [
               { boxShadow: "0 0 0 1px #91dbff99" },
@@ -141,13 +182,15 @@ export function startProjectField(
         }
       }
       if (rock.active) advance(body, area, dt, cursor);
-      const opacity = visibility(
-        body,
-        heading,
-        36,
-        heading.y + heading.height / 2 - scroll,
-        heading.x + heading.width / 2,
-      );
+      const opacity = rock.revealed
+        ? 1
+        : visibility(
+            body,
+            heading,
+            36,
+            heading.y + heading.height / 2 - scroll,
+            heading.x + heading.width / 2,
+          );
       element.style.setProperty(
         "--position",
         `translate3d(${body.x}px, ${body.y}px, 0)`,
@@ -156,6 +199,18 @@ export function startProjectField(
       button.style.pointerEvents = opacity < 0.3 ? "none" : "";
     }
     previousScroll = scroll;
+    // Two fossils revealed by the same collision must separate before recontact.
+    for (const rock of rocks) {
+      if (!rock.separating) continue;
+      rock.separating = rocks.some(
+        (other) =>
+          other !== rock &&
+          other.separating &&
+          !other.broken &&
+          overlaps(rock.body, other.body),
+      );
+      if (rock.separating) rock.active = false;
+    }
     resolveCollisions(rocks);
     frame = requestAnimationFrame(update);
   }

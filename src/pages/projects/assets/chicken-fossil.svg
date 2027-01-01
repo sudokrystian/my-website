@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="gold" x2=".45" y2="1">
+      <stop stop-color="#fff9cd"/>
+      <stop offset=".32" stop-color="#ffbc36"/>
+      <stop offset=".6" stop-color="#fff5a9"/>
+      <stop offset="1" stop-color="#ee8a16"/>
+    </linearGradient>
+    <radialGradient id="slate">
+      <stop stop-color="#503323"/>
+      <stop offset=".8" stop-color="#221d28"/>
+      <stop offset="1" stop-color="#0e162a"/>
+    </radialGradient>
+    <g id="bones" stroke="url(#gold)" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Tail, spine and neck -->
+      <path d="M37 51Q32 33 16 34L29 46 15 43 33 54 21 55 35 58M31 51Q42 41 59 44Q70 44 66 29"/>
+      <!-- Rib cage and keel -->
+      <path d="M40 47Q35 55 44 62M48 45Q43 56 52 65M56 45Q52 56 60 63M64 44Q76 55 64 63Q44 72 33 55"/>
+      <!-- Folded legs and toes -->
+      <path d="M44 62L37 70 42 79 50 80M42 79L38 83M56 65L63 70 60 78 70 76M60 78L57 82"/>
+    </g>
+  </defs>
+  <path fill="url(#slate)" stroke="url(#gold)" stroke-width="1.4"
+    d="M4 47L12 27 31 16 44 18 58 6 76 9 91 23 97 44 91 59 92 66 75 87 48 94 27 89 9 72Z"/>
+  <path fill="#ffc169" opacity=".22" d="M4 47L12 27 31 16 44 18 27 23 17 31ZM9 72L27 89 48 94 33 84ZM75 87L92 66 91 59 82 71ZM58 6L76 9 91 23 76 15Z"/>
+  <path fill="none" stroke="#ad8053" opacity=".64" d="M7 63L20 66 28 62M44 18L41 26 49 34M91 59L84 54 77 57M48 94L53 86"/>
+  <use href="#bones" y="2" opacity=".32"/>
+  <use href="#bones"/>
+  <!-- Crested skull with a hollow eye socket and a hooked beak -->
+  <path fill="url(#gold)" fill-rule="evenodd"
+    d="M59 27Q52 18 61 19Q63 9 68 18Q77 12 74 23Q79 25 78 31L87 36 76 38Q68 46 65 38Q54 37 59 27ZM65 30a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0Z"/>
+  <path fill="#fff9dc" d="M32 17L34 24 40 26 34 27 32 34 30 27 24 26 30 24ZM79 63L80 67 85 68 80 69 79 74 78 69 73 68 78 67Z"/>
+</svg>

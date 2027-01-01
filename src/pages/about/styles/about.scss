@@ -34,9 +34,15 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       column-gap: 6%;
+      row-gap: 1.8em;
 
       .about-me-block {
         margin-top: 0;
+
+        &:first-child {
+          grid-column: 1 / -1;
+          max-width: 94ch;
+        }
       }
     }
   }
@@ -45,18 +51,19 @@
     position: relative;
     padding-block: 0 clamp(42px, 5vw, 86px);
 
-    &::before {
-      content: "";
+    @media (prefers-reduced-motion: no-preference) {
+      padding-bottom: min(20vw, 146px, max(110px, 16svh));
+    }
+
+    .earth-orbit {
       position: absolute;
+      overflow: clip;
       width: 43%;
       aspect-ratio: 1;
       top: 48%;
       right: -2%;
       translate: 0 -50%;
-      background: url("../assets/earth.webp") center / contain no-repeat;
       mix-blend-mode: lighten;
-      mask-image: radial-gradient(closest-side, black 90%, transparent);
-      opacity: 0.88;
       pointer-events: none;
     }
 
@@ -67,7 +74,7 @@
 
   @media (max-width: 900px) {
     .about-orbit {
-      &::before {
+      .earth-orbit {
         width: min(37vw, 150px);
         top: 72px;
       }

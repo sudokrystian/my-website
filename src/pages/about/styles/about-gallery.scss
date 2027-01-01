@@ -1,6 +1,16 @@
 @use "../../../variables" as *;
 
 .about-gallery {
+  position: relative;
+
+  .kluska-hunt {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+  }
+
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;

@@ -1,4 +1,4 @@
-import { useLanguage } from "../../../shared/language/language";
+import { useTranslation } from "react-i18next";
 import {
   FaBriefcase,
   FaCode,
@@ -10,37 +10,28 @@ import "../styles/about-me-box.scss";
 
 const sections = [
   {
-    id: "experience-div",
-    label: "Experience",
-    polish: "Doświadczenie",
+    id: "experience",
     icon: FaBriefcase,
   },
-  { id: "skills-div", label: "Skills", polish: "Umiejętności", icon: FaCode },
+  { id: "skills", icon: FaCode },
   {
-    id: "education-div",
-    label: "Education",
-    polish: "Wykształcenie",
+    id: "education",
     icon: FaGraduationCap,
   },
   {
-    id: "hobbies-div",
-    label: "Hobbies",
-    polish: "Zainteresowania",
+    id: "hobbies",
     icon: FaGamepad,
   },
-];
+] as const;
 
 export default function AboutMeBox() {
-  const { pl } = useLanguage();
+  const { t } = useTranslation("about");
   return (
-    <nav
-      className="about-me-boxes"
-      aria-label={pl ? "Sekcje strony o mnie" : "About sections"}
-    >
-      {sections.map(({ id, label, polish, icon: Icon }) => (
-        <a key={id} href={`#${id}`}>
+    <nav className="about-me-boxes" aria-label={t("navigation")}>
+      {sections.map(({ id, icon: Icon }) => (
+        <a key={id} href={`#${id}-div`}>
           <Icon aria-hidden="true" />
-          {pl ? polish : label}
+          {t(`sections.${id}`)}
           <FiArrowDown aria-hidden="true" />
         </a>
       ))}

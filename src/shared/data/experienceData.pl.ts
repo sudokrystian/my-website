@@ -1,63 +1,4 @@
-import {
-  experienceSummaries,
-  experienceDetails,
-  educationData,
-  type ExperienceSummary,
-  type ExperienceDetail,
-  type Education,
-} from "./experienceData";
-const summaryCopy: Record<
-  string,
-  Pick<ExperienceSummary, "role" | "groups"> & { date?: string }
-> = {
-  "Stibo Systems": {
-    date: "08/2022 – obecnie",
-    role: "Senior Full-Stack Software Engineer · Projektowanie systemów",
-    groups: [
-      {
-        heading: "Inżynieria wspomagana przez AI",
-        bullets: [
-          "Z pomocą ARTEX szukam dziur w naszych systemach testowych, a potem je łatam, zanim znajdzie je ktoś inny.",
-          "Zajmuję się bezpieczeństwem na różnych poziomach, od routingu we frontendzie i ryzykownego wykonywania JavaScriptu na backendzie w Javie po certyfikaty w Azure i Keycloak.",
-          "Koordynuję pracę agentów programistycznych. Tworzę dla nich umiejętności wielokrotnego użytku, reguły i instrukcje projektowe w plikach takich jak CLAUDE.md. Chcę, żeby kolejny człowiek (albo robot) wiedział, jak działają moje komponenty i dlaczego właśnie tak.",
-        ],
-      },
-      {
-        heading: "Fundamenty inżynierii oprogramowania",
-        bullets: [
-          "Tworzę i optymalizuję systemy wyszukiwania, korzystając z Javy, Elasticsearch i Reacta.",
-          "Pomagam młodszym programistom i projektuję architekturę rozwiązań.",
-          "Dbam o współpracę zespołów backendowych, DevOps i wdrożeniowych.",
-        ],
-      },
-    ],
-  },
-  CERN: {
-    role: "DevOps i projektowanie systemów",
-    groups: [
-      {
-        bullets: [
-          "Stworzyłem nową wersję CBNG, narzędzia do budowania projektów opartego na Gradle.",
-          "Współtworzyłem Controls Artifact Service, usługę REST w Springu.",
-          "Utrzymywałem starsze aplikacje i skrypty w Javie, Groovym, Kotlinie i Bashu.",
-        ],
-      },
-    ],
-  },
-  "Holme Gruppen ASP": {
-    role: "Full Stack Web Developer · Projektowanie systemów",
-    groups: [
-      {
-        bullets: [
-          "Utrzymywałem i rozwijałem starsze systemy w PHP 5.3.",
-          "Automatyzowałem obsługę pożyczek i weryfikację w rejestrze RKI.",
-          "Pisałem w PHP 7 własne wtyczki do WordPressa i PrestaShop.",
-          "Projektowałem i tworzyłem strony internetowe.",
-        ],
-      },
-    ],
-  },
-};
+import { experienceDetails, type ExperienceDetail } from "./experienceData";
 const detailCopy: Record<
   string,
   Pick<ExperienceDetail, "role" | "sections"> & { date?: string }
@@ -161,35 +102,9 @@ const detailCopy: Record<
     ],
   },
 };
-const educationCopy: Record<string, Pick<Education, "title" | "bullets">> = {
-  "VIA Horsens": {
-    title: "Inżynieria oprogramowania ICT",
-    bullets: [
-      "Architektura systemów",
-      "Wytwarzanie oprogramowania w metodykach zwinnych",
-      "Programowanie full stack",
-    ],
-  },
-  "Erhvervsakademi Aarhus": {
-    title: "Technika motoryzacyjna",
-    bullets: [
-      "Programowanie sterowników ECU",
-      "Fizyka i matematyka",
-      "Projektowanie silników",
-    ],
-  },
-};
 export const polishExperience = {
-  experienceSummaries: experienceSummaries.map((entry) => ({
-    ...entry,
-    ...summaryCopy[entry.company],
-  })),
   experienceDetails: experienceDetails.map((entry) => ({
     ...entry,
     ...detailCopy[entry.id],
-  })),
-  educationData: educationData.map((entry) => ({
-    ...entry,
-    ...educationCopy[entry.school],
   })),
 };
