@@ -4,30 +4,35 @@
   "orbit": "Statek na orbicie {{body}}",
   "levels": {
     "moon": {
+      "body": "Księżyc",
       "name": "Pierwszy lot",
       "orbit": "Księżyca",
       "collision": "Księżycem",
       "gravity": "Księżyc"
     },
     "mars": {
+      "body": "Mars",
       "name": "Orbita Marsa",
       "orbit": "Marsa",
       "collision": "Marsem",
       "gravity": "Mars / Księżyc"
     },
     "jupiter": {
+      "body": "Jowisz",
       "name": "Pierwszy kontakt",
       "orbit": "Jowisza",
       "collision": "Jowiszem",
       "gravity": "Jowisz / Księżyc"
     },
     "saturn": {
+      "body": "Saturn",
       "name": "Pierścienie uboju drobiu",
       "orbit": "Saturna",
       "collision": "Saturnem",
       "gravity": "Saturn / Księżyc"
     },
     "uranus": {
+      "body": "Uran",
       "name": "Kurczaki GMO",
       "orbit": "Urana",
       "collision": "Uranem",

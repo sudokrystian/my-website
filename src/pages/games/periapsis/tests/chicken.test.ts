@@ -1,4 +1,4 @@
-import { shoot } from "../game/spitfire";
+import { fireTick, lockTick, predictTarget, shoot } from "../game/spitfire";
 import {
   chickenPosition,
   createChicken,
@@ -48,6 +48,45 @@ it("loops the wingbeat on flight ticks and holds the first pose for reduced moti
 });
 
 describe("Captain Spitfire", () => {
+  it("catches a coasting pilot but misses a short downward burn after locking", () => {
+    const squawk = new Audio();
+    const impact = new Audio();
+    squawk.pause = impact.pause = vi.fn();
+    squawk.muted = impact.muted = true;
+    const captain = createChicken(squawk, impact, "spitfire");
+    function firstPass(burnAt: number) {
+      captain.reset();
+      const ship = launch(
+        theGoldenGoose.gravityScale,
+        theGoldenGoose.insertionSpeed,
+      );
+      for (let tick = 0; tick < 6 / dt; tick++) {
+        const before = { ...ship };
+        const dodge = tick >= burnAt && tick < burnAt + 0.2 / dt;
+        step(ship, 0, dodge ? fullThrust : 0);
+        if (captain.spitHits(before, ship)) return tick;
+        captain.tick(ship);
+      }
+      return null;
+    }
+    expect(firstPass(Infinity)).toBeGreaterThan(fireTick);
+    expect(firstPass(lockTick + 12)).toBeNull();
+    expect(firstPass(fireTick + 12)).toBeNull();
+  });
+
+  it("gives a nearby ship no extra lead and leaves its live orbit untouched", () => {
+    const ship = launch(
+      theGoldenGoose.gravityScale,
+      theGoldenGoose.insertionSpeed,
+    );
+    const before = { ...ship };
+    const release = { ...ship };
+    for (let i = lockTick; i < fireTick; i++) step(release);
+    const target = predictTarget({ x: release.x + 55, y: release.y }, ship);
+    expect(target).toMatchObject({ x: release.x, y: release.y });
+    expect(ship).toEqual(before);
+  });
+
   it("plays one spit per release and stops it on pause or restart", () => {
     const squawk = new Audio();
     const impact = new Audio();
@@ -291,6 +330,23 @@ describe("Lord of the Wings", () => {
     for (const point of [horizontal, diagonal]) {
       expect(birds.hits(point, point, 780)).toBe(true);
     }
+  });
+
+  it("only forecasts birds currently in view on a narrow screen", () => {
+    const { birds } = setup();
+    const view = () => birds.forecast(300, ({ x }) => Math.abs(x) < 300);
+    const crossing = { x: 0, y: -126 };
+    const dive = divePosition(6 / dt)!;
+    expect(birds.hits(crossing, crossing, 300, 4 / dt, view())).toBe(false);
+    for (let i = 0; i < 4 / dt; i++) birds.tick();
+    expect(birds.hits(crossing, crossing, 300, 0, view())).toBe(true);
+    expect(birds.hits(dive, dive, 300, 2 / dt, view())).toBe(false);
+    for (let i = 0; i < 2 / dt; i++) birds.tick();
+    expect(birds.hits(dive, dive, 300, 0, view())).toBe(true);
+    for (let i = 0; i < 1 / dt; i++) birds.tick();
+    const next = divePosition(13 / dt)!;
+    expect(birds.hits(next, next, 300, 6 / dt)).toBe(true);
+    expect(birds.hits(next, next, 300, 6 / dt, view())).toBe(false);
   });
 
   it("plays one sound per dive, clears the wreck and restarts the schedule", () => {

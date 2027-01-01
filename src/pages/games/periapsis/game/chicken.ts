@@ -1,8 +1,16 @@
-import { dt, launch, radius, step } from "./physics";
+import { dt, launch, radius, step, type Ship } from "./physics";
 import type { Course } from "./course";
 import { drawFeathers } from "../rendering/feathers";
 import { captainFrame, drawCharge, drawSpit } from "../rendering/spitfire";
-import { fireTick, puffStart, shoot, spitRadius, type Shot } from "./spitfire";
+import {
+  fireTick,
+  lockTick,
+  predictTarget,
+  puffStart,
+  shoot,
+  spitRadius,
+  type Shot,
+} from "./spitfire";
 import {
   createChickenSprite,
   frames,
@@ -85,6 +93,7 @@ export function tickChicken(state: ReturnType<typeof crossing>) {
 }
 
 type Point = { x: number; y: number };
+type Forecast = { primary: number; secondary: number };
 
 // Extend only the ends of a crossing so the timing at the gates stays fixed.
 function crossingX(x: number, halfPath: number, halfWidth: number) {
@@ -215,6 +224,7 @@ export function createChicken(
 ) {
   const captain = pattern === "spitfire";
   let shot: Shot | undefined;
+  let lockedTarget: Point | undefined;
   let aim = 0;
   const { drawSprite } = createChickenSprite(size);
   const spitfire = captain ? createChickenSprite(108, true) : null;
@@ -285,11 +295,40 @@ export function createChicken(
       silence();
       state = crossing(0, pattern, dives);
       shot = undefined;
+      lockedTarget = undefined;
       aim = 0;
     },
-    // Both the dotted trajectory and live flight check the same paths.
-    hits(from: Point, to: Point, halfWidth: number, ahead = 0) {
+    // Limit predictions to the current pass of each visible bird. A later
+    // spawn on the same path must not inherit the previous bird's warning.
+    forecast(halfWidth: number, visible: (point: Point) => boolean): Forecast {
+      const bird = chickenPosition(state, halfWidth);
+      const primary = bird && visible(bird) ? flightTicks - state.tick : 0;
+      let secondary = 0;
+      if (flock) {
+        const dive = divePosition(state.tick);
+        if (dive && visible(dive)) secondary = -timeSinceImpact(state.tick);
+      } else if (captain) {
+        const tick = wingmanTick();
+        const wingman = uranusWingman(tick, halfWidth);
+        if (wingman && visible(wingman)) {
+          const end = wingman.diving
+            ? crashTick
+            : flybyCenter + flightTicks / 2;
+          secondary = end - tick;
+        }
+      }
+      return { primary, secondary };
+    },
+    // Live collisions always check every bird, regardless of camera position.
+    hits(
+      from: Point,
+      to: Point,
+      halfWidth: number,
+      ahead = 0,
+      forecast?: Forecast,
+    ) {
       if (
+        (!forecast || ahead < forecast.primary) &&
         hitsChicken(
           from,
           to,
@@ -298,6 +337,7 @@ export function createChicken(
         )
       )
         return true;
+      if (forecast && ahead >= forecast.secondary) return false;
       if (captain) {
         const tick = wingmanTick() + ahead;
         return hitsChicken(
@@ -328,7 +368,7 @@ export function createChicken(
     get charging() {
       return captain && state.tick >= puffStart && state.tick < fireTick;
     },
-    tick(ship?: Point) {
+    tick(ship?: Point | Ship) {
       if (tickChicken(state)) play(squawk);
       if (captain) {
         const tick = wingmanTick();
@@ -337,16 +377,25 @@ export function createChicken(
         if (tick === crashTick) play(impact);
         if (state.tick === 0) {
           shot = undefined;
+          lockedTarget = undefined;
           aim = 0;
         }
         if (ship && state.tick >= puffStart && state.tick <= fireTick) {
           const point = chickenPosition(state, 0)!;
-          const target = Math.atan2(point.y - ship.y, point.x - ship.x);
+          if (state.tick === lockTick && "mu" in ship) {
+            const origin = chickenPosition(state, 0, fireTick - lockTick)!;
+            lockedTarget = predictTarget(origin, ship);
+          }
+          const targetPoint = lockedTarget ?? ship;
+          const target = Math.atan2(
+            point.y - targetPoint.y,
+            point.x - targetPoint.x,
+          );
           const delta = target - aim;
           const turn = Math.atan2(Math.sin(delta), Math.cos(delta));
           aim += turn * (state.tick === fireTick ? 1 : 0.15);
           if (state.tick === fireTick) {
-            shot = shoot(point, ship);
+            shot = shoot(point, targetPoint);
             if (spit) play(spit);
           }
         } else if (state.tick > fireTick + 12) aim *= 0.93;

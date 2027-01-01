@@ -48,6 +48,7 @@ it("keeps Polish instructions, planet names and scores through the campaign", ()
     "/games?lang=pl",
   );
   fireEvent.click(screen.getByText("Kosmiczne kurczaki atakują!"));
+  expect(screen.getByRole("heading", { name: "Księżyc" })).toBeVisible();
   const flight = vi.mocked(fly).mock.lastCall!;
   expect(flight[4].warnings.drag).toBe("⚠ Opór atmosfery");
   finish("victory", 460);
@@ -55,6 +56,7 @@ it("keeps Polish instructions, planet names and scores through the campaign", ()
   expect(screen.getByText("1 poziom")).toBeVisible();
   expect(screen.queryByText(/Świetny lot/)).not.toBeInTheDocument();
   fireEvent.click(screen.getByText("Lecimy dalej · Orbita Marsa →"));
+  expect(screen.getByRole("heading", { name: "Mars" })).toBeVisible();
   expect(screen.getByLabelText("Statek na orbicie Marsa")).toBeVisible();
   expect(screen.getByText("1,10×")).toBeVisible();
   finish("planet");
@@ -85,6 +87,7 @@ it("briefs pilots on Saturn and ranks all five levels after Uranus", () => {
   expect(screen.getByRole("note")).toHaveTextContent("chickens’ home planet");
   expect(screen.getByRole("note")).toHaveTextContent("failed experiments");
   fireEvent.click(screen.getByText("Onward to GMO Chickens →"));
+  expect(screen.getByRole("heading", { name: "Uranus" })).toBeVisible();
   finish("victory", 1834);
   expect(screen.getByText("GMO Chickens").nextElementSibling).toHaveTextContent(
     "0:18.34",
@@ -95,6 +98,7 @@ it("briefs pilots on Saturn and ranks all five levels after Uranus", () => {
   expect(screen.getByText("5 levels")).toBeVisible();
   expect(loadScores()[0].times).toEqual([460, 620, 1040, 922, 1834]);
   fireEvent.click(screen.getByText("New run"));
+  expect(screen.getByRole("heading", { name: "Moon" })).toBeVisible();
   finish("victory", 450);
   expect(
     screen.getByText("First Flight · 0:04.50 · Total 0:04.50"),

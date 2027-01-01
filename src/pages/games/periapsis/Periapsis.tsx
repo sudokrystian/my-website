@@ -157,7 +157,7 @@ export default function Periapsis() {
       <div className="flight-frame" aria-hidden="true" />
       <header>
         <div>
-          <h1>{gameTitle}</h1>
+          <h1>{started ? current.body : gameTitle}</h1>
           <small>{title}</small>
         </div>
         <nav>

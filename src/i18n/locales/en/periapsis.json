@@ -4,30 +4,35 @@
   "orbit": "Spacecraft orbiting {{body}}",
   "levels": {
     "moon": {
+      "body": "Moon",
       "name": "First Flight",
       "orbit": "the Moon",
       "collision": "the Moon",
       "gravity": "Moon baseline"
     },
     "mars": {
+      "body": "Mars",
       "name": "Martian Orbit",
       "orbit": "Mars",
       "collision": "Mars",
       "gravity": "Mars vs Moon"
     },
     "jupiter": {
+      "body": "Jupiter",
       "name": "First Contact",
       "orbit": "Jupiter",
       "collision": "Jupiter",
       "gravity": "Jupiter vs Moon"
     },
     "saturn": {
+      "body": "Saturn",
       "name": "Lord of the Wings",
       "orbit": "Saturn",
       "collision": "Saturn",
       "gravity": "Saturn vs Moon"
     },
     "uranus": {
+      "body": "Uranus",
       "name": "GMO Chickens",
       "orbit": "Uranus",
       "collision": "Uranus",

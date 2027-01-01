@@ -320,6 +320,12 @@ export function fly(
     if (course.body === "Saturn")
       drawSaturnForeground(c, radius, ticks * dt, reducedMotion.matches);
     const future = { ...ship };
+    const forecast = chicken?.forecast(
+      halfWidth,
+      ({ x, y }) =>
+        Math.abs(x * scale + offsetX) < width / 2 &&
+        Math.abs(y * scale + offsetY) < height / 2,
+    );
     c.beginPath();
     c.moveTo(ship.x, ship.y);
     const previousPosition = { x: 0, y: 0 };
@@ -333,7 +339,7 @@ export function fly(
         future.crashed = true;
       } else if (
         !predicted &&
-        chicken?.hits(previousPosition, future, halfWidth, i)
+        chicken?.hits(previousPosition, future, halfWidth, i, forecast)
       ) {
         predicted = "chicken";
         future.crashed = true;

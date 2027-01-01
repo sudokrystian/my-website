@@ -23,7 +23,7 @@ it.each(["en", "pl"] as const)(
     const messages = pl
       ? [
           "Ziemia →",
-          "404 Brak Ziemi",
+          "404 Nie znaleziono Ziemi",
           "git checkout ziemia",
           "Na mojej planecie działa!",
         ]
