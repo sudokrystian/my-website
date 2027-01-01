@@ -1,4 +1,15 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
+
+function DefaultFallback() {
+  const { t } = useTranslation("common");
+  return (
+    <div style={{ padding: "2rem", textAlign: "center" }}>
+      <h2>{t("error.title")}</h2>
+      <p>{t("error.recovery")}</p>
+    </div>
+  );
+}
 
 interface Props {
   children: React.ReactNode;
@@ -21,14 +32,7 @@ class ErrorBoundary extends React.Component<Props, State> {
 
   render() {
     if (this.state.hasError) {
-      return (
-        this.props.fallback ?? (
-          <div style={{ padding: "2rem", textAlign: "center" }}>
-            <h2>Something went wrong.</h2>
-            <p>Try refreshing the page.</p>
-          </div>
-        )
-      );
+      return this.props.fallback ?? <DefaultFallback />;
     }
     return this.props.children;
   }

@@ -6,7 +6,10 @@
     "open": "Otwórz menu",
     "close": "Zamknij menu",
     "language": "Język",
-    "languages": { "en": "English", "pl": "Polski" },
+    "languages": {
+      "en": "English",
+      "pl": "Polski"
+    },
     "home": "Start",
     "about": "O mnie",
     "experience": "Doświadczenie",
@@ -15,8 +18,24 @@
     "contact": "Kontakt"
   },
   "breakAsteroid": "Rozbij asteroidę nr {{number}}",
+  "notFound": "Nie znaleziono strony.",
+  "error": {
+    "title": "Coś poszło nie tak.",
+    "recovery": "Spróbuj odświeżyć stronę."
+  },
   "gameError": {
     "title": "Gra przestała działać.",
     "recovery": "Odśwież stronę, żeby zagrać ponownie."
+  },
+  "technologyBadges": {
+    "agentOrchestration": "Orkiestracja agentów",
+    "agentSkills": "Umiejętności agentów",
+    "projectRules": "Reguły projektu",
+    "azureCertificates": "Certyfikaty Azure",
+    "machineLearning": "Uczenie maszynowe",
+    "neuralNetwork": "Sieć neuronowa",
+    "neuralNetworkTitle": "Sieć neuronowa",
+    "shellScripts": "Skrypty powłoki",
+    "gradlePlugins": "Wtyczki Gradle"
   }
 }

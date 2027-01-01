@@ -4,5 +4,5 @@ export const gravityScale = {
   mars: 1.1,
   jupiter: 1.5,
   saturn: 1.25,
-  uranus: 1,
+  uranus: 1.22,
 };

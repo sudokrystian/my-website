@@ -6,7 +6,10 @@
     "open": "Open menu",
     "close": "Close menu",
     "language": "Language",
-    "languages": { "en": "English", "pl": "Polski" },
+    "languages": {
+      "en": "English",
+      "pl": "Polski"
+    },
     "home": "Home",
     "about": "About",
     "experience": "Work experience",
@@ -15,8 +18,24 @@
     "contact": "Contact"
   },
   "breakAsteroid": "Break asteroid {{number}}",
+  "notFound": "Error, website doesn't exist",
+  "error": {
+    "title": "Something went wrong.",
+    "recovery": "Try refreshing the page."
+  },
   "gameError": {
     "title": "The game crashed.",
     "recovery": "Try refreshing the page to play again."
+  },
+  "technologyBadges": {
+    "agentOrchestration": "Agent orchestration",
+    "agentSkills": "Reusable agent skills",
+    "projectRules": "Project rules",
+    "azureCertificates": "Azure certificates",
+    "machineLearning": "Machine learning",
+    "neuralNetwork": "Neural network",
+    "neuralNetworkTitle": "Neural Network",
+    "shellScripts": "Shell scripts",
+    "gradlePlugins": "Gradle plugins"
   }
 }

@@ -1,10 +1,8 @@
-import { useLanguage } from "../../shared/language/language";
+import { useTranslation } from "react-i18next";
 
 const Error = () => {
-  const { pl } = useLanguage();
-  return (
-    <h1>{pl ? "Nie znaleziono strony." : "Error, website doesn't exist"}</h1>
-  );
+  const { t } = useTranslation("common");
+  return <h1>{t("notFound")}</h1>;
 };
 
 export default Error;

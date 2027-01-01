@@ -1,25 +1,19 @@
-import { experienceDetails } from "./experienceData";
-import { polishExperience } from "./experienceData.pl";
 import projects from "./projectData";
-import { polishProjects } from "./projectData.pl";
+import { resources } from "../../i18n";
 
-it("provides Polish copy for every project without changing its links or order", () => {
-  expect(polishProjects.map(({ id }) => id)).toEqual(
-    projects.map(({ id }) => id),
-  );
-  projects.forEach((project, index) => {
-    const translated = polishProjects[index];
-    expect(translated.projectUrl).toBe(project.projectUrl);
-    expect(translated.summary).not.toBe(project.summary);
-    expect(translated.projectDescription).not.toBe(project.projectDescription);
-  });
+it("keeps a unique public ID and translation key for each project", () => {
+  expect(new Set(projects.map(({ id }) => id)).size).toBe(projects.length);
+  const keys = projects.map(({ key }) => key).sort();
+  for (const locale of Object.values(resources)) {
+    expect(Object.keys(locale.projects.items).sort()).toEqual(keys);
+  }
 });
 
-it("covers every company and school in the Polish timeline", () => {
-  experienceDetails.forEach((job, index) => {
-    const translated = polishExperience.experienceDetails[index];
-    expect(translated.id).toBe(job.id);
-    expect(translated.sections).toHaveLength(job.sections.length);
-    expect(translated.sections).not.toEqual(job.sections);
+it("provides Polish summaries and descriptions for every project", () => {
+  projects.forEach(({ key }) => {
+    const english = resources.en.projects.items[key];
+    const polish = resources.pl.projects.items[key];
+    expect(polish.summary).not.toBe(english.summary);
+    expect(polish.description).not.toBe(english.description);
   });
 });

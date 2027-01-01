@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useLanguage } from "../../shared/language/language";
 import type { CSSProperties } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
@@ -7,7 +8,9 @@ import TechnologyBadge from "../technology-badge/TechnologyBadge";
 import "./project-card.scss";
 
 export default function ProjectCard({ project }: { project: ProjectData }) {
-  const { pl, url } = useLanguage();
+  const { url } = useLanguage();
+  const { t } = useTranslation("projects");
+  const { title, summary } = t(`items.${project.key}`, { returnObjects: true });
   const titleId = `project-title-${project.id}`;
   return (
     <Link
@@ -18,22 +21,15 @@ export default function ProjectCard({ project }: { project: ProjectData }) {
       style={{ "--project-accent": project.accent } as CSSProperties}
     >
       <div className="project-preview">
-        <img
-          src={project.projectImage}
-          alt={project.projectTitle}
-          loading="lazy"
-        />
+        <img src={project.projectImage} alt={title} loading="lazy" />
       </div>
       <div className="project-info">
         <h2 id={titleId}>
-          {project.projectTitle}
+          {title}
           <FiArrowUpRight aria-hidden="true" />
         </h2>
-        <p>{project.summary}</p>
-        <ul
-          className="technology-list"
-          aria-label={pl ? "Technologie" : "Technologies"}
-        >
+        <p>{summary}</p>
+        <ul className="technology-list" aria-label={t("technologies")}>
           {project.projectTechnologies.map((technology) => (
             <TechnologyBadge key={technology} technology={technology} />
           ))}

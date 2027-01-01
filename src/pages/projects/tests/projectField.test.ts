@@ -24,8 +24,8 @@ it("keeps the crystal and fossil ranges exclusive and clears the core on respawn
   expect(asteroid.dataset.core).toBe("violet");
   assignCore(asteroid, 0.3);
   expect(asteroid.dataset.core).toBe("fossil");
-  assignCore(asteroid, 0.3499);
+  assignCore(asteroid, 0.3999);
   expect(asteroid.dataset.core).toBe("fossil");
-  assignCore(asteroid, 0.35);
+  assignCore(asteroid, 0.4);
   expect(asteroid.dataset.core).toBeUndefined();
 });

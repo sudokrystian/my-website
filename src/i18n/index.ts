@@ -1,14 +1,42 @@
 import aboutEn from "./locales/en/about.json";
 import aboutPl from "./locales/pl/about.json";
 import { createInstance } from "i18next";
+import booksEn from "./locales/en/books.json";
+import booksPl from "./locales/pl/books.json";
 import commonEn from "./locales/en/common.json";
 import commonPl from "./locales/pl/common.json";
+import contactEn from "./locales/en/contact.json";
+import contactPl from "./locales/pl/contact.json";
+import experienceEn from "./locales/en/experience.json";
+import experiencePl from "./locales/pl/experience.json";
+import gamesEn from "./locales/en/games.json";
+import gamesPl from "./locales/pl/games.json";
 import homeEn from "./locales/en/home.json";
 import homePl from "./locales/pl/home.json";
+import projectsEn from "./locales/en/projects.json";
+import projectsPl from "./locales/pl/projects.json";
 
 export const resources = {
-  en: { common: commonEn, home: homeEn, about: aboutEn },
-  pl: { common: commonPl, home: homePl, about: aboutPl },
+  en: {
+    common: commonEn,
+    home: homeEn,
+    about: aboutEn,
+    experience: experienceEn,
+    projects: projectsEn,
+    books: booksEn,
+    games: gamesEn,
+    contact: contactEn,
+  },
+  pl: {
+    common: commonPl,
+    home: homePl,
+    about: aboutPl,
+    experience: experiencePl,
+    projects: projectsPl,
+    books: booksPl,
+    games: gamesPl,
+    contact: contactPl,
+  },
 };
 
 export type Language = keyof typeof resources;

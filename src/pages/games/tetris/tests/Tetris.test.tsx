@@ -1,3 +1,5 @@
+import { I18nextProvider } from "react-i18next";
+import { createI18n, type Language } from "../../../../i18n";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Tetris from "../Tetris";
@@ -15,6 +17,30 @@ afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();
   vi.mocked(randomTetromino).mockReset();
+});
+
+function renderTetris(language: Language = "en") {
+  return render(
+    <MemoryRouter>
+      <I18nextProvider i18n={createI18n(language)}>
+        <Tetris />
+      </I18nextProvider>
+    </MemoryRouter>,
+  );
+}
+
+it("localizes the preview, controls and pause state in Polish", () => {
+  vi.useFakeTimers();
+  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  vi.mocked(randomTetromino).mockReturnValue(TETROMINOS[1]);
+  renderTetris("pl");
+  expect(screen.getByRole("img", { name: "Następny klocek: O" })).toBeVisible();
+  expect(screen.getByRole("button", { name: "Zrzuć" })).toHaveTextContent(
+    "Spacja",
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Pauza" }));
+  expect(screen.getByRole("status")).toHaveTextContent("Pauza");
+  expect(screen.getByTitle("Wznów (P)")).toBeEnabled();
 });
 
 function dropAt(offset: number) {
@@ -36,11 +62,7 @@ it("plays the previewed pieces, counts cleared lines and resets on restart", () 
     .mockReturnValueOnce(bar)
     .mockReturnValue(square);
 
-  render(
-    <MemoryRouter>
-      <Tetris />
-    </MemoryRouter>,
-  );
+  renderTetris();
 
   // Two bars and a square fill the bottom row.
   expect(screen.getByRole("img", { name: "Next piece: I" })).toBeVisible();
@@ -62,11 +84,7 @@ it("speeds up after ten lines and restores the original speed on restart", () =>
   vi.useFakeTimers();
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   vi.mocked(randomTetromino).mockReturnValue(TETROMINOS[1]);
-  const { container } = render(
-    <MemoryRouter>
-      <Tetris />
-    </MemoryRouter>,
-  );
+  const { container } = renderTetris();
   const counters = screen.getByRole("group", { name: "Game stats" });
 
   // Five squares fill two rows at a time.
@@ -94,11 +112,7 @@ it("freezes the board during a break and resumes without catching up", () => {
   vi.useFakeTimers();
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   vi.mocked(randomTetromino).mockReturnValue(TETROMINOS[2]);
-  const { container } = render(
-    <MemoryRouter>
-      <Tetris />
-    </MemoryRouter>,
-  );
+  const { container } = renderTetris();
   const blocks = () =>
     Array.from(container.querySelectorAll(".tetris-board > div")).flatMap(
       (cell, index) => (cell.classList.contains("block") ? [index] : []),

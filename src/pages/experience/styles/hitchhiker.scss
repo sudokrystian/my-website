@@ -1,0 +1,171 @@
+.experience-sky {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hitchhiker {
+  position: relative;
+  flex: none;
+  width: clamp(178px, 19vw, 254px);
+  aspect-ratio: 5 / 3;
+  height: auto;
+  container-type: inline-size;
+  padding: 0;
+  margin: 0 3% 0 0;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &:hover {
+    background: transparent;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #87e4ff;
+  }
+
+  .space-suit {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 60%;
+    width: round(60%, 1px);
+    aspect-ratio: 1;
+    z-index: 1;
+    pointer-events: none;
+    background: url("../assets/hitchhiker.webp") 0 0 / 800% 800% no-repeat;
+    filter: drop-shadow(0 3px 6px #050c21aa);
+  }
+
+  .placard {
+    position: absolute;
+    inset: 27% 0 31% 50%;
+    perspective: 400px;
+    rotate: -5deg;
+    filter: drop-shadow(1px 3px 3px #01092499);
+
+    > span {
+      display: block;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+  }
+
+  [data-sign] {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    padding-left: 5%;
+    backface-visibility: hidden;
+    clip-path: polygon(0 4%, 31% 1%, 33% 4%, 34% 1%, 98% 0, 100% 9%, 99% 86%, 96% 98%, 54% 100%, 53% 96%, 52% 100%, 1% 98%);
+    background:
+      linear-gradient(95deg, transparent 48%, #79441829 50%, #fff4bf44 51%, transparent 53%),
+      repeating-linear-gradient(90deg, #874f1a10 0 1px, transparent 1px 3px),
+      linear-gradient(155deg, #edc78d, #d4a36a 68%, #b17a44);
+    box-shadow: inset 0 -3px #754b2d8c;
+    color: #281c22;
+    font: 850 5.9cqw/1.08 system-ui, sans-serif;
+    letter-spacing: -0.035em;
+    white-space: pre;
+    text-align: center;
+
+    &[aria-hidden] {
+      transform: rotateX(180deg);
+    }
+  }
+
+  [data-sign="earth"] {
+    text-transform: uppercase;
+    font: italic 1000 9cqw/1 system-ui, sans-serif;
+  }
+
+  [data-sign="checkout"] {
+    font: bold 6.1cqw/1.1 monospace;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hitchhike 12s ease-in-out infinite alternate;
+
+    .space-suit {
+      animation: astronaut-wave 9s 800ms infinite;
+    }
+
+    &:is(:focus-visible, :active) {
+      animation-play-state: paused;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        animation-play-state: paused;
+      }
+    }
+
+    // Touch browsers can keep :hover active even after a second tap.
+    @media (hover: none) {
+      &[data-touch-paused="true"] {
+        animation-play-state: paused;
+      }
+    }
+
+    .turning {
+      animation: flip-placard 480ms ease-in-out;
+    }
+  }
+}
+
+// Eight rows of eight Blender poses. Play for 2.16s, then hold the resting pose.
+@keyframes astronaut-wave {
+  @for $row from 0 through 7 {
+    #{$row * 3%} {
+      background-position: 0 calc(100% * #{$row} / 7);
+      animation-timing-function: steps(7, jump-end);
+    }
+    #{$row * 3% + 2.625%} {
+      background-position: 100% calc(100% * #{$row} / 7);
+      animation-timing-function: step-end;
+    }
+  }
+  24%, 100% { background-position: 0 0; }
+}
+
+@keyframes hitchhike {
+  0% { transform: translate(-4%, 3%) rotate(-5deg); }
+  50% { transform: translate(calc(var(--travel, -95%) / 2), -3%) rotate(5deg); }
+  100% { transform: translate(var(--travel, -95%), 2%) rotate(-3deg); }
+}
+
+@keyframes flip-placard {
+  from { transform: rotateX(-180deg); }
+  to { transform: rotateX(0); }
+}
+
+@media (max-width: 840px) {
+  .hitchhiker {
+    margin: 0;
+    animation-duration: 6s;
+    --travel: -10%;
+  }
+}
+
+@media (max-width: 620px) {
+  .hitchhiker {
+    width: 206px;
+    --travel: max(-80%, calc(100% - 86vw));
+    animation-duration: 9s;
+  }
+  .experience-page .experience-sky {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+    padding-bottom: 16px;
+
+    .orbit-title {
+      align-self: flex-start;
+      padding-bottom: 8px;
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "metaTitle": "Kontakt",
+  "description": "Skontaktuj się ze mną przez LinkedIn, WhatsApp lub Messenger.",
+  "heading": "Kontakt",
+  "intro": "Masz pytanie, ciekawy projekt albo po prostu chcesz się przywitać?",
+  "reply": "Odpiszę, jak tylko będę mógł.",
+  "phone": {
+    "status": "Nawiązano połączenie",
+    "alt": "Uśmiechnięty Krystian ze słuchawką telefonu w budce telefonicznej",
+    "heading": "Zaawansowana technologia komunikacyjna",
+    "caption": "Działa nawet wtedy, gdy satelity zawodzą.",
+    "location": "Krystian · Ziemia"
+  },
+  "transmission": {
+    "incoming": "Odbiór transmisji",
+    "decoding": "Dekodowanie…",
+    "lost": "Utracono sygnał",
+    "origin": "Źródło nieznane"
+  }
+}

@@ -1,21 +1,23 @@
-import { useLanguage } from "../../shared/language/language";
+import type { resources } from "../../i18n";
+import { useTranslation } from "react-i18next";
 import {
   getTechnologyBadge,
   type Technology,
 } from "../../shared/technologies/technologyBadges";
 import "./technology-badge.scss";
 
-const polishLabels: Record<string, string> = {
-  "Agent orchestration": "Orkiestracja agentów",
-  "Reusable agent skills": "Umiejętności agentów",
-  "Project rules": "Reguły projektu",
-  "Azure certificates": "Certyfikaty Azure",
-  "Machine learning": "Uczenie maszynowe",
-  "Neural network": "Sieć neuronowa",
-  "Neural Network": "Sieć neuronowa",
-  "Shell scripts": "Skrypty powłoki",
-  "Gradle plugins": "Wtyczki Gradle",
-};
+type BadgeKey = keyof typeof resources.en.common.technologyBadges;
+const labelKeys = new Map<string, BadgeKey>([
+  ["Agent orchestration", "agentOrchestration"],
+  ["Reusable agent skills", "agentSkills"],
+  ["Project rules", "projectRules"],
+  ["Azure certificates", "azureCertificates"],
+  ["Machine learning", "machineLearning"],
+  ["Neural network", "neuralNetwork"],
+  ["Neural Network", "neuralNetworkTitle"],
+  ["Shell scripts", "shellScripts"],
+  ["Gradle plugins", "gradlePlugins"],
+]);
 type TechnologyBadgeProps = {
   technology: Technology;
   label?: string;
@@ -25,7 +27,8 @@ export default function TechnologyBadge({
   technology,
   label = technology,
 }: TechnologyBadgeProps) {
-  const { pl } = useLanguage();
+  const { t } = useTranslation("common", { keyPrefix: "technologyBadges" });
+  const key = labelKeys.get(label);
   const badge = getTechnologyBadge(technology);
   return (
     <li className="technology-badge">
@@ -34,7 +37,7 @@ export default function TechnologyBadge({
       ) : (
         <badge.icon color={badge.color} aria-hidden="true" />
       )}
-      {pl ? (polishLabels[label] ?? label) : label}
+      {key ? t(key) : label}
     </li>
   );
 }

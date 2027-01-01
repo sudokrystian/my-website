@@ -1,0 +1,53 @@
+{
+  "title": "Gry",
+  "description": "Zagraj w Thrust Away!, Tetris i Froggers. Gry przeglądarkowe stworzone w React i Unity.",
+  "featured": "Polecana gra",
+  "keyboard": "Wymagana klawiatura",
+  "thrustAway": {
+    "title": "Thrust Away!",
+    "summary": "Ucieknij z Układu Słonecznego. Uważaj na kosmiczne kurczaki atakujące Ziemię!"
+  },
+  "tetris": {
+    "title": "Tetris",
+    "summary": "Stary, dobry Tetris! Ustawiaj klocki tak, żeby nie zablokowały Ci drogi do zwycięstwa!",
+    "actions": {
+      "left": "W lewo",
+      "down": "W dół",
+      "right": "W prawo",
+      "rotate": "Obróć",
+      "drop": "Zrzuć"
+    },
+    "description": "Usuwaj linie, zanim klocki sięgną góry!",
+    "stats": "Statystyki gry",
+    "score": "Punkty",
+    "lines": "Linie",
+    "level": "Poziom",
+    "next": "Następny",
+    "paused": "Pauza",
+    "resume": "Wznów",
+    "over": "Koniec gry",
+    "restart": "Od nowa",
+    "controls": "Sterowanie",
+    "pause": "Pauza",
+    "pauseShortcut": "{{action}} (P)",
+    "nextPiece": "Następny klocek: {{piece}}",
+    "space": "Spacja"
+  },
+  "froggers": {
+    "title": "Froggers",
+    "summary": "Omijaj przeszkody i wywalcz drogę przez las do domowego stawu.",
+    "description": "Pokonaj przeszkody w lesie i wróć do stawu w tej platformówce 2D stworzonej w Unity.",
+    "fullscreen": "Pełny ekran",
+    "project": "Zobacz projekt",
+    "loading": "Wczytywanie gry Froggers",
+    "progress": "Postęp wczytywania gry",
+    "notice": "Gra działa tylko na komputerze. Potrzebujesz klawiatury i szerszego okna przeglądarki."
+  },
+  "playNow": "Zagraj teraz",
+  "play": "Zagraj",
+  "desktopOnly": "Tylko komputer",
+  "desktopMobile": "Komputer i telefon",
+  "replay": "Gry – odtwórz Chicken Arcade",
+  "chickenArcade": "Chicken Arcade",
+  "back": "Wróć do gier"
+}

@@ -1,0 +1,65 @@
+{
+  "bookCover": "Island of Peace book cover",
+  "bookLabel": "My book",
+  "bookSummary": "A noble girl and her servant uncover the secrets of a world divided by magic.",
+  "bookAction": "Discover the book",
+  "title": "Projects",
+  "description": "Explore Krystian’s software projects, from games and web apps to REST APIs and embedded systems, and his fantasy novel Island of Peace.",
+  "back": "Back to projects",
+  "notFound": "Project not found.",
+  "browse": "Browse projects",
+  "previous": "Previous",
+  "next": "Next",
+  "stack": "Technology stack",
+  "about": "About the project",
+  "source": "View source on GitHub",
+  "technologies": "Technologies",
+  "bookTitle": "Island of Peace",
+  "items": {
+    "website": {
+      "title": "This website",
+      "summary": "My playground for interactive space scenes, browser games and experiments with React.",
+      "description": "If you are here you are already checking out one of my \npersonal projects. It is a React typescript application currently deployed on Firebase with the use\nof GitLab CI.CD. In the past it was deployed on Google Cloud, however fireabse is much more money efficient\nfor such small projects. Every cloud system has its tweaks and tricks, therefore I like to mix them up from \ntime to time to stay up to date. Google Cloud requires a bit more work when it comes to setting up \na proper CI/CD than AWS or Azure, therefore I encourage to checkout the old yaml files in the repository. \nThe website is a classic example of React component based application, that makes use of the best \nfunctionalities like states. I hope you played with the asteroids on the home page!"
+    },
+    "froggers": {
+      "title": "Unity 2D game",
+      "summary": "A 2D platformer where a little frog faces enemies driven by good oldschool algorithms.",
+      "description": "Coding is not only my job, but also my hobby. It is difficult to\ncome up with more fun part of coding than creating games of course! In my free time I developed a fun\n2D platformer with custom AI and much more. Check out the Game tab if you didn't see it yet!"
+    },
+    "sensors": {
+      "title": "Embedded solution for sensors",
+      "summary": "An Arduino station that sends live temperature, humidity and CO₂ readings over LoRa.",
+      "description": "C software written with use of the FreeRTOS operating system \nkernel. By connecting the specified sensors to Arduino and using the provided codebase, one can \nmeasure temperature, CO2 and humidity levels in real time. All of the data will be send to the \nreceiver through LoRa network, which can be read later on by external services (f.e. Spring)."
+    },
+    "starWars": {
+      "title": "Star Wars game",
+      "summary": "A multiplayer space shooter built from scratch with JavaFX, sockets and RMI.",
+      "description": "This online shooter was developed in Java 8. It \nwas an experiment to check how efficient can be a game written in JavaFX (which is\nnot designed at all for such a dynamic graphic). Results were surprisingly good, \ncustomly written engine that uses sockets and RMI for multiplayer gameplay \nprovided quite satisfying results. It is a simple 2D shooter with basic collision \nphysics, but thanks to nice graphics it provides a fun nostalgic experience."
+    },
+    "movieToo": {
+      "title": "MovieToo",
+      "summary": "Rate films, leave a review and see how a movie’s rating changes over time.",
+      "description": "Azure cloud project that served as both a school project \nand a great opportunity to once more brush off on the Angular framework. The website \ncan be browsed as a guest, however creating an account enables users to rate and\ncomment on movies. It is connected to the biggest database of movies on the internet,\nbut all the private information is of course stored in a separate database. This project\nuses some popular Angular libraries for a neat look and nice animations. You are able to \nview movies statistics like rating over time, or see the most popular movies and actors. \nThe project was deployed to the cloud using and supports full CI/CD (including Angular tests)."
+    },
+    "moviesApi": {
+      "title": "Movies API server and database",
+      "summary": "A REST API that pairs movie data with private accounts, ratings and reviews.",
+      "description": "Django python REST service and database responsible \nfor getting information about movies from the external server and saving personal data \nlike users, ratings, comments and more in the private database. This server supports both\nauthentication and authorization. Thanks to Django's simplicity it is very easy to add new \nendpoints and apply different types of permissions on them. Although no doubt it's slower than \nthe Spring or .NET with Entity Framework that I am used to, it's fast enough for the users to \nnot feel any discomfort. As an adventage it is much simpler to implement and is very maintnance \nfriendly. This particular server is using JWT tokens for the authentication and authorization\nprocess. The entire service was deployed to the Azure cloud and supports full CI/CD (including \npython tests)."
+    },
+    "scrumData": {
+      "title": "Data Layer for Scrum Management Tool",
+      "summary": "The persistence service behind a distributed Scrum tool, built with Spring and JPA.",
+      "description": "Old (3 years in programming years is old) solution for the data \nlayer implemented with Java Spring and JPA. No doubt Spring is my favorite REST service. Easy to use, \nhighly customizable and the maintnance is a pure pleasure if the project follows the recommended \narchitecture. The same applies to this case, although some things are a bit outdated the \nstructure is so clean that there would be no problem to jump in and tweak the solution. JPA \nmade the work here incredibly easy and pleasant."
+    },
+    "scrumClient": {
+      "title": "Client for Scrum Management Tool",
+      "summary": "A web app where teams can create tasks and assign roles.",
+      "description": "A long time ago in a galaxy far, far away we were using .NET 3 \nand Razor to create interactive websites with Microsoft frameworks. This was one of my first bigger \nprojects. Razor is definietely light-years behind Blazor, but with help of JavaScript it still turned \nout to be a nice interactive website for organizing agile development. Users can create tasks, assign \nroles and much, much more. Defineitely not the technology that I would recommend to anyone nowadays, \nbut a nostalgic look back, when my adventure with programming was starting to gain the momentum."
+    },
+    "scrumBusiness": {
+      "title": "Business layer for Scrum Management Tool",
+      "summary": "A Spring service that applies business rules and checks data before it reaches storage.",
+      "description": "Could you create a REST service that will..\" YES, THE ANSWER \nIS SPRING. In all honesty that part of the distributed system is completely artificial in this case, \nbut the client wanted the entirety to be super flexible. Therefore here we go, a business layer!\nThe architecture diagram is in the repository README. Use “View source on GitHub” to see it.\nAs a business layer should, this application handles the business rules,\ncalculations and cleans up the data before forwarding it to the Data Layer."
+    }
+  }
+}

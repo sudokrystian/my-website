@@ -53,7 +53,7 @@ it("renders the Polish introduction, experience and education without a duplicat
     screen.getByText("wykręcać maksimum wydajności z algorytmów").tagName,
   ).toBe("B");
   expect(screen.getByText("Homo sapiens").tagName).toBe("I");
-  expect(screen.getByText("Inżynieria wspomagana przez AI")).toBeVisible();
+  expect(screen.getByText("Programowanie w czasach AI")).toBeVisible();
   expect(screen.getByText("Inżynieria motoryzacyjna")).toBeVisible();
   expect(screen.getByText(/Zajmuję się całym stackiem/)).toBeVisible();
 });

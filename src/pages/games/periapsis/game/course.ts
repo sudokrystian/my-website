@@ -56,6 +56,23 @@ export const lordOfTheWings = {
     { x: 240, y: -102 }, // Follow the ring axis beyond the right tip.
   ],
 };
+export const theGoldenGoose = {
+  name: "The Golden Goose",
+  body: "Uranus",
+  gravityScale: gravityScale.uranus,
+  insertionSpeed: 0.96,
+  gateRadius: 34,
+  gates: [
+    { x: 196, y: -141 },
+    { x: -141, y: 15 },
+    { x: 26, y: 151 },
+    { x: 65, y: -289 },
+    { x: -209, y: -145 },
+    { x: -160, y: 171 },
+    { x: 145, y: 230 },
+    { x: 279, y: -80 },
+  ],
+};
 export type Course = typeof martianOrbit & {
   atmosphere?: Atmosphere;
   chickens?: "crossing" | "flock";
@@ -68,18 +85,7 @@ export const courses: Course[] = [
   martianOrbit,
   poultryInMotion,
   lordOfTheWings,
-  // Borrow the Mars layout for the artwork review.
-  ...(import.meta.env.DEV
-    ? [
-        {
-          ...martianOrbit,
-          name: "Uranus",
-          body: "Uranus",
-          gravityScale: gravityScale.uranus,
-          insertionSpeed: 1,
-        },
-      ]
-    : []),
+  ...(import.meta.env.DEV ? [theGoldenGoose] : []),
 ];
 
 export function advance(

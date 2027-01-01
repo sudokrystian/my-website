@@ -1,50 +1,47 @@
+import { I18nextProvider } from "react-i18next";
+import { createI18n, resources } from "../../i18n";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import ProjectCard from "./ProjectCard";
 import projects from "../../shared/data/projectData";
 
+const project = projects.find(({ key }) => key === "website")!;
+const copy = resources.en.projects.items[project.key];
+
+function renderCard() {
+  render(
+    <I18nextProvider i18n={createI18n("en")}>
+      <MemoryRouter>
+        <ProjectCard project={project} />
+      </MemoryRouter>
+    </I18nextProvider>,
+  );
+}
+
 describe("ProjectCard", () => {
   it("shows the heading and summary without interaction", () => {
-    render(
-      <MemoryRouter>
-        <ProjectCard project={projects[0]} />
-      </MemoryRouter>,
-    );
-    expect(
-      screen.getByRole("heading", { name: projects[0].projectTitle }),
-    ).toBeVisible();
-    expect(screen.getByText(projects[0].summary)).toBeVisible();
+    renderCard();
+    expect(screen.getByRole("heading", { name: copy.title })).toBeVisible();
+    expect(screen.getByText(copy.summary)).toBeVisible();
   });
 
   it("renders the project image", () => {
-    render(
-      <MemoryRouter>
-        <ProjectCard project={projects[0]} />
-      </MemoryRouter>,
-    );
-    const img = screen.getByAltText(projects[0].projectTitle);
+    renderCard();
+    const img = screen.getByAltText(copy.title);
     expect(img).toBeInTheDocument();
   });
 
   it("links using the project ID", () => {
-    render(
-      <MemoryRouter>
-        <ProjectCard project={{ ...projects[0], id: 42 }} />
-      </MemoryRouter>,
-    );
-    const link = screen.getByRole("link", { name: projects[0].projectTitle });
-    expect(link).toHaveAttribute("href", "/project/42");
+    renderCard();
+    const link = screen.getByRole("link", { name: copy.title });
+    expect(link).toHaveAttribute("href", "/project/3");
   });
 
   it("lists each project technology", () => {
-    render(
-      <MemoryRouter>
-        <ProjectCard project={projects[0]} />
-      </MemoryRouter>,
-    );
+    renderCard();
     const badges = screen.getAllByRole("listitem");
     expect(badges.map((badge) => badge.textContent)).toEqual(
-      projects[0].projectTechnologies,
+      project.projectTechnologies,
     );
   });
 });

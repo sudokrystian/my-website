@@ -1,0 +1,22 @@
+{
+  "title": "Island of Peace",
+  "series": "The Riftborn Saga",
+  "description": "Island of Peace — a fantasy novel by Krystian Gołuch. Free to download as PDF or EPUB.",
+  "back": "Back to projects",
+  "author": "by Krystian Gołuch",
+  "coverAlt": "Front cover of Island of Peace",
+  "about": "About the book",
+  "synopsis": "In a world divided between the privileged Upper World and the harsh, untamed Lower World, power is measured not only in titles and wealth but in the mastery of magic itself. At the heart of this fragile balance stand Sofia Elernes, a noble girl burdened by expectations and ideals, and Kristoffer, her servant—bound by contract, yet driven by a will that runs deeper than blood or law.\n\nWhen their fates intertwine with conspiracies among nobles, the deadly rise of mana beasts, and the awakening of forces tied to ancient rifts in reality, both must confront truths that challenge not only who they are but what it means to wield magic. For while runes and incantations offer structure, true mastery lies beyond symbols—in the bond between willpower, knowledge, and the untamed depths of the human soul.\n\nAs whispers of miracles and monsters spread, legends are born. But with each step into the unknown, the boundary between savior and destroyer grows ever thinner.",
+  "pdf": {
+    "title": "Download PDF version",
+    "label": "📄 Download PDF"
+  },
+  "epub": {
+    "title": "Download EPUB version",
+    "label": "📖 Download EPUB"
+  },
+  "reviews": "If you liked the book, please leave a review:",
+  "support": "If this story was worth a beer, you can buy me one here:",
+  "paypal": "Support on PayPal",
+  "patreon": "Support on Patreon"
+}

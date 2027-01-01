@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useLanguage } from "../../../shared/language/language";
 import React, {
   useCallback,
@@ -43,36 +44,31 @@ const COLORS = [
 
 const controls = [
   {
-    label: "Move left",
-    polish: "W lewo",
+    id: "left",
     shortcut: "ArrowLeft",
     key: "←",
     icon: FiArrowLeft,
   },
   {
-    label: "Move down",
-    polish: "W dół",
+    id: "down",
     shortcut: "ArrowDown",
     key: "↓",
     icon: FiArrowDown,
   },
   {
-    label: "Move right",
-    polish: "W prawo",
+    id: "right",
     shortcut: "ArrowRight",
     key: "→",
     icon: FiArrowRight,
   },
   {
-    label: "Rotate",
-    polish: "Obróć",
+    id: "rotate",
     shortcut: "ArrowUp",
     key: "↑",
     icon: FiRotateCw,
   },
   {
-    label: "Hard drop",
-    polish: "Zrzuć",
+    id: "drop",
     shortcut: " ",
     key: "Space",
     icon: FiChevronsDown,
@@ -89,7 +85,8 @@ function merge(b: number[][], s: number[][], p: { x: number; y: number }) {
   return merged;
 }
 const Tetris: React.FC = () => {
-  const { pl, url } = useLanguage();
+  const { url } = useLanguage();
+  const { t } = useTranslation("games");
   const [board, setBoard] = useState(emptyBoard);
   const [shape, setShape] = useState(randomTetromino);
   const [nextShape, setNextShape] = useState(randomTetromino);
@@ -239,42 +236,25 @@ const Tetris: React.FC = () => {
   // Draw the board with current piece
   const displayBoard = gameOver ? board : merge(board, shape, pos);
   const preview = nextShape.flat();
+  const pauseLabel = t(paused ? "tetris.resume" : "tetris.pause");
   const nextPiece = Math.max(...preview) - 1;
 
   return (
     <main className="tetris-page orbit-page">
       <PageMeta
-        title="Tetris"
-        description={
-          pl
-            ? "Usuwaj linie, zanim klocki sięgną góry!"
-            : "Clear the lines before the blocks reach the top!"
-        }
+        title={t("tetris.title")}
+        description={t("tetris.description")}
       />
       <div className="tetris-toolbar">
         <div className="tetris-actions">
-          <Link
-            to={url("/games")}
-            aria-label={pl ? "Wróć do gier" : "Back to Games"}
-          >
-            <FiArrowLeft aria-hidden="true" />{" "}
-            <span>{pl ? "Wróć do gier" : "Back to Games"}</span>
+          <Link to={url("/games")} aria-label={t("back")}>
+            <FiArrowLeft aria-hidden="true" /> <span>{t("back")}</span>
           </Link>
           <button
             type="button"
-            aria-label={
-              pl ? (paused ? "Wznów" : "Pauza") : paused ? "Resume" : "Pause"
-            }
+            aria-label={pauseLabel}
             aria-keyshortcuts="P"
-            title={
-              pl
-                ? paused
-                  ? "Wznów (P)"
-                  : "Pauza (P)"
-                : paused
-                  ? "Resume (P)"
-                  : "Pause (P)"
-            }
+            title={t("tetris.pauseShortcut", { action: pauseLabel })}
             onClick={togglePause}
             disabled={gameOver}
           >
@@ -284,33 +264,34 @@ const Tetris: React.FC = () => {
               <FiPause aria-hidden="true" />
             )}
             <span>
-              {pl ? (paused ? "Wznów" : "Pauza") : paused ? "Resume" : "Pause"}{" "}
-              <kbd>P</kbd>
+              {pauseLabel} <kbd>P</kbd>
             </span>
           </button>
         </div>
-        <h1>Tetris</h1>
+        <h1>{t("tetris.title")}</h1>
         <div
           className="tetris-stats"
           role="group"
-          aria-label={pl ? "Statystyki gry" : "Game stats"}
+          aria-label={t("tetris.stats")}
         >
           <div className="tetris-score">
             <span>
-              {pl ? "Punkty" : "Score"} <strong>{score}</strong>
+              {t("tetris.score")} <strong>{score}</strong>
             </span>
             <span>
-              {pl ? "Linie" : "Lines"} <strong>{lines}</strong>
+              {t("tetris.lines")} <strong>{lines}</strong>
             </span>
             <span>
-              {pl ? "Poziom" : "Level"} <strong>{level}</strong>
+              {t("tetris.level")} <strong>{level}</strong>
             </span>
           </div>
           <div className="tetris-next">
-            {pl ? "Następny" : "Next"}
+            {t("tetris.next")}
             <div
               role="img"
-              aria-label={`${pl ? "Następny klocek" : "Next piece"}: ${PIECE_NAMES[nextPiece]}`}
+              aria-label={t("tetris.nextPiece", {
+                piece: PIECE_NAMES[nextPiece],
+              })}
               style={{
                 gridTemplateColumns: `repeat(${nextShape[0].length}, max-content)`,
                 color: COLORS[nextPiece],
@@ -337,18 +318,17 @@ const Tetris: React.FC = () => {
             )}
             {paused && (
               <div className="tetris-overlay paused">
-                <strong role="status">{pl ? "Pauza" : "Paused"}</strong>
+                <strong role="status">{t("tetris.paused")}</strong>
                 <button type="button" onClick={togglePause}>
-                  <FiPlay aria-hidden="true" /> {pl ? "Wznów" : "Resume"}
+                  <FiPlay aria-hidden="true" /> {t("tetris.resume")}
                 </button>
               </div>
             )}
             {gameOver && (
               <div className="tetris-overlay">
-                <strong role="status">{pl ? "Koniec gry" : "Game over"}</strong>
+                <strong role="status">{t("tetris.over")}</strong>
                 <button type="button" onClick={restart}>
-                  <FiRefreshCw aria-hidden="true" />{" "}
-                  {pl ? "Od nowa" : "Restart"}
+                  <FiRefreshCw aria-hidden="true" /> {t("tetris.restart")}
                 </button>
               </div>
             )}
@@ -356,22 +336,25 @@ const Tetris: React.FC = () => {
           <div
             className="tetris-controls"
             role="group"
-            aria-label={pl ? "Sterowanie" : "Game controls"}
+            aria-label={t("tetris.controls")}
           >
-            {controls.map(({ label, polish, key, icon: Icon, shortcut }) => (
-              <button
-                type="button"
-                key={label}
-                aria-label={pl ? polish : label}
-                title={pl ? polish : label}
-                onClick={() => handleControl(shortcut)}
-                disabled={status !== "playing"}
-              >
-                <Icon aria-hidden="true" />
-                <span>{pl ? polish : label}</span>
-                <kbd>{pl && key === "Space" ? "Spacja" : key}</kbd>
-              </button>
-            ))}
+            {controls.map(({ id, key, icon: Icon, shortcut }) => {
+              const label = t(`tetris.actions.${id}`);
+              return (
+                <button
+                  type="button"
+                  key={id}
+                  aria-label={label}
+                  title={label}
+                  onClick={() => handleControl(shortcut)}
+                  disabled={status !== "playing"}
+                >
+                  <Icon aria-hidden="true" />
+                  <span>{label}</span>
+                  <kbd>{key === "Space" ? t("tetris.space") : key}</kbd>
+                </button>
+              );
+            })}
           </div>
           <div className="coin-door" aria-hidden="true" />
         </div>
