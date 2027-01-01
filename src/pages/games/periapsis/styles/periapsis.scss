@@ -1,5 +1,72 @@
 .periapsis {
   &.finale {
+    .debrief {
+      box-sizing: border-box;
+      max-height: 95dvh;
+      overflow-y: auto;
+      padding-bottom: clamp(8px, 2vh, 32px);
+      h2 {
+        text-wrap: balance;
+      }
+      .finish-times div:only-child {
+        grid-column: 1 / -1;
+      }
+      .finish-times:lang(pl) {
+        grid-template-columns: 1fr;
+        div:first-child dt {
+          padding-inline: 0.6em;
+          text-transform: none;
+          letter-spacing: normal;
+          text-wrap: balance;
+          font-size: 1.15em;
+          svg {
+            flex-shrink: 0;
+          }
+        }
+        div + div {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 1em;
+          border: 0;
+          dd {
+            margin: 0;
+            font-size: 1.5em;
+          }
+        }
+      }
+      button, a {
+        display: flex;
+        margin-inline: auto;
+        width: min(96%, 22em);
+        min-width: 0;
+        min-height: 44px;
+        padding-inline: 8px;
+      }
+      .replay-film {
+        margin-top: 16px;
+        color: #d4edff;
+        background: #87dcff10;
+        border: 1px solid #87dcff60;
+        box-shadow: none;
+        &:hover {
+          border-color: #87dcff;
+        }
+      }
+      a {
+        align-items: center;
+        justify-content: center;
+        gap: 0.5em;
+        margin-top: 6px;
+        font: 600 clamp(14px, 1vw, 22px) system-ui;
+        background: none;
+        border: none;
+      }
+      @media (max-height: 480px) {
+        .mission-emblem { display: none; }
+        button, a { margin-block: 9px 0; }
+      }
+    }
     iframe {
       display: block;
       width: 100%;

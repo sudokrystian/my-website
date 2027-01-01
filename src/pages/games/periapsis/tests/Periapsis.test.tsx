@@ -116,7 +116,33 @@ it("briefs pilots on Uranus and ranks all six levels after Neptune", () => {
     "src",
     "/cinematics/ending.html?autoplay&lang=en&muted=0",
   );
-  fireEvent.click(screen.getByText("New run"));
+  const film = screen.getByTitle<HTMLIFrameElement>("Escape the Solar System…");
+  function endFilm(source: Window | null) {
+    fireEvent(
+      window,
+      new MessageEvent("message", {
+        origin: location.origin,
+        source,
+        data: "periapsis:ending-complete",
+      }),
+    );
+  }
+  endFilm(window);
+  expect(film).toBeInTheDocument();
+  endFilm(film.contentWindow);
+  expect(screen.getByText("The chickens will remember this…")).toBeVisible();
+  expect(screen.getByText("Final time").nextElementSibling).toHaveTextContent(
+    "1:25.96",
+  );
+  expect(
+    screen.getByText("Personal best").nextElementSibling,
+  ).toHaveTextContent("1:25.96");
+  fireEvent.click(screen.getByText("Replay ending"));
+  expect(screen.getByTitle("Escape the Solar System…")).not.toBe(film);
+  fireEvent.click(screen.getByText("Skip ending"));
+  expect(screen.getAllByText("1:25.96")).toHaveLength(2);
+  expect(loadScores()).toHaveLength(1);
+  fireEvent.click(screen.getByText("Play again"));
   expect(screen.queryByTitle("Escape the Solar System…")).toBeNull();
   expect(screen.getByRole("heading", { name: "Moon" })).toBeVisible();
   finish("victory", 450);
@@ -191,7 +217,19 @@ it.each([
         "src",
         "/cinematics/ending.html?autoplay&lang=pl&muted=1",
       );
-      fireEvent.click(screen.getByText("Nowy lot"));
+      fireEvent.click(screen.getByText("Pomiń zakończenie"));
+      expect(screen.getByText("Kurczaki ci tego nie zapomną…")).toBeVisible();
+      expect(
+        screen.getByText("Ten lot zajął ci").nextElementSibling,
+      ).toHaveTextContent("0:37.20");
+      expect(screen.queryByText("Twój rekord")).toBeNull();
+      expect(screen.getByText("Wróć do gier")).toHaveAttribute(
+        "href",
+        "/games?lang=pl",
+      );
+      fireEvent.click(screen.getByText("Obejrzyj zakończenie ponownie"));
+      fireEvent.click(screen.getByText("Pomiń zakończenie"));
+      fireEvent.click(screen.getByText("Zagraj ponownie"));
       expect(screen.getByRole("heading", { name: "Księżyc" })).toBeVisible();
     }
     expect(localStorage.getItem("periapsis.scores.v1")).toBeNull();

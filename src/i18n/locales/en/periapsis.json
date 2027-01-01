@@ -140,8 +140,17 @@
     "flock": "Saturn’s gravity is weaker, but its rings are crawling with space chickens. Watch their flight paths and time your maneuvers carefully.",
     "rings": "The rings are harmless. The chickens are not.",
     "next": "Onward to {{name}} →",
-    "escape": "Escape the Solar System…",
-    "again": "New run"
+    "escape": "Escape the Solar System…"
+  },
+  "finale": {
+    "skip": "Skip ending",
+    "cliffhanger": "The chickens will remember this…",
+    "time": "Final time",
+    "best": "Personal best",
+    "practice": "Practice time",
+    "play": "Play again",
+    "replay": "Replay ending",
+    "games": "Back to games"
   },
   "scores": {
     "best": "Your best flight so far!",

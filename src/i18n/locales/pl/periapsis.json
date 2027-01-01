@@ -140,8 +140,17 @@
     "flock": "Saturn przyciąga słabiej, ale wśród pierścieni roi się od kurczaków. Obserwuj ich lot i wyczuj moment na manewr.",
     "rings": "Pierścienie są niegroźne. Kurczaki wręcz przeciwnie.",
     "next": "Lecimy dalej · {{name}} →",
-    "escape": "Ucieknij z Układu Słonecznego…",
-    "again": "Nowy lot"
+    "escape": "Ucieknij z Układu Słonecznego…"
+  },
+  "finale": {
+    "skip": "Pomiń zakończenie",
+    "cliffhanger": "Kurczaki ci tego nie zapomną…",
+    "time": "Ucieczka z Układu Słonecznego zajęła ci",
+    "best": "Twój rekord",
+    "practice": "Ten lot zajął ci",
+    "play": "Zagraj ponownie",
+    "replay": "Obejrzyj zakończenie ponownie",
+    "games": "Wróć do gier"
   },
   "scores": {
     "best": "Twój najlepszy lot!",

@@ -11,6 +11,7 @@ import sky2560 from "./assets/images/sky-wide-2560.webp";
 import sky3840 from "./assets/images/sky-wide-3840.webp";
 import portrait900 from "./assets/images/sky-portrait-900.webp";
 import portrait1440 from "./assets/images/sky-portrait-1440.webp";
+import { Finale } from "./components/Finale";
 import { Music } from "./components/Music";
 import { readSetting } from "./game/storage";
 import { bindFlightAudio } from "./game/flightAudio";
@@ -144,31 +145,42 @@ export default function Periapsis() {
       audio.current!,
     );
   }, [started, course, flight, ending]);
-  if (ending) {
+  const sky = (
+    <ResponsiveBackground
+      className="flight-sky"
+      src={sky1920}
+      sizes="max(100vw, 177.78vh)"
+      variants={{
+        1280: sky1280,
+        1920: sky1920,
+        2560: sky2560,
+        3840: sky3840,
+      }}
+    >
+      <source
+        media="(orientation: portrait)"
+        sizes="max(100vw, 50vh)"
+        srcSet={`${portrait900} 900w, ${portrait1440} 1440w`}
+      />
+    </ResponsiveBackground>
+  );
+  if (ending && run) {
     return (
       <main lang={i18n.language} className="periapsis finale">
         <PageMeta title={gameTitle} description={t("description")} />
-        <iframe
-          src={`/cinematics/ending.html?autoplay&lang=${language}&muted=${muted ? 1 : 0}`}
-          title={t("victory.escape")}
-          allow="autoplay"
+        {sky}
+        <Finale
+          muted={muted}
+          time={total(run)}
+          best={unranked ? undefined : total(scores[0])}
+          onPlayAgain={() => {
+            setEnding(false);
+            setResult(null);
+            setRun(null);
+            setPracticeStart(null);
+            setLevel(0);
+          }}
         />
-        <nav>
-          <button
-            onClick={() => {
-              setEnding(false);
-              setResult(null);
-              setRun(null);
-              setPracticeStart(null);
-              setLevel(0);
-            }}
-          >
-            <FiRotateCcw /> {t("victory.again")}
-          </button>
-          <Link to={url("/games")} aria-label={t("menu.exit")}>
-            <FiLogOut />
-          </Link>
-        </nav>
       </main>
     );
   }
@@ -178,23 +190,7 @@ export default function Periapsis() {
         title={language === "pl" ? gameTitle + " · Thrust Away!" : gameTitle}
         description={t("description")}
       />
-      <ResponsiveBackground
-        className="flight-sky"
-        src={sky1920}
-        sizes="max(100vw, 177.78vh)"
-        variants={{
-          1280: sky1280,
-          1920: sky1920,
-          2560: sky2560,
-          3840: sky3840,
-        }}
-      >
-        <source
-          media="(orientation: portrait)"
-          sizes="max(100vw, 50vh)"
-          srcSet={`${portrait900} 900w, ${portrait1440} 1440w`}
-        />
-      </ResponsiveBackground>
+      {sky}
       <canvas ref={canvas} aria-label={t("orbit", { body: current.orbit })} />
       <div className="flight-frame" aria-hidden="true" />
       <header>
