@@ -1,4 +1,41 @@
 .periapsis {
+  &.finale {
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    nav {
+      position: absolute;
+      top: max(14px, env(safe-area-inset-top));
+      left: 4%;
+      gap: 5px;
+      button,
+      a {
+        width: auto;
+        white-space: nowrap;
+        gap: 5px;
+        min-height: 42px;
+        padding: 0 8px;
+        font: bold 13px system-ui;
+      }
+      a {
+        min-width: 42px;
+      }
+      @media (max-width: 380px) {
+        button,
+        a {
+          padding: 0 4px;
+          font-size: 11px;
+        }
+        a {
+          min-width: 30px;
+        }
+      }
+    }
+  }
   position: fixed;
   inset: 0;
   background: #040917;
@@ -558,12 +595,13 @@
   }
 }
 @media (max-width: 900px), (max-height: 620px) {
-  .periapsis:has(.planet-warning, .finish-times) :is(footer, aside, .mission) {
+  .periapsis:has(.planet-warning, .finish-times, .failure) :is(footer, aside, .mission) {
     display: none;
   }
 }
 @media (max-height: 420px) {
-  .periapsis .victory:has(.planet-warning, .finish-times) {
+  .periapsis .victory:has(.planet-warning, .finish-times),
+  .periapsis .mission-panel.failure {
     top: calc(50% + 24px);
     max-height: calc(100dvh - 60px);
     overflow-y: auto;

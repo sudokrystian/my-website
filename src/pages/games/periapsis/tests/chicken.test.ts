@@ -7,10 +7,23 @@ import {
   tickChicken,
   hitsChicken,
   jupiterDives,
+  neptuneWingman,
   uranusWingman,
 } from "../game/chicken";
-import { advance, poultryInMotion, theGoldenGoose } from "../game/course";
-import { dt, fullThrust, launch, radius, step } from "../game/physics";
+import {
+  advance,
+  fowlWeather,
+  poultryInMotion,
+  theGoldenGoose,
+} from "../game/course";
+import {
+  dt,
+  fullThrust,
+  launch,
+  radius,
+  step,
+  windStrength,
+} from "../game/physics";
 
 it("loops the wingbeat on flight ticks and holds the first pose for reduced motion", () => {
   const width = vi.spyOn(HTMLImageElement.prototype, "naturalWidth", "get");
@@ -47,7 +60,125 @@ it("loops the wingbeat on flight ticks and holds the first pose for reduced moti
   }
 });
 
+describe("Private Panic on Neptune", () => {
+  const ticks = (seconds: number) => Math.round(seconds / dt);
+  const cross = ticks(8.3);
+  const entry = ticks(18.6);
+  const crash = ticks(20.25);
+
+  it("crosses once, then sweeps through the wind to the surface", () => {
+    expect(neptuneWingman(cross, 320)).toMatchObject({ x: 0, y: -265 });
+    expect(neptuneWingman(ticks(14), 320)).toBeNull();
+    const { wind } = fowlWeather;
+    for (const tick of [cross, entry, ticks(19.6), crash]) {
+      expect(neptuneWingman(tick, 1400)).toEqual(neptuneWingman(tick, 320));
+    }
+    const caught = neptuneWingman(ticks(19.6), 320)!;
+    expect(
+      windStrength(
+        wind,
+        Math.hypot(caught.x, caught.y),
+        Math.atan2(caught.y, caught.x),
+      ),
+    ).toBeGreaterThan(0.8);
+    const last = neptuneWingman(crash, 320)!;
+    expect(Math.hypot(last.x, last.y)).toBeCloseTo(radius + 32);
+    expect(neptuneWingman(crash + 1, 320)).toBeNull();
+    expect(neptuneWingman(cross + ticks(20), 320)).toBeNull();
+  });
+
+  it("forecasts both birds, plays one crash across laps and resets on retry", () => {
+    const squawk = new Audio();
+    const impact = new Audio();
+    squawk.muted = true;
+    squawk.pause = impact.pause = vi.fn();
+    impact.play = vi.fn().mockResolvedValue(undefined);
+    const birds = createChicken(squawk, impact, "patrol");
+    const check = (tick: number) => {
+      const target = neptuneWingman(tick, 320)!;
+      const forecast = birds.forecast(320, () => true);
+      expect(birds.hits(target, target, 320, 60, forecast)).toBe(true);
+      expect(birds.forecast(320, () => false).secondary).toBe(0);
+    };
+    for (let tick = 0; tick < ticks(41); tick++) {
+      if (tick === cross - 60) check(cross);
+      if (tick === crash - 61) check(crash - 1);
+      if (tick === crash) expect(impact.play).toHaveBeenCalledOnce();
+      birds.tick();
+    }
+    expect(impact.play).toHaveBeenCalledOnce();
+    birds.reset();
+    for (let tick = 0; tick < crash; tick++) birds.tick();
+    expect(impact.play).toHaveBeenCalledTimes(2);
+  });
+});
+
 describe("Captain Spitfire", () => {
+  it("dives twice per 20-second clockwise lap on every screen", () => {
+    const state = crossing(0, "patrol");
+    const distances = [270, 350, 270, 190, 270, 350, 270, 190, 270];
+    distances.forEach((distance, index) => {
+      const angle = ((235 + index * 45) * Math.PI) / 180;
+      const tick = (index * 2.5) / dt;
+      const point = chickenPosition(state, 320, tick)!;
+      expect(point.x).toBeCloseTo(distance * Math.cos(angle));
+      expect(point.y).toBeCloseTo(distance * Math.sin(angle));
+      expect(chickenPosition(state, 1800, tick)).toEqual(point);
+    });
+  });
+
+  it("forecasts across laps and restarts at launch", () => {
+    const audio = new Audio();
+    audio.muted = true;
+    audio.pause = vi.fn();
+    const captain = createChicken(audio, audio, "patrol");
+    const start = chickenPosition(crossing(0, "patrol"), 320)!;
+    const lap = 20 / dt;
+    const tick = () => captain.tick(start);
+    for (let i = 0; i < lap - 120; i++) tick();
+    const forecast = captain.forecast(320, () => true);
+    expect(captain.hits(start, start, 320)).toBe(false);
+    expect(captain.hits(start, start, 320, 121, forecast)).toBe(true);
+    for (let i = 0; i < 121; i++) tick();
+    expect(captain.hits(start, start, 320)).toBe(true);
+    for (let i = 0; i < 120; i++) tick();
+    expect(captain.hits(start, start, 320)).toBe(false);
+    captain.reset();
+    expect(captain.hits(start, start, 320)).toBe(true);
+  });
+
+  it("warns for 1.5 seconds and fires every six seconds across laps", () => {
+    const audio = new Audio();
+    audio.muted = true;
+    audio.pause = vi.fn();
+    const spit = new Audio();
+    spit.pause = vi.fn();
+    const captain = createChicken(audio, audio, "patrol", undefined, spit);
+    const target = { x: 0, y: 0 };
+    const warnings: number[] = [];
+    const shots: number[] = [];
+    let tick = 0;
+    spit.play = vi.fn(async () => {
+      shots.push(tick * dt);
+    });
+    for (tick = 1; tick <= 24 / dt; tick++) {
+      const charging = captain.charging;
+      captain.tick(target);
+      if (!charging && captain.charging) warnings.push(tick * dt);
+      if (charging && !captain.charging) expect(shots.at(-1)).toBe(tick * dt);
+    }
+    expect(warnings).toEqual([4.5, 10.5, 16.5, 22.5]);
+    expect(shots).toEqual([6, 12, 18, 24]);
+    // The shot travels inward but splashes before reaching Neptune's centre.
+    const origin = chickenPosition(crossing(0, "patrol"), 320, 24 / dt)!;
+    const midway = { x: origin.x / 2, y: origin.y / 2 };
+    expect(captain.spitHits(midway, midway, 46)).toBe(true);
+    expect(captain.spitHits(target, target, 95)).toBe(false);
+    captain.reset();
+    expect(captain.spitHits(midway, midway, 46)).toBe(false);
+    expect(captain.charging).toBe(false);
+  });
+
   it("catches a coasting pilot but misses a short downward burn after locking", () => {
     const squawk = new Audio();
     const impact = new Audio();

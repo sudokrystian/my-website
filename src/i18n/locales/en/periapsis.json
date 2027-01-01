@@ -1,6 +1,6 @@
 {
   "title": "Thrust Away!",
-  "description": "Pilot a spacecraft through checkpoints in orbit around the Moon, Mars, Jupiter, Saturn and Uranus.",
+  "description": "Pilot a spacecraft through checkpoints in orbit around the Moon, Mars, Jupiter, Saturn, Uranus and Neptune.",
   "orbit": "Spacecraft orbiting {{body}}",
   "levels": {
     "moon": {
@@ -37,6 +37,13 @@
       "orbit": "Uranus",
       "collision": "Uranus",
       "gravity": "Uranus vs Moon"
+    },
+    "neptune": {
+      "body": "Neptune",
+      "name": "Fowl Weather",
+      "orbit": "Neptune",
+      "collision": "Neptune",
+      "gravity": "Neptune vs Moon"
     }
   },
   "menu": {
@@ -100,6 +107,7 @@
       "belt": "⚠ Asteroid belt ahead · Press S to brake!",
       "touchBelt": "⚠ Asteroid belt ahead · Brake!",
       "chicken": "⚠ Chicken on your path!",
+      "voyager": "⚠ Voyager 2 ahead!",
       "charging": "Captain Spitfire is about to spit!",
       "spit": "⚠ Incoming spit! Dodge!",
       "planet": "⚠ Impact ahead!",
@@ -109,10 +117,11 @@
   },
   "failure": {
     "title": "Mission failed!",
+    "voyager": "You crashed into Voyager 2! NASA won’t be happy about this. Good thing they’re busy with all those chickens…",
     "belt": "You escaped gravity! Unfortunately, you also discovered the asteroid belt.",
     "planet": "Your insurance doesn’t cover crashing into {{body}}. Gravity wins again!",
     "chicken": "You caught a deadly case of space chicken flu!",
-    "spit": "You survived the vacuum of space, only to be defeated by llama saliva. What a way to go.",
+    "spit": "You survived the vacuum of space, only to be defeated by GMO chicken saliva. What a way to go.",
     "retry": "Try again"
   },
   "victory": {
@@ -124,11 +133,14 @@
     "jupiter": "You’re entering Jupiter’s gravity well!",
     "drag": "Jupiter has the strongest gravity of any planet in the Solar System. Fly too low and atmospheric drag will slow you down, making it harder to escape Jupiter’s pull!",
     "nextStop": "Next stop — {{name}}",
+    "neptune": "Voyager 2 flew past Neptune in 1989. We just picked up a strange transmission from the probe.",
+    "signal": "Is that… clucking?",
     "uranus": "Uranus is about 3 billion kilometers from Earth and even farther from the chickens’ home planet.",
     "experiments": "This forgotten corner of space is a convenient place to dump failed experiments…",
     "flock": "Saturn’s gravity is weaker, but its rings are crawling with space chickens. Watch their flight paths and time your maneuvers carefully.",
     "rings": "The rings are harmless. The chickens are not.",
     "next": "Onward to {{name}} →",
+    "escape": "Escape the Solar System…",
     "again": "New run"
   },
   "scores": {

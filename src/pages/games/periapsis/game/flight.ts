@@ -22,14 +22,20 @@ import { mars } from "../rendering/mars";
 import { drawCuriosity } from "../rendering/curiosity";
 import { drawSaturnForeground, saturn } from "../rendering/saturn";
 import { uranus } from "../rendering/uranus";
+import { neptune } from "../rendering/neptune";
+import { createNeptuneFlybys } from "../rendering/neptuneFlybys";
+import { drawWind } from "../rendering/wind";
+import { bindWindAudio } from "./windAudio";
+import { createVoyager } from "../rendering/voyager";
 import { createChicken, jupiterDives } from "./chicken";
 
 export type FlightResult =
-  "victory" | "chicken" | "spit" | "planet" | "belt" | null;
+  "victory" | "chicken" | "spit" | "planet" | "belt" | "voyager" | null;
 export type FlightOutcome =
   [Exclude<FlightResult, "victory">] | ["victory", centiseconds: number];
 
 function renderPlanet(body: Course["body"]) {
+  if (body === "Neptune") return neptune();
   if (body === "Uranus") return uranus();
   if (body === "Saturn") return saturn();
   if (body === "Jupiter") return jupiter();
@@ -62,6 +68,8 @@ export function fly(
         )
       : null;
   const globe = renderPlanet(course.body);
+  const voyager = course.id === "neptune" ? createVoyager() : null;
+  const flybys = course.id === "neptune" ? createNeptuneFlybys() : null;
   const { gates, gateRadius } = course;
   const courseRadius =
     Math.max(...gates.map(({ x, y }) => Math.hypot(x, y))) + gateRadius;
@@ -70,9 +78,17 @@ export function fly(
   const mission = hud.querySelector(".mission strong")!;
   const warning = hud.querySelector<HTMLElement>(".flight-alert")!;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let explosionState: { start: number; cause: "planet" | "belt" } | null = null;
+  let explosionState: {
+    start: number;
+    cause: "planet" | "belt" | "voyager";
+  } | null = null;
   const launchShip = () =>
-    launch(course.gravityScale, course.insertionSpeed, course.atmosphere);
+    launch(
+      course.gravityScale,
+      course.insertionSpeed,
+      course.atmosphere,
+      course.wind,
+    );
   let ship = launchShip(),
     trail: { x: number; y: number }[] = [];
   let width = 0,
@@ -90,6 +106,9 @@ export function fly(
   let canvasPointer: number | null = null;
   let pendingTap = false;
   const events = new AbortController();
+  const windAudio = course.wind
+    ? bindWindAudio(course.wind, explosion, events.signal)
+    : null;
   const opts = { signal: events.signal };
   const touch = bindTouchControls(hud, events.signal, clear);
   // CSS reserves room for the HUD. Measure only when the flight area changes.
@@ -118,7 +137,9 @@ export function fly(
     );
   }
   function clear() {
+    voyager?.silence();
     audio.jets(false);
+    windAudio?.silence();
     keys.clear();
     touch.clear();
     canvasPointer = null;
@@ -219,6 +240,7 @@ export function fly(
   const status = hud.querySelector("aside output")!;
   function draw(now: number) {
     const running = started && !paused && !ship.crashed && index < gates.length;
+    voyager?.mute(explosion.muted);
     const brake = pressed("KeyS");
     const burning =
       running && (canvasPointer !== null || pressed("KeyW") || brake);
@@ -255,8 +277,12 @@ export function fly(
       pendingTap = false;
       const before = { x: ship.x, y: ship.y };
       ticks++;
-      const impact = step(ship, thrust * Math.cos(dir), thrust * Math.sin(dir));
+      voyager?.tick(ticks);
+      const impact =
+        step(ship, thrust * Math.cos(dir), thrust * Math.sin(dir)) ??
+        (voyager?.hits(before, ship, ticks - 1) ? "voyager" : undefined);
       if (impact) {
+        ship.crashed = true;
         chicken?.silence();
         if (!explosion.muted) void explosion.play().catch(() => {});
         if (!reducedMotion.matches)
@@ -282,6 +308,7 @@ export function fly(
         }
       }
       if (ship.crashed || index === gates.length) clear();
+      else windAudio?.cross(before, ship);
       trail.push({ x: ship.x, y: ship.y });
       if (trail.length > 260) trail.shift();
       elapsed -= dt;
@@ -297,6 +324,23 @@ export function fly(
     const blast = explosionState
       ? Math.min(1, (now - explosionState.start) / blastDuration)
       : 0;
+    if (flybys && !reducedMotion.matches && !approaching && !explosionState) {
+      c.save();
+      c.globalAlpha = Math.min(
+        1,
+        Math.max(0, (warningRadius - distance()) / 24),
+      );
+      flybys(
+        c,
+        width,
+        height,
+        ticks * dt,
+        courseRadius * scale,
+        offsetX,
+        offsetY,
+      );
+      c.restore();
+    }
     if ((approaching && !paused) || explosionState?.cause === "belt") {
       drawBelt(
         c,
@@ -313,6 +357,8 @@ export function fly(
     // Keep Uranus's thin ringlets continuous at small display sizes.
     if (course.body === "Uranus") c.imageSmoothingQuality = "medium";
     c.drawImage(globe, -2 * radius, -2 * radius, 4 * radius, 4 * radius);
+    if (ship.wind)
+      drawWind(c, ship.wind, reducedMotion.matches ? 0 : ticks * dt);
     if (course.body === "Mars")
       drawCuriosity(c, radius, ticks * dt, reducedMotion.matches);
     if (course.body === "Jupiter")
@@ -329,12 +375,15 @@ export function fly(
     c.beginPath();
     c.moveTo(ship.x, ship.y);
     const previousPosition = { x: 0, y: 0 };
-    let predicted: "planet" | "belt" | "chicken" | "spit" | undefined;
+    let predicted: Exclude<FlightResult, "victory" | null> | undefined;
     for (let i = 0; i < 720 && !future.crashed; i++) {
       previousPosition.x = future.x;
       previousPosition.y = future.y;
       predicted = step(future);
-      if (!predicted && chicken?.spitHits(previousPosition, future, i)) {
+      if (!predicted && voyager?.hits(previousPosition, future, ticks + i)) {
+        predicted = "voyager";
+        future.crashed = true;
+      } else if (!predicted && chicken?.spitHits(previousPosition, future, i)) {
         predicted = "spit";
         future.crashed = true;
       } else if (
@@ -363,6 +412,7 @@ export function fly(
       c.stroke();
     }
     c.globalAlpha = 1;
+    voyager?.draw(c, ticks, reducedMotion.matches);
     chicken?.draw(c, halfWidth, reducedMotion.matches);
     c.restore();
     c.save();

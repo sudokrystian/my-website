@@ -22,12 +22,13 @@ function drawTile(c: CanvasRenderingContext2D, tile: number, size: number) {
   );
 }
 
-function drawMeteor(
+export function drawMeteor(
   c: CanvasRenderingContext2D,
   variant: number,
   size: number,
   time: number,
 ) {
+  if (!meteors.naturalWidth) return;
   const wake = Math.floor((time * wakeFrames) / 1000) % wakeFrames;
   drawTile(c, columns + wake, size);
   drawTile(c, variant, size);

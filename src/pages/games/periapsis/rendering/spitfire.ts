@@ -9,12 +9,23 @@ import { dt } from "../game/physics";
 import { frames } from "./chickenSprite";
 
 // 48 flight frames at 60 fps, followed by 72 attack frames at 30 fps.
-export function captainFrame(tick: number, reduced: boolean) {
+export function captainFrame(
+  tick: number,
+  reduced: boolean,
+  flightTick = tick,
+) {
   const age = tick - puffStart;
   if (age < 0 || age >= 72 * 4)
-    return reduced ? 0 : Math.floor(tick / 2) % frames;
+    return reduced ? 0 : Math.floor(flightTick / 2) % frames;
   if (reduced) return age < warningTicks ? 89 : 94;
   return frames + Math.floor(age / 4);
+}
+
+// Pitch the beak up, overshoot, then settle without moving the hitbox.
+export function patrolRecoil(tick: number) {
+  const t = (tick - fireTick) * dt;
+  if (t <= 0 || t >= 0.5) return 0;
+  return -0.85 * Math.sin(6 * Math.PI * t) * Math.exp(-7 * t);
 }
 
 export function drawCharge(

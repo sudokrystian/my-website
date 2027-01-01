@@ -74,20 +74,56 @@ All eight gates have radius 34. Brake into the inner pass, climb to the high gat
 
 The reference flight uses three 0.20 s burns and peaks at 315.6 units from the center, inside the 320-unit warning boundary. Coasting clears only gate 1. Skipping the last burn leaves the ship at four gates after 25 seconds. Shortening the climb and correction to 23 and 21 ticks gives a 17.73 s finish. Recheck the 18-second target once the chickens and booster are in play.
 
-### Neptune — orbital patrol
+### Neptune — Fowl Weather / Pogoda pod kurczakiem
 
-Bring back the tested clockwise patrol here to raise the difficulty. Start at 235° on an ellipse with radii 294 and 277, one lap every 16 seconds. Turn the bird along the tangent, repeat the path on restart and use the same positions for live hits and the flight forecast. Playtest the returning threat before combining it with projectiles.
+Playtest each step separately. Aim for 35–50 seconds with several altitude changes over roughly three orbits. Keep gate radius 34 for touch controls.
 
-**Campaign idea for review** — six Solar System levels followed by a final boss in open space beyond the Solar System.
+1. Neptune closes the six-level ranked campaign. Use 1.32× gravity, 0.93× insertion speed and no drag. Gates 1–2 establish the orbit, 3–5 cross the patrol, 6–8 dive toward the Great Dark Spot and 9–10 climb out.
+2. Captain Spitfire starts at 235° and patrols clockwise, diving twice per 20-second lap between radii 190 and 350. Face along the tangent, reset on restart and share the lethal path with the forecast.
+3. Try one shot every six seconds with a 1.5-second cheek puff and comic recoil. Aim at release, keep shots straight and let Neptune block them.
+4. Add a localized tangential wind above the Great Dark Spot. Show its direction with icy streaks. Let it boost or resist the ship without direct damage and include it in the flight forecast.
+5. Send one Private Panic across the outer orbit, then let a second one spin into Neptune in the storm with feathers and a dramatic squawk.
+6. Balance on desktop and mobile. Only revisit General Nugget's optional boost if the storm or escape needs it. Otherwise save it for the boss.
+7. Voyager 2 crosses the outer orbit with a Golden Record glint, radio static and a suspicious squawk. The forecast warns about collisions with the probe.
+8. Uranus's victory banner teases Voyager 2's transmission in both languages. Offer the escape cinematic after Neptune until the boss is ready.
+
+### Extended campaign — one way to Pluto
+
+Use the [destination assignments](destinations/README.md) to pick an independent task and the [parallel development workflow](rules/destinations.md) to hand it off. Keep the active Neptune prototype separate.
+
+**Thrust Away!** is the prequel to **Space Chicken Invasion**. Keep flying outward from the Moon. Each planet opens a chapter, followed by missions around its moons before the next planet unlocks. The final boss fight takes place at Pluto. End there with a teaser for the sequel. There is no return leg to Earth.
+
+Keep the current courses as the starting point for each chapter. Prototype the moon missions individually after Neptune. The lineup below is a design shortlist, with the order and difficulty within each chapter open to playtesting.
+
+| Chapter | Moon missions to prototype | More ideas for later |
+|---|---|---|
+| Moon | Keep First Flight as the opening tutorial. | |
+| Mars | **Phobos & Deimos · Double Trouble** — introduce two gravity sources. Pass between the moons and transfer from one orbit to the other. Let a chicken escape one moon only to get caught by the other. | Start with fixed positions before testing moving moons. |
+| Jupiter | **Io** — glowing vents telegraph eruptions that roast Private Panic. **Europa** — catch jets from glowing ice fractures to reach higher gates. **Ganymede** — auroras signal magnetic pulses. Try General Nugget’s lightning bolts here if the boost is still unused. | A mysterious shadow beneath Europa’s ice. A crater field on Callisto. |
+| Saturn | **Titan** — enter and escape dense atmospheric drag through methane storms and parachuting chickens. **Enceladus** — chain south-pole geysers for altitude, dodging frozen chickens. **Janus & Epimetheus** — time a transfer as the moons exchange inner and outer orbits. | Mimas’s crater as a cannon, Iapetus’s contrasting hemispheres for a light-and-dark challenge. |
+| Uranus | **Miranda** — dive into a canyon and climb past cliffs using terrain collisions that match the silhouette. **Cordelia & Ophelia** — navigate a corridor between moving debris belts shaped by the shepherd moons. | Keep ordinary decorative rings harmless and make dangerous debris visually distinct. |
+| Neptune | **Triton** — launch clockwise with reversed gate order, opposing traffic and nitrogen geysers. Keep controls familiar. **Naiad & Thalassa** — weave through a repeating two-above, two-below pattern. | Nereid for extreme elliptical slingshots. Hide a Konami Code nod in the moon dance. |
+| Pluto | **Final boss** — try Project Chickenheimer as the working name. Reveal the Golden Record connection and end the game after the battle. | Cut to the **Space Chicken Invasion** teaser before the credits. |
+
+Use the same forces, moving bodies and terrain in the flight forecast and live simulation. Replay fixed inputs after restart and check readability on a phone. Keep the current campaign playable while testing each new mechanic separately.
+
+### Chapter checkpoints — planned before the moon expansion
+
+- [ ] Unlock the next chapter on the last required mission’s victory, before leaving the results screen. For example, clearing Mars and its moon missions permanently unlocks Jupiter on this browser. Closing the tab before launch must preserve that unlock.
+- [ ] Offer **Continue** at the furthest unlocked chapter, **Choose chapter** for any earlier unlocked start and **New run** from the Moon. Show the destination in English or Polish. Restart each chapter at its first mission. Starting over or replaying Mars must never revoke Jupiter.
+- [ ] Store unlocked chapter IDs (for example `moon`, `mars`, `jupiter`) and Pluto completion under `periapsis.progress.v1` using the existing `readSetting` and `writeSetting` helpers. Keep unlocks independent of level numbers, translations and the top three scores. Validate on load, ignore unknown IDs and keep playing in memory if storage is unavailable. Saves are local to the browser profile and clearing site data removes them.
+- [ ] **Approved leaderboard rule** — reserve the leaderboard for full campaign runs. Start fresh at the Moon and follow the entire required route. Continue and chapter selection can unlock subsequent chapters and show elapsed time but never submit scores. Developer launches never affect saves or rankings. See the [checkpoint handoff](destinations/checkpoints.md).
+- [ ] Test the Mars → Jupiter boundary, reload before and after launch, earlier chapter replay, language switching, missing or corrupt saves, blocked storage, developer isolation and Pluto completion. Finish the campaign design before deciding whether long chapters also need mid-chapter saves.
+
+### Current campaign and playtesting
 
 See [space Easter eggs and the Golden Record conspiracy](easter-eggs.md) for the story reveal and optional sightings by level.
 
 - [x] Introduce the alien invasion and the goal of escaping the Solar System alongside the launch instructions in the **First Flight** briefing.
 - Level 3, **First Contact** (Jupiter), has two dives per attempt.
 - Level 4, **Lord of the Wings** (Saturn), has five gates and a repeating sequence of horizontal crossings and diagonal dives. The rings are decorative. Chickens that hit Saturn burst into feathers.
-- Level 5, **GMO Chickens** (Uranus), closes the ranked campaign. Development picker runs remain unranked. Keep the [golden chicken and lightning bolts](decisions/0002-uranus-pickups.md) optional for future playtesting.
-- Save **Project Chickenheimer** as a possible name for the final boss beyond the Solar System.
-- Leave level 6 and the boss mechanics open until we have more playtest feedback.
+- Level 5, **GMO Chickens** (Uranus), leads to level 6, **Fowl Weather** (Neptune). Development picker runs remain unranked. Keep the [golden chicken and lightning bolts](decisions/0002-uranus-pickups.md) optional for future playtesting.
+- Leave the boss mechanics open until we have more playtest feedback.
 
 **Playtest** — watch five people without coaching. Aim for four to clear a gate within a minute and three to voluntarily retry. Record where they lose control. If drifting feels better than orbit planning, try Neon Drifter, a neon time trial with the same gates and scoring.
 

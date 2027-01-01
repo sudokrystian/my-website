@@ -6,13 +6,14 @@ export type FlightCopy = typeof resources.en.periapsis.flight;
 
 export function flightWarning(
   warnings: FlightCopy["warnings"],
-  predicted: "planet" | "belt" | "chicken" | "spit" | undefined,
+  predicted: "planet" | "belt" | "chicken" | "spit" | "voyager" | undefined,
   nearBelt: boolean,
   mobile: boolean,
   inAtmosphere = false,
 ) {
   if (predicted === "belt") return mobile ? warnings.touchBelt : warnings.belt;
   if (predicted === "chicken") return warnings.chicken;
+  if (predicted === "voyager") return warnings.voyager;
   if (predicted === "spit") return warnings.spit;
   if (predicted === "planet") return warnings.planet;
   if (inAtmosphere) return warnings.drag;

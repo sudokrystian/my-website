@@ -36,6 +36,7 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.clearAllMocks();
   localStorage.removeItem("periapsis.scores.v1");
+  localStorage.removeItem("periapsis.muted");
 });
 
 it("keeps Polish instructions, planet names and scores through the campaign", () => {
@@ -76,7 +77,7 @@ it("keeps Polish instructions, planet names and scores through the campaign", ()
   expect(screen.getByText("0:10.80")).toBeVisible();
 });
 
-it("briefs pilots on Saturn and ranks all five levels after Uranus", () => {
+it("briefs pilots on Uranus and ranks all six levels after Neptune", () => {
   openGame("en");
   fireEvent.keyDown(window, { key: "Enter" });
   for (const time of [460, 620, 1040]) {
@@ -89,15 +90,34 @@ it("briefs pilots on Saturn and ranks all five levels after Uranus", () => {
   fireEvent.click(screen.getByText("Onward to GMO Chickens →"));
   expect(screen.getByRole("heading", { name: "Uranus" })).toBeVisible();
   finish("victory", 1834);
-  expect(screen.getByText("GMO Chickens").nextElementSibling).toHaveTextContent(
-    "0:18.34",
+  expect(screen.getByRole("note")).toHaveTextContent("Voyager 2");
+  expect(screen.getByRole("note")).toHaveTextContent("clucking");
+  expect(screen.queryByText("Escape the Solar System…")).toBeNull();
+  expect(screen.getByText("5 levels")).toBeVisible();
+  fireEvent.click(screen.getByText("Onward to Fowl Weather →"));
+  finish("voyager");
+  expect(screen.getByText(/You crashed into Voyager 2!/)).toHaveTextContent(
+    "NASA",
+  );
+  expect(loadScores()[0].times).toHaveLength(5);
+  finish(null);
+  finish("victory", 3720);
+  expect(screen.getByText("Fowl Weather").nextElementSibling).toHaveTextContent(
+    "0:37.20",
   );
   expect(screen.getByText("Total time").nextElementSibling).toHaveTextContent(
-    "0:48.76",
+    "1:25.96",
   );
-  expect(screen.getByText("5 levels")).toBeVisible();
-  expect(loadScores()[0].times).toEqual([460, 620, 1040, 922, 1834]);
+  expect(screen.getByText("6 levels")).toBeVisible();
+  expect(loadScores()[0].times).toEqual([460, 620, 1040, 922, 1834, 3720]);
+  expect(screen.queryByTitle("Escape the Solar System…")).toBeNull();
+  fireEvent.click(screen.getByText("Escape the Solar System…"));
+  expect(screen.getByTitle("Escape the Solar System…")).toHaveAttribute(
+    "src",
+    "/cinematics/ending.html?autoplay&lang=en&muted=0",
+  );
   fireEvent.click(screen.getByText("New run"));
+  expect(screen.queryByTitle("Escape the Solar System…")).toBeNull();
   expect(screen.getByRole("heading", { name: "Moon" })).toBeVisible();
   finish("victory", 450);
   expect(
@@ -117,11 +137,20 @@ it("shows the Polish Uranus briefing and keeps practice unranked", async () => {
   expect(screen.getByRole("note")).toHaveTextContent("Kurczaki GMO");
   fireEvent.click(screen.getByText("Lecimy dalej · Kurczaki GMO →"));
   finish("victory", 1834);
-  expect(screen.getByText("Kurczaki GMO").nextElementSibling).toHaveTextContent(
-    "0:18.34",
+  expect(screen.getByRole("note")).toHaveTextContent("Voyager 2");
+  expect(screen.getByRole("note")).toHaveTextContent("gdacze");
+  fireEvent.click(screen.getByText("Lecimy dalej · Zawiało kurczakiem →"));
+  finish("voyager");
+  expect(screen.getByText(/Zderzenie z sondą Voyager 2!/)).toHaveTextContent(
+    "NASA",
   );
+  finish(null);
+  finish("victory", 3720);
+  expect(
+    screen.getByText("Zawiało kurczakiem").nextElementSibling,
+  ).toHaveTextContent("0:37.20");
   expect(screen.getByText("Łączny czas").nextElementSibling).toHaveTextContent(
-    "0:27.56",
+    "1:04.76",
   );
   expect(localStorage.getItem("periapsis.scores.v1")).toBeNull();
 });
@@ -131,9 +160,43 @@ it("times a direct Uranus launch without ranking it", async () => {
   fireEvent.click(await screen.findByRole("button", { name: /GMO Chickens/ }));
   finish("victory", 1834);
   expect(screen.getByText(/Nice flying, pilot!/)).toBeVisible();
-  expect(screen.getAllByText("0:18.34")).toHaveLength(2);
+  expect(
+    screen.getByText("GMO Chickens · 0:18.34 · Total 0:18.34"),
+  ).toBeVisible();
   expect(localStorage.getItem("periapsis.scores.v1")).toBeNull();
 });
+
+it.each([
+  ["en", "Fowl Weather", "Neptune"],
+  ["pl", "Zawiało kurczakiem", "Neptun"],
+] as const)(
+  "keeps direct Neptune launches unranked in %s",
+  async (language, name, body) => {
+    openGame(language);
+    fireEvent.click(await screen.findByRole("button", { name: "06 " + name }));
+    expect(screen.getByRole("heading", { name: body })).toBeVisible();
+    expect(vi.mocked(fly).mock.lastCall![3]).toMatchObject({
+      id: "neptune",
+      gravityScale: 1.32,
+      insertionSpeed: 0.93,
+    });
+    expect(screen.getByText("0 / 10")).toBeVisible();
+    finish("victory", 3720);
+    expect(screen.getAllByText("0:37.20")).toHaveLength(2);
+    if (language === "pl") {
+      fireEvent.click(screen.getByRole("button", { name: "Wycisz" }));
+      const escape = "Ucieknij z Układu Słonecznego…";
+      fireEvent.click(screen.getByText(escape));
+      expect(screen.getByTitle(escape)).toHaveAttribute(
+        "src",
+        "/cinematics/ending.html?autoplay&lang=pl&muted=1",
+      );
+      fireEvent.click(screen.getByText("Nowy lot"));
+      expect(screen.getByRole("heading", { name: "Księżyc" })).toBeVisible();
+    }
+    expect(localStorage.getItem("periapsis.scores.v1")).toBeNull();
+  },
+);
 
 it("uses the Polish plural for five completed levels", () => {
   const i18n = createI18n("pl");

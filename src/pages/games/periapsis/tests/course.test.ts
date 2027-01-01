@@ -1,10 +1,12 @@
 import {
   advance,
   firstFlight,
+  fowlWeather,
   lordOfTheWings,
   martianOrbit,
   theGoldenGoose,
 } from "../game/course";
+import { hitsVoyager } from "../game/voyager";
 import {
   dt,
   fullThrust,
@@ -20,7 +22,7 @@ import {
   createChicken,
 } from "../game/chicken";
 
-it("continues from Saturn to Uranus in the production campaign", async () => {
+it("closes the production campaign on Neptune", async () => {
   vi.stubEnv("DEV", false);
   try {
     vi.resetModules();
@@ -31,11 +33,81 @@ it("continues from Saturn to Uranus in the production campaign", async () => {
       "Jupiter",
       "Saturn",
       "Uranus",
+      "Neptune",
     ]);
   } finally {
     vi.unstubAllEnvs();
     vi.resetModules();
   }
+});
+
+describe("Fowl Weather", () => {
+  function flyNeptune(burns: [number, number][]) {
+    const ship = launch(
+      fowlWeather.gravityScale,
+      fowlWeather.insertionSpeed,
+      undefined,
+      fowlWeather.wind,
+    );
+    const squawk = new Audio();
+    squawk.muted = true;
+    squawk.pause = vi.fn();
+    const captain = createChicken(squawk, squawk, fowlWeather.chickens);
+    let gate = 0;
+    for (let tick = 0; tick < 50 / dt && gate < 10; tick++) {
+      const before = { ...ship };
+      // Positive durations thrust along the velocity vector, negative ones brake.
+      const burn = burns.find(
+        ([start, duration]) =>
+          tick >= start && tick < start + Math.abs(duration),
+      );
+      const acceleration = burn
+        ? (Math.sign(burn[1]) * fullThrust) / Math.hypot(ship.vx, ship.vy)
+        : 0;
+      step(ship, ship.vx * acceleration, ship.vy * acceleration);
+      if (ship.crashed || Math.hypot(ship.x, ship.y) >= warningRadius) {
+        throw new Error(`Unsafe Neptune route at tick ${tick}`);
+      }
+      if (
+        hitsVoyager(before, ship, tick) ||
+        captain.hits(before, ship, 320) ||
+        captain.spitHits(before, ship)
+      )
+        return gate;
+      captain.tick(ship);
+      gate = advance(fowlWeather, gate, before, ship);
+    }
+    return gate;
+  }
+
+  it("requires a maneuver after the first gate", () => {
+    expect(flyNeptune([])).toBe(1);
+  });
+
+  it("intercepts a pilot who brakes too long before the climb after gate eight", () => {
+    expect(fowlWeather.gates).toHaveLength(10);
+    expect(
+      flyNeptune([
+        [192, 20],
+        [1420, -26],
+        [1720, -57],
+        [2710, -30],
+        [3010, 20],
+      ]),
+    ).toBe(8);
+  });
+
+  it("can dodge the shots and patrol without entering the warning zone", () => {
+    expect(
+      flyNeptune([
+        [192, 20],
+        [1420, -26],
+        [1720, -57],
+        [2710, -24],
+        [3010, 20],
+      ]),
+    ).toBe(10);
+  });
 });
 
 it("coasts through only the first Mars gate and climbs back out", () => {

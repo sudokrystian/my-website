@@ -1,7 +1,20 @@
-import { dt, launch, radius, step, type Ship } from "./physics";
-import type { Course } from "./course";
+import {
+  dt,
+  hitsMovingBody,
+  launch,
+  radius,
+  step,
+  type Point,
+  type Ship,
+} from "./physics";
+import { fowlWeather, type Course } from "./course";
 import { drawFeathers } from "../rendering/feathers";
-import { captainFrame, drawCharge, drawSpit } from "../rendering/spitfire";
+import {
+  captainFrame,
+  drawCharge,
+  drawSpit,
+  patrolRecoil,
+} from "../rendering/spitfire";
 import {
   fireTick,
   lockTick,
@@ -9,6 +22,7 @@ import {
   puffStart,
   shoot,
   spitRadius,
+  warningTicks,
   type Shot,
 } from "./spitfire";
 import {
@@ -37,6 +51,32 @@ const approachTicks = Math.round(2.5 / dt);
 const flybyCenter = Math.round(8.8 / dt);
 const crashTick = Math.round(18.4 / dt);
 const diveAngle = 0.4;
+const neptuneCrossing = Math.round(8.3 / dt);
+const stormEntry = Math.round(18.6 / dt);
+const stormImpact = Math.round(20.25 / dt);
+
+// Sample one clockwise lap with two dives between radii 350 and 190.
+// The forecast reads two positions per tick for up to six seconds per frame.
+function makePatrol() {
+  const ticks = Math.round(20 / dt);
+  return Array.from({ length: ticks }, (_, tick) => {
+    const progress = tick / ticks;
+    const turn = 2 * Math.PI * progress;
+    const angle = (235 * Math.PI) / 180 + turn;
+    const distance = 270 + 80 * Math.sin(2 * turn);
+    // Radial change per radian keeps the beak tangent on climbs and dives.
+    const slope = 160 * Math.cos(2 * turn);
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    return {
+      x: distance * cos,
+      y: distance * sin,
+      heading: angle + Math.atan2(distance, slope),
+      progress,
+    };
+  });
+}
+let patrol: ReturnType<typeof makePatrol> | undefined;
 
 // Sample once so drawing, collision checks and the six-second forecast all
 // follow exactly the same gravity and drag without re-integrating each frame.
@@ -76,23 +116,38 @@ export function crossing(
     pass,
     pattern,
     dives,
+    orbit: pattern === "patrol" ? (patrol ??= makePatrol()) : undefined,
     tick: 0,
     callAt: Math.round(flightTicks / 2 + (Math.random() * 2 - 1) / dt),
   };
 }
 
+const shotInterval = Math.round(6 / dt);
+const firstPuff = shotInterval - warningTicks;
+
+// Keep the attack animation clock independent of the patrol lap.
+function attackTick(state: ReturnType<typeof crossing>) {
+  if (!state.orbit) return state.tick;
+  const elapsed = state.pass * state.orbit.length + state.tick;
+  return elapsed < firstPuff
+    ? 0
+    : puffStart + ((elapsed - firstPuff) % shotInterval);
+}
+
 export function tickChicken(state: ReturnType<typeof crossing>) {
   if (state.dives && state.pass >= state.dives.length) return false;
   state.tick++;
-  if (state.tick === (state.pattern === "flock" ? flockTicks : cycleTicks)) {
+  const period =
+    state.orbit?.length ??
+    (state.pattern === "flock" ? flockTicks : cycleTicks);
+  if (state.tick === period) {
     Object.assign(state, crossing(state.pass + 1, state.pattern, state.dives));
   }
-  return state.pattern === "spitfire"
-    ? state.tick === puffStart
+  return state.pattern === "spitfire" || state.orbit
+    ? attackTick(state) === puffStart
     : state.tick === state.callAt;
 }
 
-type Point = { x: number; y: number };
 type Forecast = { primary: number; secondary: number };
 
 // Extend only the ends of a crossing so the timing at the gates stays fixed.
@@ -108,6 +163,7 @@ export function chickenPosition(
   ahead = 0,
 ) {
   const ticks = state.tick + ahead;
+  if (state.orbit) return state.orbit[ticks % state.orbit.length];
   const flock = state.pattern === "flock";
   const tick = ticks % (flock ? flockTicks : cycleTicks);
   if (tick >= flightTicks) return null;
@@ -152,20 +208,53 @@ export function chickenPosition(
   };
 }
 
+function flyAcross(offset: number, halfWidth: number, y: number) {
+  const halfPath = (crossingSpeed * flightTicks * dt) / 2;
+  return {
+    x: crossingX(offset * dt * crossingSpeed, halfPath, halfWidth),
+    y,
+    progress: 0.5 + offset / flightTicks,
+    diving: false,
+  };
+}
+
+// Two birds per attempt. The storm pass straddles Spitfire's first lap.
+export function neptuneWingman(tick: number, halfWidth: number) {
+  const offset = tick - neptuneCrossing;
+  if (Math.abs(offset) <= flightTicks / 2)
+    return flyAcross(offset, halfWidth, -265);
+
+  const approach = stormEntry - tick;
+  if (approach > diveTicks || tick > stormImpact) return null;
+  const wind = fowlWeather.wind;
+  const start = wind.angle + wind.halfArc * 0.6;
+  const progress = Math.max(0, -approach / (stormImpact - stormEntry));
+  const angle = start - wind.halfArc * 1.2 * progress ** 2;
+  // Ease into the current, then sweep down to the surface along its arc.
+  const gap = wind.outerRadius - radius - hitRadius;
+  const speed = gap / (stormImpact - stormEntry);
+  const lead = Math.max(0, approach / diveTicks);
+  const reach = 440;
+  const distance =
+    wind.outerRadius +
+    approach * speed +
+    (reach - speed * diveTicks) * lead ** 2;
+  const halfPath = -(wind.outerRadius + reach) * Math.cos(start);
+  return {
+    x: crossingX(distance * Math.cos(angle), halfPath, halfWidth),
+    y: distance * Math.sin(angle),
+    progress,
+    diving: true,
+  };
+}
+
 // Private Panic crosses the climb to gate 4, then dives through the final turn.
 // One cycle spans both of Spitfire's passes, including the gaps between them.
 export function uranusWingman(ticks: number, halfWidth: number) {
   const tick = ticks % (2 * cycleTicks);
   const offset = tick - flybyCenter;
-  if (Math.abs(offset) <= flightTicks / 2) {
-    const halfPath = (crossingSpeed * flightTicks * dt) / 2;
-    return {
-      x: crossingX(offset * dt * crossingSpeed, halfPath, halfWidth),
-      y: -225, // Only graze the planet-facing edge of gate 4.
-      progress: 0.5 + offset / flightTicks,
-      diving: false,
-    };
-  }
+  if (Math.abs(offset) <= flightTicks / 2)
+    return flyAcross(offset, halfWidth, -225);
   const remaining = crashTick - tick;
   if (remaining < 0 || remaining > diveTicks) return null;
   // Start offscreen on wide displays and ease into the same final approach.
@@ -196,7 +285,6 @@ export function divePosition(ticks: number) {
   return { x: side * 0.8 * distance, y: -0.6 * distance, progress };
 }
 
-// Test relative motion over the tick so a fast ship cannot tunnel through.
 export function hitsChicken(
   from: Point,
   to: Point,
@@ -205,15 +293,7 @@ export function hitsChicken(
   collisionRadius = hitRadius,
 ) {
   if (!start || !end) return false;
-  const x = from.x - start.x,
-    y = from.y - start.y;
-  const dx = to.x - end.x - x,
-    dy = to.y - end.y - y;
-  const length2 = dx * dx + dy * dy;
-  const t = length2
-    ? Math.max(0, Math.min(1, -(x * dx + y * dy) / length2))
-    : 0;
-  return Math.hypot(x + t * dx, y + t * dy) <= collisionRadius;
+  return hitsMovingBody(from, to, start, end, collisionRadius);
 }
 export function createChicken(
   squawk: HTMLAudioElement,
@@ -226,10 +306,18 @@ export function createChicken(
   let shot: Shot | undefined;
   let lockedTarget: Point | undefined;
   let aim = 0;
+  const patrolling = pattern === "patrol";
   const { drawSprite } = createChickenSprite(size);
-  const spitfire = captain ? createChickenSprite(108, true) : null;
+  const spitfire =
+    captain || patrolling ? createChickenSprite(108, true) : null;
   let state = crossing(0, pattern, dives);
-  const wingmanTick = () => (state.pass % 2) * cycleTicks + state.tick;
+  const wingman = patrolling ? neptuneWingman : uranusWingman;
+  const wingmanTick = () =>
+    state.orbit
+      ? state.pass * state.orbit.length + state.tick
+      : (state.pass % 2) * cycleTicks + state.tick;
+  const crossingCenter = patrolling ? neptuneCrossing : flybyCenter;
+  const impactTick = patrolling ? stormImpact : crashTick;
   const flock = pattern === "flock";
   function drawBird(
     c: CanvasRenderingContext2D,
@@ -239,12 +327,14 @@ export function createChicken(
   ) {
     if (!position) return;
     const { progress, x } = position;
-    const angle = diving
-      ? Math.sign(x) * progress * Math.PI * 3
-      : 0.28 * Math.sin(progress * Math.PI * 4);
+    let angle = 0.28 * Math.sin(progress * Math.PI * 4);
+    if (diving)
+      angle = patrolling
+        ? -Math.PI * 6 * progress ** 2
+        : Math.sign(x) * progress * Math.PI * 3;
     // Keep the diving bird half a wingbeat behind the crossing bird.
     const offset = diving ? frames / 2 : 0;
-    const tick = captain ? wingmanTick() : state.tick;
+    const tick = spitfire ? wingmanTick() : state.tick;
     const frame = reducedMotion
       ? 0
       : (Math.floor(tick / ticksPerFrame) + offset) % frames;
@@ -302,18 +392,24 @@ export function createChicken(
     // spawn on the same path must not inherit the previous bird's warning.
     forecast(halfWidth: number, visible: (point: Point) => boolean): Forecast {
       const bird = chickenPosition(state, halfWidth);
-      const primary = bird && visible(bird) ? flightTicks - state.tick : 0;
+      // The same captain stays in flight across the lap boundary.
+      const primary =
+        bird && visible(bird)
+          ? state.orbit
+            ? Infinity
+            : flightTicks - state.tick
+          : 0;
       let secondary = 0;
       if (flock) {
         const dive = divePosition(state.tick);
         if (dive && visible(dive)) secondary = -timeSinceImpact(state.tick);
-      } else if (captain) {
+      } else if (spitfire) {
         const tick = wingmanTick();
-        const wingman = uranusWingman(tick, halfWidth);
-        if (wingman && visible(wingman)) {
-          const end = wingman.diving
-            ? crashTick
-            : flybyCenter + flightTicks / 2;
+        const bird = wingman(tick, halfWidth);
+        if (bird && visible(bird)) {
+          const end = bird.diving
+            ? impactTick
+            : crossingCenter + flightTicks / 2;
           secondary = end - tick;
         }
       }
@@ -338,13 +434,13 @@ export function createChicken(
       )
         return true;
       if (forecast && ahead >= forecast.secondary) return false;
-      if (captain) {
+      if (spitfire) {
         const tick = wingmanTick() + ahead;
         return hitsChicken(
           from,
           to,
-          uranusWingman(tick, halfWidth),
-          uranusWingman(tick + 1, halfWidth),
+          wingman(tick, halfWidth),
+          wingman(tick + 1, halfWidth),
         );
       }
       const tick = state.tick + ahead;
@@ -355,7 +451,7 @@ export function createChicken(
     },
     spitHits(from: Point, to: Point, ahead = 0) {
       if (!shot) return false;
-      const age = state.tick - fireTick + ahead;
+      const age = attackTick(state) - fireTick + ahead;
       if (age + 1 >= shot.path.length) return false;
       return hitsChicken(
         from,
@@ -366,15 +462,38 @@ export function createChicken(
       );
     },
     get charging() {
-      return captain && state.tick >= puffStart && state.tick < fireTick;
+      const tick = attackTick(state);
+      return (captain || patrolling) && tick >= puffStart && tick < fireTick;
     },
     tick(ship?: Point | Ship) {
       if (tickChicken(state)) play(squawk);
-      if (captain) {
+      if (spitfire) {
         const tick = wingmanTick();
-        if (tick === flybyCenter || tick === crashTick - diveTicks / 2)
-          play(squawk);
-        if (tick === crashTick) play(impact);
+        const call = patrolling ? stormEntry : crashTick - diveTicks / 2;
+        if (tick === crossingCenter || tick === call) play(squawk);
+        if (tick === impactTick) play(impact);
+      }
+      if (state.orbit) {
+        const point = state.orbit[state.tick];
+        const tick = attackTick(state);
+        if (tick === puffStart) shot = undefined;
+        if (ship && tick >= puffStart && tick <= fireTick) {
+          // Aim at the pilot's current position. Only Uranus leads the shot.
+          const target = Math.atan2(ship.y - point.y, ship.x - point.x);
+          const delta = target - point.heading - aim;
+          aim +=
+            Math.atan2(Math.sin(delta), Math.cos(delta)) *
+            (tick === fireTick ? 1 : 0.1);
+          if (tick === fireTick) {
+            shot = shoot(point, ship);
+            if (spit) play(spit);
+          }
+        } else if (tick > fireTick + 10) {
+          aim = Math.atan2(Math.sin(aim), Math.cos(aim)) * 0.94;
+        }
+        return;
+      }
+      if (captain) {
         if (state.tick === 0) {
           shot = undefined;
           lockedTarget = undefined;
@@ -412,12 +531,28 @@ export function createChicken(
     ) {
       if (spitfire) {
         const tick = wingmanTick();
-        const age = (tick - crashTick) * dt;
+        const age = (tick - impactTick) * dt;
         if (age < 0) {
-          const bird = uranusWingman(tick, halfWidth);
+          const bird = wingman(tick, halfWidth);
           if (bird) drawBird(c, bird, reducedMotion, bird.diving);
         } else if (!reducedMotion && age < 1) {
-          drawFeathers(c, uranusWingman(crashTick, halfWidth)!, age);
+          drawFeathers(c, wingman(impactTick, halfWidth)!, age);
+        }
+        if (state.orbit) {
+          const point = state.orbit[state.tick];
+          const attack = attackTick(state);
+          const frame = captainFrame(attack, reducedMotion, state.tick);
+          drawCharge(c, point.x, point.y, attack);
+          const kick = reducedMotion || !shot ? 0 : patrolRecoil(attack);
+          spitfire.drawSprite(
+            c,
+            point,
+            point.heading + aim + kick,
+            true,
+            frame,
+          );
+          if (shot) drawSpit(c, shot, attack, reducedMotion);
+          return;
         }
         const point = chickenPosition(state, halfWidth);
         if (point) {

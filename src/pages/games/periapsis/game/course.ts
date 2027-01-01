@@ -1,5 +1,5 @@
 import { gravityScale } from "./planetaryGravity";
-import type { Atmosphere } from "./physics";
+import type { Atmosphere, Wind } from "./physics";
 
 export const firstFlight = {
   id: "moon" as const,
@@ -72,10 +72,38 @@ export const theGoldenGoose = {
     { x: 279, y: -80 },
   ],
 };
+export const fowlWeather = {
+  id: "neptune" as const,
+  body: "Neptune",
+  gravityScale: gravityScale.neptune,
+  insertionSpeed: 0.93,
+  wind: {
+    angle: (3 * Math.PI) / 4,
+    halfArc: Math.PI / 4,
+    outerRadius: 184,
+    acceleration: 216,
+  },
+  chickens: "patrol" as const,
+  gateRadius: 34,
+  gates: [
+    { x: 192, y: -142 },
+    { x: -247, y: -12 },
+    { x: 6, y: 299 },
+    { x: 279, y: 71 },
+    { x: -42, y: -202 },
+    { x: -117, y: 86 },
+    { x: 78, y: -210 },
+    { x: -22, y: 169 },
+    { x: 299, y: -64 },
+    { x: -188, y: 176 },
+  ],
+};
+
 export type Course = Omit<typeof martianOrbit, "id"> & {
-  id: "moon" | "mars" | "jupiter" | "saturn" | "uranus";
+  id: "moon" | "mars" | "jupiter" | "saturn" | "uranus" | "neptune";
   atmosphere?: Atmosphere;
-  chickens?: "crossing" | "flock" | "spitfire";
+  wind?: Wind;
+  chickens?: "crossing" | "flock" | "spitfire" | "patrol";
 };
 
 export const courses: Course[] = [
@@ -84,6 +112,7 @@ export const courses: Course[] = [
   poultryInMotion,
   lordOfTheWings,
   theGoldenGoose,
+  fowlWeather,
 ];
 
 export function advance(

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
-import { readSetting, writeSetting } from "../game/storage";
+import { writeSetting } from "../game/storage";
 import type { Course } from "../game/course";
 import { FiVolume2, FiVolumeX } from "react-icons/fi";
 import squawk from "../assets/sounds/squawk.wav";
@@ -20,16 +20,17 @@ const tracks = [nightDrive, cassiopeia, nebulite, neon, hawk, signal, midnight];
 export function Music({
   started,
   chicken,
+  muted,
+  setMuted,
 }: {
   started: boolean;
   chicken: Course["chickens"];
+  muted: boolean;
+  setMuted: (muted: boolean) => void;
 }) {
   const { t } = useTranslation("periapsis");
   const player = useRef<HTMLAudioElement>(null);
   const [track, setTrack] = useState(0);
-  const [muted, setMuted] = useState(
-    () => readSetting("periapsis.muted") === "true",
-  );
   useEffect(() => {
     const audio = player.current!;
     audio.volume = 0.25;
@@ -48,7 +49,7 @@ export function Music({
       document.removeEventListener("visibilitychange", sync);
       audio.pause();
     };
-  }, [started, muted, track]);
+  }, [started, muted, track, setMuted]);
   const label = t(muted ? "menu.unmute" : "menu.mute");
   return (
     <>
@@ -63,7 +64,7 @@ export function Music({
         <>
           <audio data-squawk src={squawk} muted={muted} preload="auto" />
           <audio data-impact src={chickenImpact} muted={muted} preload="auto" />
-          {chicken === "spitfire" && (
+          {(chicken === "spitfire" || chicken === "patrol") && (
             <audio data-spit src={spit} muted={muted} preload="auto" />
           )}
         </>

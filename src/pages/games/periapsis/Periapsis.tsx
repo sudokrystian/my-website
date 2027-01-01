@@ -12,6 +12,7 @@ import sky3840 from "./assets/images/sky-wide-3840.webp";
 import portrait900 from "./assets/images/sky-portrait-900.webp";
 import portrait1440 from "./assets/images/sky-portrait-1440.webp";
 import { Music } from "./components/Music";
+import { readSetting } from "./game/storage";
 import { bindFlightAudio } from "./game/flightAudio";
 import {
   FiAlertTriangle,
@@ -57,6 +58,15 @@ const DevLevelPicker = import.meta.env.DEV
   ? lazy(() => import("./components/DevLevelPicker"))
   : null;
 
+const briefings = {
+  moon: null,
+  mars: null,
+  jupiter: null,
+  saturn: ["🪐", "victory.flock", "victory.rings"],
+  uranus: ["🧬", "victory.uranus", "victory.experiments"],
+  neptune: ["📡", "victory.neptune", "victory.signal"],
+} as const;
+
 export default function Periapsis() {
   const { language, url } = useLanguage();
   const { t, i18n } = useTranslation("periapsis");
@@ -75,9 +85,14 @@ export default function Periapsis() {
   const [result, setResult] = useState<FlightResult>(null);
   const course = courses[level];
   const next = courses[level + 1];
+  const briefing = next && briefings[next.id];
   const current = t(`levels.${course.id}`, { returnObjects: true });
   const title = "0" + (level + 1) + " · " + current.name;
   const [started, setStarted] = useState(false);
+  const [ending, setEnding] = useState(false);
+  const [muted, setMuted] = useState(
+    () => readSetting("periapsis.muted") === "true",
+  );
   const [scores, setScores] = useState(loadScores);
   const [run, setRun] = useState<Run | null>(null);
   const [practiceStart, setPracticeStart] = useState<number | null>(null);
@@ -117,19 +132,46 @@ export default function Periapsis() {
     window.addEventListener("keydown", start);
     return () => window.removeEventListener("keydown", start);
   }, [started]);
-  useEffect(
-    () =>
-      fly(
-        canvas.current!,
-        hud.current!,
-        started,
-        course,
-        flight,
-        (...args) => finish(...args),
-        audio.current!,
-      ),
-    [started, course, flight],
-  );
+  useEffect(() => {
+    if (ending) return;
+    return fly(
+      canvas.current!,
+      hud.current!,
+      started,
+      course,
+      flight,
+      (...args) => finish(...args),
+      audio.current!,
+    );
+  }, [started, course, flight, ending]);
+  if (ending) {
+    return (
+      <main lang={i18n.language} className="periapsis finale">
+        <PageMeta title={gameTitle} description={t("description")} />
+        <iframe
+          src={`/cinematics/ending.html?autoplay&lang=${language}&muted=${muted ? 1 : 0}`}
+          title={t("victory.escape")}
+          allow="autoplay"
+        />
+        <nav>
+          <button
+            onClick={() => {
+              setEnding(false);
+              setResult(null);
+              setRun(null);
+              setPracticeStart(null);
+              setLevel(0);
+            }}
+          >
+            <FiRotateCcw /> {t("victory.again")}
+          </button>
+          <Link to={url("/games")} aria-label={t("menu.exit")}>
+            <FiLogOut />
+          </Link>
+        </nav>
+      </main>
+    );
+  }
   return (
     <main lang={i18n.language} className="periapsis" ref={hud}>
       <PageMeta
@@ -161,7 +203,12 @@ export default function Periapsis() {
           <small>{title}</small>
         </div>
         <nav>
-          <Music started={started} chicken={course.chickens} />
+          <Music
+            started={started}
+            chicken={course.chickens}
+            muted={muted}
+            setMuted={setMuted}
+          />
           <button data-pause disabled={!started}>
             <FiPause />
             <FiPlay />
@@ -339,37 +386,25 @@ export default function Periapsis() {
               <p>{t("victory.drag")}</p>
             </div>
           )}
-          {(next?.id === "saturn" || next?.id === "uranus") && (
+          {briefing && (
             <div className="planet-warning" role="note">
               <h3>
-                <span aria-hidden="true">
-                  {next.id === "saturn" ? "🪐" : "🧬"}
-                </span>
+                <span aria-hidden="true">{briefing[0]}</span>
                 {t("victory.nextStop", { name: t(`levels.${next.id}.name`) })}
               </h3>
+              <p>{t(briefing[1])}</p>
               <p>
-                {t(next.id === "saturn" ? "victory.flock" : "victory.uranus")}
-              </p>
-              <p>
-                <em>
-                  {t(
-                    next.id === "saturn"
-                      ? "victory.rings"
-                      : "victory.experiments",
-                  )}
-                </em>
+                <em>{t(briefing[2])}</em>
               </p>
             </div>
           )}
           <button
             onClick={() => {
-              setResult(null);
               if (next) {
+                setResult(null);
                 setLevel(level + 1);
               } else {
-                setRun(null);
-                setPracticeStart(null);
-                setLevel(0);
+                setEnding(true);
               }
             }}
           >
@@ -377,7 +412,7 @@ export default function Periapsis() {
               <>{t("victory.next", { name: t(`levels.${next.id}.name`) })}</>
             ) : (
               <>
-                <FiRotateCcw /> {t("victory.again")}
+                <FaRocket /> {t("victory.escape")}
               </>
             )}
           </button>
