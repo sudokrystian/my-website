@@ -4,7 +4,11 @@ Use the first browser game to find a mechanic worth exploring in Unreal. Track t
 
 ## Thrust Away!
 
-**Thrust Away!** (internal name Periapsis) uses inverse-square gravity. Playtesters liked the current difficulty curve. Keep it as our reference while giving each world its own character.
+**Official game version 0.1.0 — Alpha** (internal name Periapsis). The core game works end to end. A complete run takes players from the Moon through Mars, Jupiter, Saturn and Uranus to Neptune, then into the ending cinematic and results. Orbital flight, gate navigation, hazards, desktop and touch controls, English and Polish, replay and personal bests are established. There is no final boss in this version. Preserve this playable route and its difficulty curve as the baseline for expansions.
+
+**Next expansion — [Pluto final boss](destinations/pluto.md).** After Neptune, an animated encounter with a giant chicken laying an enormous egg on Pluto leads into a fixed-screen arcade battle. The ship moves left and right along the bottom and fires upward. The egg hatches and the chick joins its parent against the player.
+
+**Moon missions — design exploration.** Give each moon a distinct mechanic, such as fighting two competing gravity fields. Whether these missions are optional or required remains undecided. Keep that choice open in progression and scoring.
 
 ### Flight instruments and onboarding
 
@@ -91,7 +95,7 @@ Playtest each step separately. Aim for 35–50 seconds with several altitude cha
 
 Use the [destination assignments](destinations/README.md) to pick an independent task and the [parallel development workflow](rules/destinations.md) to hand it off. Keep the active Neptune prototype separate.
 
-**Thrust Away!** is the prequel to **Space Chicken Invasion**. Keep flying outward from the Moon. Each planet opens a chapter, followed by missions around its moons before the next planet unlocks. The final boss fight takes place at Pluto. End there with a teaser for the sequel. There is no return leg to Earth.
+**Thrust Away!** is the prequel to **Space Chicken Invasion**. Keep flying outward from the Moon. Each planet opens a chapter that can include moon missions. The final boss fight takes place at Pluto. End there with a teaser for the sequel. There is no return leg to Earth.
 
 Keep the current courses as the starting point for each chapter. Prototype the moon missions individually after Neptune. The lineup below is a design shortlist, with the order and difficulty within each chapter open to playtesting.
 
@@ -109,7 +113,7 @@ Use the same forces, moving bodies and terrain in the flight forecast and live s
 
 ### Chapter checkpoints — planned before the moon expansion
 
-- [ ] Unlock the next chapter on the last required mission’s victory, before leaving the results screen. For example, clearing Mars and its moon missions permanently unlocks Jupiter on this browser. Closing the tab before launch must preserve that unlock.
+- [ ] Unlock the next chapter on the last required mission’s victory, before leaving the results screen. If the Mars moons are optional, clearing Mars unlocks Jupiter. If required, clearing the last required moon unlocks Jupiter. Closing the tab before launch must preserve that unlock.
 - [ ] Offer **Continue** at the furthest unlocked chapter, **Choose chapter** for any earlier unlocked start and **New run** from the Moon. Show the destination in English or Polish. Restart each chapter at its first mission. Starting over or replaying Mars must never revoke Jupiter.
 - [ ] Store unlocked chapter IDs (for example `moon`, `mars`, `jupiter`) and Pluto completion under `periapsis.progress.v1` using the existing `readSetting` and `writeSetting` helpers. Keep unlocks independent of level numbers, translations and the top three scores. Validate on load, ignore unknown IDs and keep playing in memory if storage is unavailable. Saves are local to the browser profile and clearing site data removes them.
 - [ ] **Approved leaderboard rule** — reserve the leaderboard for full campaign runs. Start fresh at the Moon and follow the entire required route. Continue and chapter selection can unlock subsequent chapters and show elapsed time but never submit scores. Developer launches never affect saves or rankings. See the [checkpoint handoff](destinations/checkpoints.md).
@@ -123,7 +127,7 @@ See [space Easter eggs and the Golden Record conspiracy](easter-eggs.md) for the
 - Level 3, **First Contact** (Jupiter), has two dives per attempt.
 - Level 4, **Lord of the Wings** (Saturn), has five gates and a repeating sequence of horizontal crossings and diagonal dives. The rings are decorative. Chickens that hit Saturn burst into feathers.
 - Level 5, **GMO Chickens** (Uranus), leads to level 6, **Fowl Weather** (Neptune). Development picker runs remain unranked. Keep the [golden chicken and lightning bolts](decisions/0002-uranus-pickups.md) optional for future playtesting.
-- Leave the boss mechanics open until we have more playtest feedback.
+- Review the [Pluto arrival and transition](destinations/pluto.md) before tuning combat.
 
 **Playtest** — watch five people without coaching. Aim for four to clear a gate within a minute and three to voluntarily retry. Record where they lose control. If drifting feels better than orbit planning, try Neon Drifter, a neon time trial with the same gates and scoring.
 
