@@ -4,7 +4,7 @@
   "featured": "Polecana gra",
   "keyboard": "Wymagana klawiatura",
   "thrustAway": {
-    "title": "Thrust Away!",
+    "title": "$t(periapsis:title)",
     "summary": "Ucieknij z Układu Słonecznego. Uważaj na kosmiczne kurczaki atakujące Ziemię!"
   },
   "tetris": {

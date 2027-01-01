@@ -4,7 +4,7 @@
   "featured": "Featured game",
   "keyboard": "Keyboard required",
   "thrustAway": {
-    "title": "Thrust Away!",
+    "title": "$t(periapsis:title)",
     "summary": "Escape the Solar System. Avoid the space chickens attacking Earth!"
   },
   "tetris": {

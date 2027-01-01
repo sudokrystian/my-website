@@ -26,6 +26,9 @@ const lanes = [-234, 178];
 const size = 90;
 const hitRadius = 32; // Suit and helmet only. Wings and feet are safe.
 const approachTicks = Math.round(2.5 / dt);
+const flybyCenter = Math.round(8.8 / dt);
+const crashTick = Math.round(18.4 / dt);
+const diveAngle = 0.4;
 
 // Sample once so drawing, collision checks and the six-second forecast all
 // follow exactly the same gravity and drag without re-integrating each frame.
@@ -83,6 +86,13 @@ export function tickChicken(state: ReturnType<typeof crossing>) {
 
 type Point = { x: number; y: number };
 
+// Extend only the ends of a crossing so the timing at the gates stays fixed.
+function crossingX(x: number, halfPath: number, halfWidth: number) {
+  const edge = Math.max(0, Math.abs(x) - courseEdge) / (halfPath - courseEdge);
+  const extra = Math.max(0, halfWidth + size / 2 - halfPath);
+  return x + Math.sign(x) * extra * edge ** 2;
+}
+
 export function chickenPosition(
   state: ReturnType<typeof crossing>,
   halfWidth: number,
@@ -120,10 +130,8 @@ export function chickenPosition(
   const captain = state.pattern === "spitfire";
   const halfPath = ((captain ? 150 : crossingSpeed) * flightTicks * dt) / 2;
   const x = (captain ? 1 - progress * 2 : progress * 2 - 1) * halfPath;
-  const edge = Math.max(0, Math.abs(x) - courseEdge) / (halfPath - courseEdge);
-  const extra = Math.max(0, halfWidth + size / 2 - halfPath);
   return {
-    x: x + Math.sign(x) * extra * edge ** 2,
+    x: crossingX(x, halfPath, halfWidth),
     y: captain
       ? pass % 2
         ? 150
@@ -132,6 +140,39 @@ export function chickenPosition(
         ? -126
         : lanes[pass % lanes.length],
     progress,
+  };
+}
+
+// Private Panic crosses the climb to gate 4, then dives through the final turn.
+// One cycle spans both of Spitfire's passes, including the gaps between them.
+export function uranusWingman(ticks: number, halfWidth: number) {
+  const tick = ticks % (2 * cycleTicks);
+  const offset = tick - flybyCenter;
+  if (Math.abs(offset) <= flightTicks / 2) {
+    const halfPath = (crossingSpeed * flightTicks * dt) / 2;
+    return {
+      x: crossingX(offset * dt * crossingSpeed, halfPath, halfWidth),
+      y: -225, // Only graze the planet-facing edge of gate 4.
+      progress: 0.5 + offset / flightTicks,
+      diving: false,
+    };
+  }
+  const remaining = crashTick - tick;
+  if (remaining < 0 || remaining > diveTicks) return null;
+  // Start offscreen on wide displays and ease into the same final approach.
+  const approach = Math.max(0, (remaining * 2) / diveTicks - 1);
+  const extra = Math.max(
+    0,
+    (halfWidth + size) / Math.cos(diveAngle) -
+      (radius + hitRadius + 170 * diveTicks * dt),
+  );
+  const distance =
+    radius + hitRadius + 170 * remaining * dt + extra * approach ** 2;
+  return {
+    x: distance * Math.cos(diveAngle),
+    y: distance * Math.sin(diveAngle),
+    progress: 1 - remaining / diveTicks,
+    diving: true,
   };
 }
 
@@ -170,12 +211,15 @@ export function createChicken(
   impact: HTMLAudioElement,
   pattern: Course["chickens"] = "crossing",
   dives?: Dives,
+  spit?: HTMLAudioElement | null,
 ) {
   const captain = pattern === "spitfire";
   let shot: Shot | undefined;
   let aim = 0;
-  const { drawSprite } = createChickenSprite(captain ? 108 : size, captain);
+  const { drawSprite } = createChickenSprite(size);
+  const spitfire = captain ? createChickenSprite(108, true) : null;
   let state = crossing(0, pattern, dives);
+  const wingmanTick = () => (state.pass % 2) * cycleTicks + state.tick;
   const flock = pattern === "flock";
   function drawBird(
     c: CanvasRenderingContext2D,
@@ -190,9 +234,10 @@ export function createChicken(
       : 0.28 * Math.sin(progress * Math.PI * 4);
     // Keep the diving bird half a wingbeat behind the crossing bird.
     const offset = diving ? frames / 2 : 0;
+    const tick = captain ? wingmanTick() : state.tick;
     const frame = reducedMotion
       ? 0
-      : (Math.floor(state.tick / ticksPerFrame) + offset) % frames;
+      : (Math.floor(tick / ticksPerFrame) + offset) % frames;
     drawSprite(c, position, reducedMotion ? 0 : angle, !diving || x < 0, frame);
   }
   function drawFall(
@@ -218,9 +263,10 @@ export function createChicken(
       reducedMotion ? 0 : Math.floor(point.wingFrame + offset) % frames,
     );
   }
-  squawk.volume = impact.volume = 0.65;
+  const clips = spit ? [squawk, impact, spit] : [squawk, impact];
+  for (const clip of clips) clip.volume = 0.65;
   function silence() {
-    for (const clip of [squawk, impact]) {
+    for (const clip of clips) {
       clip.pause();
       clip.currentTime = 0;
     }
@@ -252,6 +298,15 @@ export function createChicken(
         )
       )
         return true;
+      if (captain) {
+        const tick = wingmanTick() + ahead;
+        return hitsChicken(
+          from,
+          to,
+          uranusWingman(tick, halfWidth),
+          uranusWingman(tick + 1, halfWidth),
+        );
+      }
       const tick = state.tick + ahead;
       return (
         flock &&
@@ -276,6 +331,10 @@ export function createChicken(
     tick(ship?: Point) {
       if (tickChicken(state)) play(squawk);
       if (captain) {
+        const tick = wingmanTick();
+        if (tick === flybyCenter || tick === crashTick - diveTicks / 2)
+          play(squawk);
+        if (tick === crashTick) play(impact);
         if (state.tick === 0) {
           shot = undefined;
           aim = 0;
@@ -286,7 +345,10 @@ export function createChicken(
           const delta = target - aim;
           const turn = Math.atan2(Math.sin(delta), Math.cos(delta));
           aim += turn * (state.tick === fireTick ? 1 : 0.15);
-          if (state.tick === fireTick) shot = shoot(point, ship);
+          if (state.tick === fireTick) {
+            shot = shoot(point, ship);
+            if (spit) play(spit);
+          }
         } else if (state.tick > fireTick + 12) aim *= 0.93;
         return;
       }
@@ -299,11 +361,19 @@ export function createChicken(
       halfWidth: number,
       reducedMotion = false,
     ) {
-      if (captain) {
+      if (spitfire) {
+        const tick = wingmanTick();
+        const age = (tick - crashTick) * dt;
+        if (age < 0) {
+          const bird = uranusWingman(tick, halfWidth);
+          if (bird) drawBird(c, bird, reducedMotion, bird.diving);
+        } else if (!reducedMotion && age < 1) {
+          drawFeathers(c, uranusWingman(crashTick, halfWidth)!, age);
+        }
         const point = chickenPosition(state, halfWidth);
         if (point) {
           drawCharge(c, point.x, point.y, state.tick);
-          drawSprite(
+          spitfire.drawSprite(
             c,
             point,
             aim,

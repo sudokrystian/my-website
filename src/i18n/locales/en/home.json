@@ -8,6 +8,7 @@
   "introduction": "I build <strong>scalable systems</strong>, squeeze <strong>performance</strong> out of algorithms, poke holes in my own software, and orchestrate <strong>AI agents</strong> to help me do it all.",
   "chickens": "Occasionally, I send chickens into space.",
   "play": "Play",
+  "gameTitle": "$t(periapsis:title)",
   "downloadCV": "Download my CV",
   "portrait": "Krystian coding with a floating robot companion",
   "voyager": "Voyager carrying the Golden Record"

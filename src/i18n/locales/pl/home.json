@@ -7,7 +7,8 @@
   "role": "— Senior Software Engineer.",
   "introduction": "Buduję <strong>skalowalne systemy</strong>, wyciskam z algorytmów maksimum <strong>wydajności</strong>, szukam dziur w kodzie, zanim je połatam, i zaprzęgam do tego wszystkiego <strong>agentów AI</strong>.",
   "chickens": "Od czasu do czasu wysyłam kurczaki w kosmos.",
-  "play": "Zagraj",
+  "play": "Zagraj w",
+  "gameTitle": "$t(periapsis:title)",
   "downloadCV": "Pobierz moje CV",
   "portrait": "Krystian programuje w towarzystwie unoszącego się w powietrzu robota",
   "voyager": "Sonda Voyager ze Złotą Płytą"

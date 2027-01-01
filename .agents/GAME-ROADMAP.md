@@ -31,7 +31,7 @@ Use the first browser game to find a mechanic worth exploring in Unreal. Track t
 
 Use the [Moon](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html) and [JPL planetary data](https://ssd.jpl.nasa.gov/planets/phys_par.html) as reference points. Try `(surfaceGravity / 1.62) ** 0.12` as a starting estimate. Allow individual overrides, especially for Jupiter. Lower-gravity levels can carry more chicken traffic. Stronger gravity should reward anticipating turns and planning gate approaches.
 
-### Jupiter — Poultry in Motion
+### Jupiter — First Contact
 
 Make Jupiter feel powerful while giving players room to recover. Review each step separately.
 
@@ -54,14 +54,14 @@ Reward precise steering and timing. A stable orbit lets players recover from a m
 - [x] Brief players on Jupiter's victory banner about weaker gravity, harmless rings and lethal chickens.
 - [ ] Keep the existing horizontal crossings and diagonal dives. Gather feedback from more players on keyboard and touch before reconsidering the difficulty.
 
-### Uranus — The Golden Goose
+### Uranus — GMO Chickens
 
 The Blender preview is approved. Keep the rings harmless. Review each step before starting the next.
 
 1. Keep the eight gates, 1.22× gravity and 0.96× circular insertion speed. The unboosted course feels smooth. Add difficulty through dodging projectiles ahead of the alien boss fight.
 2. Keep Captain Spitfire's Blender flight, puff and recovery on Uranus. Fly right to left, alternating above and below the planet with a three-second gap. Fire once per pass after 1.5 seconds of warning.
-3. Playtest the shots at 3.9 s and 14.9 s. The spit locks onto the ship's position at release, travels straight and splashes on planetary impact. Check dodging on touch and keyboard. Try a wet “PTOOOEY” sound later and consider friendly fire with feathers and slime.
-4. A hit ends the flight with the llama saliva message. Brief players on Saturn's victory banner once the hazards are settled.
+3. Playtest the shots at 3.9 s and 14.9 s. The warning squawk precedes a wet “PTOOOEY” at release. The spit locks onto the ship's position, travels straight and splashes on planetary impact. Check dodging on touch and keyboard. Consider friendly fire with feathers and slime.
+4. Saturn's victory banner hints at the chickens' failed experiments in English and Polish. Save the reveal for the flight. A hit ends the flight with the llama saliva message.
 5. If playtests warrant an emergency dodge, introduce General Nugget with gold plumage, a reflective visor and a distinctive squawk. Try a diagonal pass at 5–9 s with three single-use lightning bolts. Touching the bird remains lethal. Review pickup feedback before adding thrust.
 6. Try one optional charge for dodging or recovering a missed gate. Space or a dedicated touch button fires a 0.10 s burst at 2× thrust along the ship's heading, with blue-white exhaust, a short trail and a sound cue. Revisit the orbital chicken and more demanding booster maneuvers on Neptune.
 
@@ -83,9 +83,10 @@ Bring back the tested clockwise patrol here to raise the difficulty. Start at 23
 See [space Easter eggs and the Golden Record conspiracy](easter-eggs.md) for the story reveal and optional sightings by level.
 
 - [x] Introduce the alien invasion and the goal of escaping the Solar System alongside the launch instructions in the **First Flight** briefing.
-- Level 3, **Poultry in Motion** (Jupiter), has two dives per attempt.
+- Level 3, **First Contact** (Jupiter), has two dives per attempt.
 - Level 4, **Lord of the Wings** (Saturn), has five gates and a repeating sequence of horizontal crossings and diagonal dives. The rings are decorative. Chickens that hit Saturn burst into feathers.
-- Level 5, **The Golden Goose** (Uranus), remains a development-only preview. Follow the updated sequence above for the [golden chicken and lightning bolts](decisions/0002-uranus-pickups.md).
+- Level 5, **GMO Chickens** (Uranus), closes the ranked campaign. Development picker runs remain unranked. Keep the [golden chicken and lightning bolts](decisions/0002-uranus-pickups.md) optional for future playtesting.
+- Save **Project Chickenheimer** as a possible name for the final boss beyond the Solar System.
 - Leave level 6 and the boss mechanics open until we have more playtest feedback.
 
 **Playtest** — watch five people without coaching. Aim for four to clear a gate within a minute and three to voluntarily retry. Record where they lose control. If drifting feels better than orbit planning, try Neon Drifter, a neon time trial with the same gates and scoring.

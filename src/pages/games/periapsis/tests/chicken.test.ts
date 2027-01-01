@@ -7,8 +7,9 @@ import {
   tickChicken,
   hitsChicken,
   jupiterDives,
+  uranusWingman,
 } from "../game/chicken";
-import { advance, poultryInMotion } from "../game/course";
+import { advance, poultryInMotion, theGoldenGoose } from "../game/course";
 import { dt, fullThrust, launch, radius, step } from "../game/physics";
 
 it("loops the wingbeat on flight ticks and holds the first pose for reduced motion", () => {
@@ -47,6 +48,82 @@ it("loops the wingbeat on flight ticks and holds the first pose for reduced moti
 });
 
 describe("Captain Spitfire", () => {
+  it("plays one spit per release and stops it on pause or restart", () => {
+    const squawk = new Audio();
+    const impact = new Audio();
+    const spit = new Audio();
+    for (const clip of [squawk, impact, spit]) {
+      clip.pause = vi.fn();
+      clip.play = vi.fn().mockResolvedValue(undefined);
+    }
+    const captain = createChicken(squawk, impact, "spitfire", undefined, spit);
+    const advance = (ticks: number) => {
+      for (let i = 0; i < ticks; i++) captain.tick({ x: -180, y: -180 });
+    };
+    const release = Math.round(3.9 / dt);
+    advance(release - 1);
+    expect(squawk.play).toHaveBeenCalledOnce();
+    expect(spit.play).not.toHaveBeenCalled();
+    advance(1);
+    expect(spit.play).toHaveBeenCalledOnce();
+    spit.currentTime = 0.1;
+    captain.silence();
+    expect(spit.currentTime).toBe(0);
+    advance(11 / dt);
+    expect(spit.play).toHaveBeenCalledTimes(2);
+    spit.currentTime = 0.2;
+    captain.reset();
+    expect(spit.currentTime).toBe(0);
+    spit.muted = true;
+    advance(release);
+    expect(spit.play).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([320, 780, 1400])(
+    "keeps Private Panic predictable on both passes at half-width %i",
+    (width) => {
+      const impact = new Audio();
+      const squawk = new Audio();
+      for (const clip of [impact, squawk]) {
+        clip.pause = vi.fn();
+        clip.play = vi.fn().mockResolvedValue(undefined);
+      }
+      const birds = createChicken(squawk, impact, "spitfire");
+      const ticks = (seconds: number) => Math.round(seconds / dt);
+      const cross = ticks(8.8);
+      const dive = ticks(17.2);
+      const crash = ticks(18.4);
+      const upper = uranusWingman(cross, width)!;
+      const lower = uranusWingman(dive, width)!;
+      const end = uranusWingman(crash, width)!;
+      expect(upper).toMatchObject({ x: 0, diving: false });
+      const gate = theGoldenGoose.gates[3];
+      const inside = { x: gate.x, y: gate.y + theGoldenGoose.gateRadius - 5 };
+      const rim = { x: gate.x, y: gate.y + theGoldenGoose.gateRadius };
+      const flyby = ticks(9.1);
+      expect(birds.hits(inside, inside, width, flyby)).toBe(false);
+      expect(birds.hits(rim, rim, width, flyby)).toBe(true);
+      expect(lower.diving).toBe(true);
+      expect(lower).toEqual(uranusWingman(dive, 320));
+      expect(Math.hypot(end.x, end.y)).toBeCloseTo(radius + 32);
+      expect(uranusWingman(crash + 1, width)).toBeNull();
+      for (let tick = 0; tick < ticks(44); tick++) {
+        const phase = tick % ticks(22);
+        if (phase === cross) expect(birds.hits(upper, upper, width)).toBe(true);
+        if (phase === dive - ticks(6))
+          expect(birds.hits(lower, lower, width, ticks(6))).toBe(true);
+        if (phase === dive) expect(birds.hits(lower, lower, width)).toBe(true);
+        if (phase === crash) expect(birds.hits(end, end, width)).toBe(false);
+        birds.tick();
+      }
+      expect(impact.play).toHaveBeenCalledTimes(2);
+      expect(squawk.play).toHaveBeenCalledTimes(8);
+      for (let i = 0; i < ticks(5); i++) birds.tick();
+      birds.reset();
+      expect(birds.hits(upper, upper, width, cross)).toBe(true);
+    },
+  );
+
   it("crosses straight, leaves for three seconds and returns below Uranus", () => {
     const bird = crossing(0, "spitfire");
     const at = (seconds: number, width = 320) =>

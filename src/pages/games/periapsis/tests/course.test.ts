@@ -20,7 +20,7 @@ import {
   createChicken,
 } from "../game/chicken";
 
-it("continues from Jupiter to Saturn in the production campaign", async () => {
+it("continues from Saturn to Uranus in the production campaign", async () => {
   vi.stubEnv("DEV", false);
   try {
     vi.resetModules();
@@ -30,6 +30,7 @@ it("continues from Jupiter to Saturn in the production campaign", async () => {
       "Mars",
       "Jupiter",
       "Saturn",
+      "Uranus",
     ]);
   } finally {
     vi.unstubAllEnvs();

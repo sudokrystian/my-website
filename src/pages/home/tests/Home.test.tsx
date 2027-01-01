@@ -33,7 +33,7 @@ describe("Home", () => {
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Zagraj Thrust Away!" }),
+      screen.getByRole("link", { name: "Zagraj w Kurczakowy Odlot!" }),
     ).toHaveAttribute("href", "/thrust-away?lang=pl");
     expect(
       screen.getByRole("link", { name: "Pobierz moje CV" }),

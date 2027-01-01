@@ -27,6 +27,9 @@ it("keeps Polish navigation and explains Froggers support on touch devices", () 
   expect(
     screen.getByRole("button", { name: "Gry – odtwórz Chicken Arcade" }),
   ).toBeVisible();
+  expect(
+    screen.getByRole("link", { name: /Kurczakowy Odlot!/ }),
+  ).toHaveAttribute("href", "/thrust-away?lang=pl");
   expect(screen.getByRole("link", { name: /Tetris/ })).toHaveAttribute(
     "href",
     "/tetris?lang=pl",

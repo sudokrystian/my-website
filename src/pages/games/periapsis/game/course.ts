@@ -83,7 +83,7 @@ export const courses: Course[] = [
   martianOrbit,
   poultryInMotion,
   lordOfTheWings,
-  ...(import.meta.env.DEV ? [theGoldenGoose] : []),
+  theGoldenGoose,
 ];
 
 export function advance(

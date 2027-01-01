@@ -18,8 +18,8 @@ it.each([
   [radius, "Too low"],
   [radius + 40, "Low orbit"],
   [radius + 85, "Safe zone"],
-  [radius + 200, "Outer orbit"],
-  [warningRadius, "Near belt"],
+  [radius + 200, "Risky"],
+  [warningRadius, "Asteroids"],
 ] as const)("shows the correct zone at distance %i", (distance, expected) => {
   expect(zones[flightZone(distance).label]).toBe(expected);
 });

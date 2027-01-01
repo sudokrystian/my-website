@@ -15,7 +15,7 @@ import { advance, drawGate, type Course } from "./course";
 import { moon } from "../rendering/lunar";
 import { drawPlasma, fighter } from "../rendering/fighter";
 import { bindTouchControls } from "./touchControls";
-import { bindJets } from "./jets";
+import type { bindFlightAudio } from "./flightAudio";
 import { jupiter } from "../rendering/jupiter";
 import { drawJuno } from "../rendering/juno";
 import { mars } from "../rendering/mars";
@@ -30,7 +30,7 @@ export type FlightOutcome =
   [Exclude<FlightResult, "victory">] | ["victory", centiseconds: number];
 
 function renderPlanet(body: Course["body"]) {
-  if (import.meta.env.DEV && body === "Uranus") return uranus();
+  if (body === "Uranus") return uranus();
   if (body === "Saturn") return saturn();
   if (body === "Jupiter") return jupiter();
   if (body === "Mars") return mars();
@@ -44,6 +44,7 @@ export function fly(
   course: Course,
   copy: FlightCopy,
   onResult: (...args: FlightOutcome) => void,
+  audio: ReturnType<typeof bindFlightAudio>,
 ) {
   const c = canvas.getContext("2d")!;
   const explosion = hud.querySelector<HTMLAudioElement>("[data-explosion]")!;
@@ -57,6 +58,7 @@ export function fly(
           impact,
           course.chickens,
           course.body === "Jupiter" ? jupiterDives(course) : undefined,
+          hud.querySelector<HTMLAudioElement>("[data-spit]"),
         )
       : null;
   const globe = renderPlanet(course.body);
@@ -89,7 +91,6 @@ export function fly(
   let pendingTap = false;
   const events = new AbortController();
   const opts = { signal: events.signal };
-  const jets = started ? bindJets(events.signal) : undefined;
   const touch = bindTouchControls(hud, events.signal, clear);
   // CSS reserves room for the HUD. Measure only when the flight area changes.
   const flightFrame = hud.querySelector<HTMLElement>(".flight-frame")!;
@@ -117,7 +118,7 @@ export function fly(
     );
   }
   function clear() {
-    jets?.(false);
+    audio.jets(false);
     keys.clear();
     touch.clear();
     canvasPointer = null;
@@ -221,7 +222,7 @@ export function fly(
     const brake = pressed("KeyS");
     const burning =
       running && (canvasPointer !== null || pressed("KeyW") || brake);
-    jets?.(!explosion.muted && (burning || (running && pendingTap)));
+    audio.jets(!explosion.muted && (burning || (running && pendingTap)));
     const left = pressed("KeyA");
     const right = pressed("KeyD");
     if (running) elapsed += Math.min(0.1, (now - previous) / 1000);
@@ -271,7 +272,10 @@ export function fly(
         } else chicken.tick(ship);
       }
       if (!ship.crashed) {
-        index = advance(course, index, before, ship);
+        const next = advance(course, index, before, ship);
+        if (next !== index && !explosion.muted)
+          audio.gate(next, next === gates.length);
+        index = next;
         if (index === gates.length) {
           chicken?.silence();
           onResult("victory", levelTime());
@@ -307,8 +311,7 @@ export function fly(
     c.translate(offsetX, offsetY);
     c.scale(scale, scale);
     // Keep Uranus's thin ringlets continuous at small display sizes.
-    if (import.meta.env.DEV && course.body === "Uranus")
-      c.imageSmoothingQuality = "medium";
+    if (course.body === "Uranus") c.imageSmoothingQuality = "medium";
     c.drawImage(globe, -2 * radius, -2 * radius, 4 * radius, 4 * radius);
     if (course.body === "Mars")
       drawCuriosity(c, radius, ticks * dt, reducedMotion.matches);

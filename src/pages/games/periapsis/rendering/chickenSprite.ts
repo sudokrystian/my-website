@@ -1,4 +1,5 @@
 import sprite from "../assets/images/private-panic.webp";
+import captainSprite from "../assets/images/captain-spitfire.webp";
 
 const columns = 8;
 export const frames = 48;
@@ -6,15 +7,7 @@ export const wingbeatSeconds = 0.8;
 
 export function createChickenSprite(size: number, captain = false) {
   const image = new Image();
-  if (import.meta.env.DEV && captain) {
-    void import("../assets/images/captain-spitfire.webp").then(
-      ({ default: url }) => {
-        image.src = url;
-      },
-    );
-  } else {
-    image.src = sprite;
-  }
+  image.src = captain ? captainSprite : sprite;
   function drawSprite(
     c: CanvasRenderingContext2D,
     point: { x: number; y: number },

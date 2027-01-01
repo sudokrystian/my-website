@@ -62,7 +62,7 @@ const Home = () => {
               <span>
                 <FaPlay aria-hidden="true" /> {t("play")}
               </span>
-              <strong>Thrust Away!</strong>
+              <strong>{t("gameTitle")}</strong>
             </Link>
             <a href={cv} target="_blank" rel="noreferrer" className="cv-button">
               <FaCloudDownloadAlt aria-hidden="true" />

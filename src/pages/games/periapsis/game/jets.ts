@@ -1,6 +1,6 @@
 // Reuse one noise buffer across burns. A fresh envelope per ignition lets
 // a quick second tap start while the previous exhaust is still fading.
-function engine(context: AudioContext) {
+export function engine(context: AudioContext) {
   const noise = context.createBuffer(
     1,
     context.sampleRate * 2,
@@ -16,7 +16,7 @@ function engine(context: AudioContext) {
     source.loop = true;
     const output = context.createGain();
     output.gain.value = 0;
-    output.gain.linearRampToValueAtTime(1, now + 0.018);
+    output.gain.linearRampToValueAtTime(0.8, now + 0.018);
     output.connect(context.destination);
 
     function layer(
@@ -46,35 +46,5 @@ function engine(context: AudioContext) {
       output.gain.setTargetAtTime(0, release, 0.024);
       source.stop(release + 0.14);
     };
-  };
-}
-
-export function bindJets(signal: AbortSignal) {
-  let context: AudioContext | undefined;
-  let ignite: ReturnType<typeof engine> | undefined;
-  let release: (() => void) | undefined;
-
-  // Mobile browsers require a user gesture to unlock Web Audio.
-  function unlock() {
-    if (!window.AudioContext) return;
-    if (!context) {
-      context = new AudioContext();
-      ignite = engine(context);
-    }
-    if (context.state === "suspended") void context.resume().catch(() => {});
-  }
-
-  window.addEventListener("keydown", unlock, { signal });
-  window.addEventListener("pointerdown", unlock, { signal });
-  window.addEventListener("pointerup", unlock, { signal });
-  signal.addEventListener("abort", () => void context?.close());
-
-  return function setBurning(active: boolean) {
-    if (active) {
-      release ??= ignite?.();
-    } else if (release) {
-      release();
-      release = undefined;
-    }
   };
 }

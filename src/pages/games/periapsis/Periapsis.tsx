@@ -12,6 +12,7 @@ import sky3840 from "./assets/images/sky-wide-3840.webp";
 import portrait900 from "./assets/images/sky-portrait-900.webp";
 import portrait1440 from "./assets/images/sky-portrait-1440.webp";
 import { Music } from "./components/Music";
+import { bindFlightAudio } from "./game/flightAudio";
 import {
   FiAlertTriangle,
   FiChevronsDown,
@@ -57,12 +58,19 @@ const DevLevelPicker = import.meta.env.DEV
   : null;
 
 export default function Periapsis() {
-  const { url } = useLanguage();
+  const { language, url } = useLanguage();
   const { t, i18n } = useTranslation("periapsis");
+  const gameTitle = t("title");
   const flight = useMemo(() => t("flight", { returnObjects: true }), [t]);
   const canvas = useRef<HTMLCanvasElement>(null);
   const hud = useRef<HTMLDivElement>(null);
   const restart = useRef<HTMLButtonElement>(null);
+  const audio = useRef<ReturnType<typeof bindFlightAudio> | null>(null);
+  useEffect(() => {
+    const events = new AbortController();
+    audio.current = bindFlightAudio(events.signal);
+    return () => events.abort();
+  }, []);
   const [level, setLevel] = useState(0);
   const [result, setResult] = useState<FlightResult>(null);
   const course = courses[level];
@@ -72,17 +80,17 @@ export default function Periapsis() {
   const [started, setStarted] = useState(false);
   const [scores, setScores] = useState(loadScores);
   const [run, setRun] = useState<Run | null>(null);
-  const [practice, setPractice] = useState(false);
-  const unranked =
-    practice || (import.meta.env.DEV && course.body === "Uranus");
+  const [practiceStart, setPracticeStart] = useState<number | null>(null);
+  const runIndex = level - (practiceStart ?? 0);
+  const unranked = practiceStart !== null;
   const finish = useEffectEvent((...[outcome, time]: FlightOutcome) => {
-    if (outcome === "victory" && !unranked) {
+    if (outcome === "victory") {
       const completed = {
         id: run?.id ?? Date.now(),
-        times: [...(run?.times.slice(0, level) ?? []), time],
+        times: [...(run?.times.slice(0, runIndex) ?? []), time],
       };
       setRun(completed);
-      setScores(saveScore(scores, completed));
+      if (!unranked) setScores(saveScore(scores, completed));
     }
     setResult(outcome);
   });
@@ -111,14 +119,23 @@ export default function Periapsis() {
   }, [started]);
   useEffect(
     () =>
-      fly(canvas.current!, hud.current!, started, course, flight, (...args) =>
-        finish(...args),
+      fly(
+        canvas.current!,
+        hud.current!,
+        started,
+        course,
+        flight,
+        (...args) => finish(...args),
+        audio.current!,
       ),
     [started, course, flight],
   );
   return (
     <main lang={i18n.language} className="periapsis" ref={hud}>
-      <PageMeta title="Thrust Away!" description={t("description")} />
+      <PageMeta
+        title={language === "pl" ? gameTitle + " · Thrust Away!" : gameTitle}
+        description={t("description")}
+      />
       <ResponsiveBackground
         className="flight-sky"
         src={sky1920}
@@ -140,11 +157,11 @@ export default function Periapsis() {
       <div className="flight-frame" aria-hidden="true" />
       <header>
         <div>
-          <h1>Thrust Away!</h1>
+          <h1>{gameTitle}</h1>
           <small>{title}</small>
         </div>
         <nav>
-          <Music started={started} chicken={!!course.chickens} />
+          <Music started={started} chicken={course.chickens} />
           <button data-pause disabled={!started}>
             <FiPause />
             <FiPlay />
@@ -232,7 +249,7 @@ export default function Periapsis() {
         <Suspense fallback={null}>
           <DevLevelPicker
             onLaunch={(index) => {
-              setPractice(true);
+              setPracticeStart(index);
               setLevel(index);
               setStarted(true);
             }}
@@ -283,15 +300,34 @@ export default function Periapsis() {
           </div>
           <div role="status">
             <h2>{t(next ? "victory.complete" : "victory.win")}</h2>
-            <p>
-              {unranked || !run
-                ? t("victory.practice")
-                : t("victory.time", {
-                    name: current.name,
-                    time: formatTime(run.times[level]),
-                    total: formatTime(total(run)),
-                  })}
-            </p>
+            {unranked && <p>{t("victory.practice")}</p>}
+            {run && next && (
+              <p>
+                {t("victory.time", {
+                  name: current.name,
+                  time: formatTime(run.times[runIndex]),
+                  total: formatTime(total(run)),
+                })}
+              </p>
+            )}
+            {run && !next && (
+              <dl className="finish-times">
+                <div>
+                  <dt>
+                    <FiTarget aria-hidden="true" />
+                    {current.name}
+                  </dt>
+                  <dd>{formatTime(run.times[runIndex])}</dd>
+                </div>
+                <div>
+                  <dt>
+                    <FiClock aria-hidden="true" />
+                    {t("victory.totalTime")}
+                  </dt>
+                  <dd>{formatTime(total(run))}</dd>
+                </div>
+              </dl>
+            )}
           </div>
           {!unranked && <Scoreboard scores={scores} current={run} />}
           {next?.body === "Jupiter" && (
@@ -303,15 +339,25 @@ export default function Periapsis() {
               <p>{t("victory.drag")}</p>
             </div>
           )}
-          {next?.body === "Saturn" && (
+          {(next?.id === "saturn" || next?.id === "uranus") && (
             <div className="planet-warning" role="note">
               <h3>
-                <span aria-hidden="true">🪐</span>
-                {t("victory.saturn", { name: t(`levels.${next.id}.name`) })}
+                <span aria-hidden="true">
+                  {next.id === "saturn" ? "🪐" : "🧬"}
+                </span>
+                {t("victory.nextStop", { name: t(`levels.${next.id}.name`) })}
               </h3>
-              <p>{t("victory.flock")}</p>
               <p>
-                <em>{t("victory.rings")}</em>
+                {t(next.id === "saturn" ? "victory.flock" : "victory.uranus")}
+              </p>
+              <p>
+                <em>
+                  {t(
+                    next.id === "saturn"
+                      ? "victory.rings"
+                      : "victory.experiments",
+                  )}
+                </em>
               </p>
             </div>
           )}
@@ -322,7 +368,7 @@ export default function Periapsis() {
                 setLevel(level + 1);
               } else {
                 setRun(null);
-                setPractice(false);
+                setPracticeStart(null);
                 setLevel(0);
               }
             }}
